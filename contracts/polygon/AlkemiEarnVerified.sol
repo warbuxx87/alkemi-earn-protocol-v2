@@ -1,14 +1,13 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.7;
 
-import "./Exponential.sol";
 import "./InterestRateModel.sol";
 import "./SafeToken.sol";
-import "./ChainLink.sol";
 import "./AlkemiWETH.sol";
 import "./RewardControlInterface.sol";
+import "./PriceUtils.sol";
 
-contract AlkemiEarnVerified is Exponential, SafeToken {
+contract AlkemiEarnVerified is SafeToken, PriceUtils {
     uint256 internal initialInterestIndex;
     uint256 internal defaultOriginationFee;
     uint256 internal defaultCollateralRatio;
@@ -17,8 +16,8 @@ contract AlkemiEarnVerified is Exponential, SafeToken {
     // Values cannot be assigned directly as OpenZeppelin upgrades do not support the same
     // Values can only be assigned using initializer() below
     // However, there is no way to change the below values using any functions and hence they act as constants
-    uint256 public minimumCollateralRatioMantissa;
-    uint256 public maximumLiquidationDiscountMantissa;
+    uint256 internal minimumCollateralRatioMantissa;
+    uint256 internal maximumLiquidationDiscountMantissa;
     bool private initializationDone; // To make sure initializer is called only once
 
     /**
@@ -74,15 +73,11 @@ contract AlkemiEarnVerified is Exponential, SafeToken {
     modifier onlyCustomerWithKYC() {
         require(
             customersWithKYC[msg.sender],
-            "KYC_CUSTOMER_VERIFICATION_CHECK_FAILED"
+            "Not a KYC customer"
         );
         _;
     }
-    /**
-     * @dev Account allowed to fetch chainlink oracle prices for this contract. Can be changed by the admin.
-     */
-    ChainLink public priceOracle;
-
+   
     /**
      * @dev Container for customer balance information written to storage.
      *
@@ -99,12 +94,12 @@ contract AlkemiEarnVerified is Exponential, SafeToken {
     /**
      * @dev 2-level map: customerAddress -> assetAddress -> balance for supplies
      */
-    mapping(address => mapping(address => Balance)) private supplyBalances;
+    mapping(address => mapping(address => Balance)) internal supplyBalances;
 
     /**
      * @dev 2-level map: customerAddress -> assetAddress -> balance for borrows
      */
-    mapping(address => mapping(address => Balance)) private borrowBalances;
+    mapping(address => mapping(address => Balance)) internal borrowBalances;
 
     /**
      * @dev Container for per-asset balance sheet and interest rate information written to storage, intended to be stored in a map where the asset address is the key
@@ -124,13 +119,13 @@ contract AlkemiEarnVerified is Exponential, SafeToken {
     struct Market {
         bool isSupported;
         uint256 blockNumber;
-        InterestRateModel interestRateModel;
         uint256 totalSupply;
         uint256 supplyRateMantissa;
         uint256 supplyIndex;
         uint256 totalBorrows;
         uint256 borrowRateMantissa;
         uint256 borrowIndex;
+        InterestRateModel interestRateModel;
     }
 
     /**
@@ -154,11 +149,6 @@ contract AlkemiEarnVerified is Exponential, SafeToken {
      */
     address[] private collateralMarkets;
 
-    /**
-     * @dev The collateral ratio that borrows must maintain (e.g. 2 implies 2:1). This
-     *      is initially set in the constructor, but can be changed by the admin.
-     */
-    Exp public collateralRatio;
 
     /**
      * @dev originationFee for new borrows.
@@ -170,7 +160,7 @@ contract AlkemiEarnVerified is Exponential, SafeToken {
      * @dev liquidationDiscount for collateral when liquidating borrows
      *
      */
-    Exp public liquidationDiscount;
+    Exp internal liquidationDiscount;
 
     /**
      * @dev flag for whether or not contract is paused
@@ -181,7 +171,7 @@ contract AlkemiEarnVerified is Exponential, SafeToken {
     /**
      * @dev Mapping to identify the list of KYC Admins
      */
-    mapping(address => bool) public KYCAdmins;
+    mapping(address => bool) internal KYCAdmins;
     /**
      * @dev Mapping to identify the list of customers with verified KYC
      */
@@ -190,7 +180,7 @@ contract AlkemiEarnVerified is Exponential, SafeToken {
     /**
      * @dev Mapping to identify the list of customers with Liquidator roles
      */
-    mapping(address => bool) public liquidators;
+    mapping(address => bool) internal liquidators;
 
     /**
      * The `SupplyLocalVars` struct is used internally in the `supply` function.
@@ -342,7 +332,7 @@ contract AlkemiEarnVerified is Exponential, SafeToken {
      * @dev 2-level map: customerAddress -> assetAddress -> originationFeeBalance for borrows
      */
     mapping(address => mapping(address => uint256))
-        public originationFeeBalance;
+        internal originationFeeBalance;
 
     /**
      * @dev Reward Control Contract address
@@ -356,7 +346,7 @@ contract AlkemiEarnVerified is Exponential, SafeToken {
 
     /// @dev _guardCounter and nonReentrant modifier extracted from Open Zeppelin's reEntrancyGuard
     /// @dev counter to allow mutex lock with only one SSTORE operation
-    uint256 public _guardCounter;
+    uint256 internal _guardCounter;
 
     /**
      * @dev Prevents a contract from calling itself, directly or indirectly.
@@ -489,7 +479,7 @@ contract AlkemiEarnVerified is Exponential, SafeToken {
      * @dev Function for use by the KYC admins to add or remove KYC Customers
      */
     function _changeCustomerKYC(address customer, bool newStatus) public {
-        require(KYCAdmins[msg.sender], "KYC_ADMIN_CHECK_FAILED");
+        require(KYCAdmins[msg.sender], "Not a KYC admin");
         customersWithKYC[customer] = newStatus;
         emit KYCCustomerChanged(customer, newStatus);
     }
@@ -509,16 +499,6 @@ contract AlkemiEarnVerified is Exponential, SafeToken {
         emit LiquidatorChanged(liquidator, newStatus);
     }
 
-    /**
-     * @dev Simple function to calculate min between two numbers.
-     */
-    function min(uint256 a, uint256 b) internal pure returns (uint256) {
-        if (a < b) {
-            return a;
-        } else {
-            return b;
-        }
-    }
 
     /**
      * @dev Adds a given asset to the list of collateral markets. This operation is impossible to reverse.
@@ -553,7 +533,8 @@ contract AlkemiEarnVerified is Exponential, SafeToken {
 
         // Scale the interest rate times number of blocks
         // Note: Doing Exp construction inline to avoid `CompilerError: Stack too deep, try removing local variables.`
-        (Error err1, Exp memory blocksTimesRate) = mulScalar(
+        (Error err1, Exp memory blocksTimesRate) = 
+        mulScalar(
             Exp({mantissa: interestRateMantissa}),
             blockDelta
         );
@@ -611,35 +592,7 @@ contract AlkemiEarnVerified is Exponential, SafeToken {
         return div(balanceTimesIndex, interestIndexStart);
     }
 
-    /**
-     * @dev Gets the price for the amount specified of the given asset.
-     * @return Return value is expressed in a magnified scale per token decimals
-     */
-    function getPriceForAssetAmount(
-        address asset,
-        uint256 assetAmount,
-        bool mulCollatRatio
-    ) internal view returns (Error, Exp memory) {
-        (Error err, Exp memory assetPrice) = fetchAssetPrice(asset);
-        if (err != Error.NO_ERROR) {
-            return (err, Exp({mantissa: 0}));
-        }
-        if (isZeroExp(assetPrice)) {
-            return (Error.MISSING_ASSET_PRICE, Exp({mantissa: 0}));
-        }
-        if (mulCollatRatio) {
-            Exp memory scaledPrice;
-            // Now, multiply the assetValue by the collateral ratio
-            (err, scaledPrice) = mulExp(collateralRatio, assetPrice);
-            if (err != Error.NO_ERROR) {
-                return (err, Exp({mantissa: 0}));
-            }
-            // Get the price for the given asset amount
-            return mulScalar(scaledPrice, assetAmount);
-        }
-        return mulScalar(assetPrice, assetAmount); // assetAmountWei * oraclePrice = assetValueInEth
-    }
-
+   
     /**
      * @dev Calculates the origination fee added to a given borrowAmount
      *      This is simply `(1 + originationFee) * borrowAmount`
@@ -657,7 +610,7 @@ contract AlkemiEarnVerified is Exponential, SafeToken {
 
         (Error err0, Exp memory originationFeeFactor) = addExp(
             originationFee,
-            Exp({mantissa: mantissaOne})
+            Exp({mantissa:mantissaOne})
         );
         if (err0 != Error.NO_ERROR) {
             return (err0, 0);
@@ -674,36 +627,6 @@ contract AlkemiEarnVerified is Exponential, SafeToken {
         return (Error.NO_ERROR, truncate(borrowAmountWithFee));
     }
 
-    /**
-     * @dev fetches the price of asset from the PriceOracle and converts it to Exp
-     * @param asset asset whose price should be fetched
-     * @return Return value is expressed in a magnified scale per token decimals
-     */
-    function fetchAssetPrice(address asset)
-        internal
-        view
-        returns (Error, Exp memory)
-    {
-        if (address(priceOracle) == address(0)) {
-            return (Error.ZERO_ORACLE_ADDRESS, Exp({mantissa: 0}));
-        }
-
-        if (priceOracle.paused()) {
-            return (Error.MISSING_ASSET_PRICE, Exp({mantissa: 0}));
-        }
-
-        (uint256 priceMantissa, uint8 assetDecimals) = priceOracle
-        .getAssetPrice(asset);
-        (Error err, uint256 magnification) = sub(18, uint256(assetDecimals));
-        if (err != Error.NO_ERROR) {
-            return (err, Exp({mantissa: 0}));
-        }
-        (err, priceMantissa) = mul(priceMantissa, 10**magnification);
-        if (err != Error.NO_ERROR) {
-            return (err, Exp({mantissa: 0}));
-        }
-        return (Error.NO_ERROR, Exp({mantissa: priceMantissa}));
-    }
 
     /**
      * @notice Reads scaled price of specified asset from the price oracle
@@ -718,34 +641,6 @@ contract AlkemiEarnVerified is Exponential, SafeToken {
             return 0;
         }
         return result.mantissa;
-    }
-
-    /**
-     * @dev Gets the amount of the specified asset given the specified Eth value
-     *      ethValue / oraclePrice = assetAmountWei
-     *      If there's no oraclePrice, this returns (Error.DIVISION_BY_ZERO, 0)
-     * @return Return value is expressed in a magnified scale per token decimals
-     */
-    function getAssetAmountForValue(address asset, Exp memory ethValue)
-        internal
-        view
-        returns (Error, uint256)
-    {
-        Error err;
-        Exp memory assetPrice;
-        Exp memory assetAmount;
-
-        (err, assetPrice) = fetchAssetPrice(asset);
-        if (err != Error.NO_ERROR) {
-            return (err, 0);
-        }
-
-        (err, assetAmount) = divExp(ethValue, assetPrice);
-        if (err != Error.NO_ERROR) {
-            return (err, 0);
-        }
-
-        return (Error.NO_ERROR, truncate(assetAmount));
     }
 
     /**
@@ -770,10 +665,10 @@ contract AlkemiEarnVerified is Exponential, SafeToken {
         address _rewardControl
     ) public onlyOwner returns (uint256) {
         // newPendingAdmin can be 0x00, hence not checked
-        require(newOracle != address(0), "Cannot set weth address to 0x00");
+        require(newOracle != address(0), "address can't be 0x00");
         require(
             originationFeeMantissa < 10**18 && newCloseFactorMantissa < 10**18,
-            "Invalid Origination Fee or Close Factor Mantissa"
+            "Invalid Origination Fee"
         );
         // Store pendingAdmin = newPendingAdmin
         pendingAdmin = newPendingAdmin;
@@ -793,7 +688,7 @@ contract AlkemiEarnVerified is Exponential, SafeToken {
 
         require(
             wethContractAddress != address(0),
-            "Cannot set weth address to 0x00"
+            "weth address can't be 0x00"
         );
         wethAddress = wethContractAddress;
         WETHContract = AlkemiWETH(wethAddress);
@@ -810,7 +705,7 @@ contract AlkemiEarnVerified is Exponential, SafeToken {
     function _acceptAdmin() public {
         // Check caller = pendingAdmin
         // msg.sender can't be zero
-        require(msg.sender == pendingAdmin, "ACCEPT_ADMIN_PENDING_ADMIN_CHECK");
+        require(msg.sender == pendingAdmin, "Not a pending admin");
         // Store admin = pendingAdmin
         admin = pendingAdmin;
         // Clear the pending value
@@ -935,7 +830,7 @@ contract AlkemiEarnVerified is Exponential, SafeToken {
         require(
             address(interestRateModel) != address(0) &&
                 collateralMarkets.length < 16, // 16 = MAXIMUM_NUMBER_OF_MARKETS_ALLOWED
-            "INPUT_VALIDATION_FAILED"
+            "Input validation failed"
         );
 
         (Error err, Exp memory assetPrice) = fetchAssetPrice(asset);
@@ -1011,7 +906,7 @@ contract AlkemiEarnVerified is Exponential, SafeToken {
             collateralRatioMantissa >= minimumCollateralRatioMantissa &&
                 liquidationDiscountMantissa <=
                 maximumLiquidationDiscountMantissa,
-            "Liquidation discount is more than max discount or collateral ratio is less than min ratio"
+            "Liq.discount/coll.ratio is more/less"
         );
 
         Exp memory newCollateralRatio = Exp({
@@ -1171,7 +1066,7 @@ contract AlkemiEarnVerified is Exponential, SafeToken {
      * @param etherAmount Amount of ether to be converted to WETH
      */
     function supplyEther(uint256 etherAmount) internal returns (uint256) {
-        require(wethAddress != address(0), "WETH_ADDRESS_NOT_SET_ERROR");
+        require(wethAddress != address(0), "weth address not set");
         WETHContract.deposit{value:etherAmount}();
         return uint256(Error.NO_ERROR);
     }
@@ -2053,7 +1948,7 @@ contract AlkemiEarnVerified is Exponential, SafeToken {
         if (err != Error.NO_ERROR) {
             revertEtherToUser(msg.sender, msg.value);
             return
-                fail(
+                 fail(
                     err,
                     FailureInfo.REPAY_BORROW_NEW_SUPPLY_INDEX_CALCULATION_FAILED
                 );
@@ -2180,7 +2075,7 @@ contract AlkemiEarnVerified is Exponential, SafeToken {
                     FailureInfo.LIQUIDATE_CONTRACT_PAUSED
                 );
         }
-        require(liquidators[msg.sender], "LIQUIDATOR_CHECK_FAILED");
+        require(liquidators[msg.sender], "Not a liquidator");
         refreshAlkIndex(assetCollateral, targetAccount, true, true);
         refreshAlkIndex(assetCollateral, msg.sender, true, true);
         refreshAlkIndex(assetBorrow, targetAccount, false, true);
@@ -2501,7 +2396,7 @@ contract AlkemiEarnVerified is Exponential, SafeToken {
         // adding borrowCurrent, and subtracting closeBorrowAmount_TargetUnderwaterAsset.
 
         // Subtract the `closeBorrowAmount_TargetUnderwaterAsset` from the `currentBorrowBalance_TargetUnderwaterAsset` to get `updatedBorrowBalance_TargetUnderwaterAsset`
-        (err, localResults.updatedBorrowBalance_TargetUnderwaterAsset) = sub(
+        (err, localResults.updatedBorrowBalance_TargetUnderwaterAsset) =sub(
             localResults.currentBorrowBalance_TargetUnderwaterAsset,
             localResults.closeBorrowAmount_TargetUnderwaterAsset
         );
@@ -3350,7 +3245,7 @@ contract AlkemiEarnVerified is Exponential, SafeToken {
     function revertIfError(Error err) internal pure {
         require(
             err == Error.NO_ERROR,
-            "Function revert due to internal exception"
+            "internal exception"
         );
     }
 }

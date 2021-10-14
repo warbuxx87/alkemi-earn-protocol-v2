@@ -1,6 +1,7 @@
+// SPDX-License-Identifier: MIT
 // Cloned from https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/utils/math/SafeMath.sol -> Commit id: 24a0bc2
 // and added custom functions related to Alkemi
-// SPDX-License-Identifier: MIT
+
 pragma solidity 0.8.7;
 
 import "./ErrorReporter.sol";
