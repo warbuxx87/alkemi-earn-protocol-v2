@@ -28,7 +28,7 @@ contract ChainLink {
     modifier onlyAdmin() {
         require(
             msg.sender == admin,
-            "Only the Admin can perform this operation"
+            "Not an admin"
         );
         _;
     }
@@ -55,7 +55,7 @@ contract ChainLink {
     {
         require(
             assetAddress != address(0) && priceFeedContract != address(0),
-            "Asset or Price Feed address cannot be 0x00"
+            "Price Feed address cannot be 0x00"
         );
         priceContractMapping[assetAddress] = AggregatorV3Interface(
             priceFeedContract
@@ -69,7 +69,7 @@ contract ChainLink {
     function removeAsset(address assetAddress) public onlyAdmin {
         require(
             assetAddress != address(0),
-            "Asset or Price Feed address cannot be 0x00"
+            "Price Feed address cannot be 0x00"
         );
         priceContractMapping[assetAddress] = AggregatorV3Interface(address(0));
         emit assetRemoved(assetAddress);
@@ -81,7 +81,7 @@ contract ChainLink {
     function changeAdmin(address newAdmin) public onlyAdmin {
         require(
             newAdmin != address(0),
-            "Asset or Price Feed address cannot be 0x00"
+            "Price Feed address cannot be 0x00"
         );
         emit adminChanged(admin, newAdmin);
         admin = newAdmin;
@@ -121,7 +121,7 @@ contract ChainLink {
     /**
      * Returns the latest price scaled to 1e18 scale
      */
-    function getAssetPrice(address asset) public view returns (uint256, uint8) {
+    function getAssetPrice(address asset) external view returns (uint256, uint8) {
         // Return 1 * 10^18 for WETH, otherwise return actual price
         if (!paused) {
             if ( asset == wethAddressVerified || asset == wethAddressPublic ){
@@ -154,18 +154,11 @@ contract ChainLink {
             return (0, assetDecimals);
         }
     }
-
-    fallback() external payable {
-        require(
-            payable(msg.sender).send(msg.value),
-            "Fallback function initiated but refund failed"
-        );
-    }
     
     receive() external payable {
         require(
             payable(msg.sender).send(msg.value),
-            "Fallback function initiated but refund failed"
+            "Fallback function"
         );
     }
 }
