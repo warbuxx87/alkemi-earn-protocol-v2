@@ -1,79 +1,137 @@
-/**
- * Use this file to configure your truffle project. It's seeded with some
- * common settings for different networks and features like migrations,
- * compilation and testing. Uncomment the ones you need or modify
- * them to suit your project as necessary.
- *
- * More information about configuration can be found at:
- *
- * trufflesuite.com/docs/advanced/configuration
- *
- * To deploy via Infura you'll need a wallet provider (like @truffle/hdwallet-provider)
- * to sign your transactions before they're sent to a remote public node. Infura accounts
- * are available for free at: infura.io/register.
- *
- * You'll also need a mnemonic - the twelve word phrase the wallet uses to generate
- * public/private key pairs. If you're publishing your code to GitHub make sure you load this
- * phrase from a file you've .gitignored so it doesn't accidentally become public.
- *
- */
+const HDWalletProvider = require('@truffle/hdwallet-provider');
+const mnemonic = "garbage voyage split broom denial mango hollow sheriff carpet bean own smart";
+const infuraKey = "6924e5812bb240b4ae849619e9f84887";
 
-// const HDWalletProvider = require('@truffle/hdwallet-provider');
-// const infuraKey = "fj4jll3k.....";
-//
-// const fs = require('fs');
-// const mnemonic = fs.readFileSync(".secret").toString().trim();
 
-module.exports = {  /**
+let mochaOptions = {
+  enableTimeouts: false,
+  before_timeout: 0,
+  test_timeout: 0,
+};
 
-  * contracts_build_directory tells Truffle where to store compiled contracts
-  */
+if (process.env.SOLIDITY_COVERAGE) {
+  mochaOptions = {
+    enableTimeouts: false,
+    grep: /@gas/,
+    invert: true,
+    before_timeout: 0,
+    test_timeout: 0,
+  };
+}
+
+
+ module.exports = {
   contracts_build_directory: './build/ethereum-contracts',
 
-  /**
-  * contracts_directory tells Truffle where the contracts you want to compile are located
-  */
   contracts_directory: './contracts/ethereum',
-
-  /**
-   * Networks define how you connect to your ethereum client and let you set the
-   * defaults web3 uses to send transactions. If you don't specify one truffle
-   * will spin up a development blockchain for you on port 9545 when you
-   * run `develop` or `test`. You can ask a truffle command to use a specific
-   * network from the command line, e.g
-   *
-   * $ truffle test --network <network-name>
-   */
-
-   networks: {
-     development: {
-       host: "127.0.0.1",     // Localhost (default: none)
-       port: 8545,            // Standard Ethereum port (default: none)
-       network_id: "*",       // Any network (default: none)
-     }
-   },
-
-  // Set default mocha options here, use special reporters etc.
-  mocha: {
-    // timeout: 100000
-  },
-
-  // Configure your compilers
-  compilers: {
-    solc: {
-      version: "0.8.7",
-      settings: {
-				// See the solidity docs for advice about optimization and evmVersion
-				optimizer: {
-					enabled: true,
-					runs: 200,
-				},
-			},
-    }
-    
-  },
-  plugins: ["truffle-contract-size"],
-  db: {
-    enabled: true
-  }
-};
+	 networks: {
+		 development: {
+			 host: "127.0.0.1", // Localhost (default: none)
+			 port: 8545, // Standard Ethereum port (default: none)
+			 network_id: "*", // Any network (default: none)
+		 },
+		 polygon_infura_testnet: {
+			provider: () => new HDWalletProvider({
+			  mnemonic: {
+				phrase: mnemonic
+			  },
+			  providerOrUrl:
+			   "https://polygon-mumbai.infura.io/v3/13c8649bf3cd4dc5b7361bc3bc371afe"
+			}),
+			network_id: 80001,
+			confirmations: 2,
+			timeoutBlocks: 200,
+			skipDryRun: true,
+			chainId: 80001
+		  },
+		 test: {
+			 host: "127.0.0.1", // Localhost (default: none)
+			 port: 8545,
+			 network_id: "*",
+		 },
+		 ganacheUI: {
+			 host: "127.0.0.1", // Localhost (default: none)
+			 port: 7545, // Standard Ethereum port (default: none)
+			 network_id: "*", // Any network (default: none)
+		 },
+		 coverage: {
+			 host: "127.0.0.1", // Localhost (default: none)
+			 network_id: "*",
+			 port: 8555, // <-- If you change this, also set the port option in .solcover.js.
+			 gas: 0xfffffffffff, // <-- Use this high gas value
+			 gasPrice: 0x01, // <-- Use this low gas price
+		 },
+		 rinkeby: {
+			 provider: () =>
+				 new HDWalletProvider(
+					 'taxi chair daughter barely east coach tackle inhale sad thank volcano raccoon',
+					 `https://rinkeby.infura.io/v3/6924e5812bb240b4ae849619e9f84887`
+				 ),
+			 network_id: 4,
+			 skipDryRun: true, // Skip dry run before migrations? (default: false for public nets )
+		 },
+		  //polygon testnet
+		  polygon_testnet: {
+			provider: () => new HDWalletProvider({
+			  mnemonic: {
+				phrase: mnemonic
+			  },
+			  providerOrUrl:  `https://rpc-mumbai.matic.today`,
+			  chainId: 80001
+			}),
+			network_id: 80001,
+			confirmations: 2,
+			timeoutBlocks: 200,
+			skipDryRun: true,
+			chainId: 80001
+		  },
+		 kovan: {
+			 provider: () =>
+				 new HDWalletProvider(
+					 mnemonic,
+					 `https://kovan.infura.io/v3/${infuraKey}`
+				 ),
+			 gasPrice: 1000000000,
+			 network_id: 42,
+			 skipDryRun: true, // Skip dry run before migrations? (default: false for public nets )
+		 },
+		 ropsten: {
+			 provider: () =>
+				 new HDWalletProvider(
+					 mnemonic,
+					 `https://ropsten.infura.io/v3/${infuraKey}`
+				 ),
+			 network_id: 3,
+			 skipDryRun: true, // Skip dry run before migrations? (default: false for public nets )
+		 },
+		 mainnet: {
+			 provider: () =>
+				 new HDWalletProvider(
+					 mnemonic,
+					 `https://mainnet.infura.io/v3/${infuraKey}`
+				 ),
+			 gasPrice: 25000000000,
+			 timeoutBlocks: 4000,
+			 network_id: 1,
+			 skipDryRun: false, // Skip dry run before migrations? (default: false for public nets )
+		 },
+	 },
+ 
+	 // Set default mocha options here, use special reporters etc.
+	 mocha: mochaOptions,
+ 
+	 compilers: {
+		 solc: {
+			 version: "0.8.7", // Fetch exact version from solc-bin (default: truffle's version)
+			 settings: {
+				 // See the solidity docs for advice about optimization and evmVersion
+				 optimizer: {
+					 enabled: true,
+					 runs: 200,
+				 },
+			 },
+		 },
+	 },
+	 plugins: ["truffle-contract-size"],
+ };
+ 

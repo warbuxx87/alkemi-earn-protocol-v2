@@ -27,29 +27,29 @@
       "type": "event"
     }
   ],
-  "metadata": "{\"compiler\":{\"version\":\"0.8.7+commit.e28d00a7\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"error\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"info\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"detail\",\"type\":\"uint256\"}],\"name\":\"Failure\",\"type\":\"event\"}],\"devdoc\":{\"events\":{\"Failure(uint256,uint256,uint256)\":{\"details\":\"`error` corresponds to enum Error; `info` corresponds to enum FailureInfo, and `detail` is an arbitrary contract-specific code that enables us to report opaque error codes from upgradeable contracts.\"}},\"kind\":\"dev\",\"methods\":{},\"version\":1},\"userdoc\":{\"kind\":\"user\",\"methods\":{},\"version\":1}},\"settings\":{\"compilationTarget\":{\"project:/contracts/ethereum/ErrorReporter.sol\":\"ErrorReporter\"},\"evmVersion\":\"london\",\"libraries\":{},\"metadata\":{\"bytecodeHash\":\"ipfs\"},\"optimizer\":{\"enabled\":true,\"runs\":1},\"remappings\":[]},\"sources\":{\"project:/contracts/ethereum/ErrorReporter.sol\":{\"keccak256\":\"0x49564ec71158abd8a52ce30440dc390dc417d57279da8740ca039f3dc48dbaf6\",\"license\":\"MIT\",\"urls\":[\"bzz-raw://b67263d7add52777cd922c75f9dfb9ba34029646502d7bf6c967b6b91d739c8d\",\"dweb:/ipfs/QmQkTDiaeZDdTZ3wd44x1kvLpZLMRUWgmYG9hAizpQQmtt\"]}},\"version\":1}",
-  "bytecode": "0x6080604052348015600f57600080fd5b50603f80601d6000396000f3fe6080604052600080fdfea264697066735822122091877040ce7a44378681e8e825c2254b5591c77681316f6e3d8800ec797aea6f64736f6c63430008070033",
-  "deployedBytecode": "0x6080604052600080fdfea264697066735822122091877040ce7a44378681e8e825c2254b5591c77681316f6e3d8800ec797aea6f64736f6c63430008070033",
+  "metadata": "{\"compiler\":{\"version\":\"0.8.7+commit.e28d00a7\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"error\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"info\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"detail\",\"type\":\"uint256\"}],\"name\":\"Failure\",\"type\":\"event\"}],\"devdoc\":{\"events\":{\"Failure(uint256,uint256,uint256)\":{\"details\":\"`error` corresponds to enum Error; `info` corresponds to enum FailureInfo, and `detail` is an arbitrary contract-specific code that enables us to report opaque error codes from upgradeable contracts.\"}},\"kind\":\"dev\",\"methods\":{},\"version\":1},\"userdoc\":{\"kind\":\"user\",\"methods\":{},\"version\":1}},\"settings\":{\"compilationTarget\":{\"project:/contracts/ethereum/ErrorReporter.sol\":\"ErrorReporter\"},\"evmVersion\":\"london\",\"libraries\":{},\"metadata\":{\"bytecodeHash\":\"ipfs\"},\"optimizer\":{\"enabled\":true,\"runs\":200},\"remappings\":[]},\"sources\":{\"project:/contracts/ethereum/ErrorReporter.sol\":{\"keccak256\":\"0x49564ec71158abd8a52ce30440dc390dc417d57279da8740ca039f3dc48dbaf6\",\"license\":\"MIT\",\"urls\":[\"bzz-raw://b67263d7add52777cd922c75f9dfb9ba34029646502d7bf6c967b6b91d739c8d\",\"dweb:/ipfs/QmQkTDiaeZDdTZ3wd44x1kvLpZLMRUWgmYG9hAizpQQmtt\"]}},\"version\":1}",
+  "bytecode": "0x6080604052348015600f57600080fd5b50603f80601d6000396000f3fe6080604052600080fdfea26469706673582212205c09e3fb70e8f3e86116def4a218977a62beb1eea809f187c8b6657dbe24993064736f6c63430008070033",
+  "deployedBytecode": "0x6080604052600080fdfea26469706673582212205c09e3fb70e8f3e86116def4a218977a62beb1eea809f187c8b6657dbe24993064736f6c63430008070033",
   "immutableReferences": {},
   "generatedSources": [],
   "deployedGeneratedSources": [],
   "sourceMap": "56:7665:8:-:0;;;;;;;;;;;;;;;;;;;",
   "deployedSourceMap": "56:7665:8:-:0;;;;;",
   "source": "// SPDX-License-Identifier: MIT\npragma solidity 0.8.7;\n\ncontract ErrorReporter {\n    /**\n     * @dev `error` corresponds to enum Error; `info` corresponds to enum FailureInfo, and `detail` is an arbitrary\n     * contract-specific code that enables us to report opaque error codes from upgradeable contracts.\n     */\n    event Failure(uint256 error, uint256 info, uint256 detail);\n\n    enum Error {\n        NO_ERROR,\n        OPAQUE_ERROR, // To be used when reporting errors from upgradeable contracts; the opaque code should be given as `detail` in the `Failure` event\n        UNAUTHORIZED,\n        INTEGER_OVERFLOW,\n        INTEGER_UNDERFLOW,\n        DIVISION_BY_ZERO,\n        BAD_INPUT,\n        TOKEN_INSUFFICIENT_ALLOWANCE,\n        TOKEN_INSUFFICIENT_BALANCE,\n        TOKEN_TRANSFER_FAILED,\n        MARKET_NOT_SUPPORTED,\n        SUPPLY_RATE_CALCULATION_FAILED,\n        BORROW_RATE_CALCULATION_FAILED,\n        TOKEN_INSUFFICIENT_CASH,\n        TOKEN_TRANSFER_OUT_FAILED,\n        INSUFFICIENT_LIQUIDITY,\n        INSUFFICIENT_BALANCE,\n        INVALID_COLLATERAL_RATIO,\n        MISSING_ASSET_PRICE,\n        EQUITY_INSUFFICIENT_BALANCE,\n        INVALID_CLOSE_AMOUNT_REQUESTED,\n        ASSET_NOT_PRICED,\n        INVALID_LIQUIDATION_DISCOUNT,\n        INVALID_COMBINED_RISK_PARAMETERS,\n        ZERO_ORACLE_ADDRESS,\n        CONTRACT_PAUSED,\n        KYC_ADMIN_CHECK_FAILED,\n        KYC_ADMIN_ADD_OR_DELETE_ADMIN_CHECK_FAILED,\n        KYC_CUSTOMER_VERIFICATION_CHECK_FAILED,\n        LIQUIDATOR_CHECK_FAILED,\n        LIQUIDATOR_ADD_OR_DELETE_ADMIN_CHECK_FAILED,\n        SET_WETH_ADDRESS_ADMIN_CHECK_FAILED,\n        WETH_ADDRESS_NOT_SET_ERROR,\n        ETHER_AMOUNT_MISMATCH_ERROR\n    }\n\n    /**\n     * Note: FailureInfo (but not Error) is kept in alphabetical order\n     *       This is because FailureInfo grows significantly faster, and\n     *       the order of Error has some meaning, while the order of FailureInfo\n     *       is entirely arbitrary.\n     */\n    enum FailureInfo {\n        ACCEPT_ADMIN_PENDING_ADMIN_CHECK,\n        BORROW_ACCOUNT_LIQUIDITY_CALCULATION_FAILED,\n        BORROW_ACCOUNT_SHORTFALL_PRESENT,\n        BORROW_ACCUMULATED_BALANCE_CALCULATION_FAILED,\n        BORROW_AMOUNT_LIQUIDITY_SHORTFALL,\n        BORROW_AMOUNT_VALUE_CALCULATION_FAILED,\n        BORROW_CONTRACT_PAUSED,\n        BORROW_MARKET_NOT_SUPPORTED,\n        BORROW_NEW_BORROW_INDEX_CALCULATION_FAILED,\n        BORROW_NEW_BORROW_RATE_CALCULATION_FAILED,\n        BORROW_NEW_SUPPLY_INDEX_CALCULATION_FAILED,\n        BORROW_NEW_SUPPLY_RATE_CALCULATION_FAILED,\n        BORROW_NEW_TOTAL_BALANCE_CALCULATION_FAILED,\n        BORROW_NEW_TOTAL_BORROW_CALCULATION_FAILED,\n        BORROW_NEW_TOTAL_CASH_CALCULATION_FAILED,\n        BORROW_ORIGINATION_FEE_CALCULATION_FAILED,\n        BORROW_TRANSFER_OUT_FAILED,\n        EQUITY_WITHDRAWAL_AMOUNT_VALIDATION,\n        EQUITY_WITHDRAWAL_CALCULATE_EQUITY,\n        EQUITY_WITHDRAWAL_MODEL_OWNER_CHECK,\n        EQUITY_WITHDRAWAL_TRANSFER_OUT_FAILED,\n        LIQUIDATE_ACCUMULATED_BORROW_BALANCE_CALCULATION_FAILED,\n        LIQUIDATE_ACCUMULATED_SUPPLY_BALANCE_CALCULATION_FAILED_BORROWER_COLLATERAL_ASSET,\n        LIQUIDATE_ACCUMULATED_SUPPLY_BALANCE_CALCULATION_FAILED_LIQUIDATOR_COLLATERAL_ASSET,\n        LIQUIDATE_AMOUNT_SEIZE_CALCULATION_FAILED,\n        LIQUIDATE_BORROW_DENOMINATED_COLLATERAL_CALCULATION_FAILED,\n        LIQUIDATE_CLOSE_AMOUNT_TOO_HIGH,\n        LIQUIDATE_CONTRACT_PAUSED,\n        LIQUIDATE_DISCOUNTED_REPAY_TO_EVEN_AMOUNT_CALCULATION_FAILED,\n        LIQUIDATE_NEW_BORROW_INDEX_CALCULATION_FAILED_BORROWED_ASSET,\n        LIQUIDATE_NEW_BORROW_INDEX_CALCULATION_FAILED_COLLATERAL_ASSET,\n        LIQUIDATE_NEW_BORROW_RATE_CALCULATION_FAILED_BORROWED_ASSET,\n        LIQUIDATE_NEW_SUPPLY_INDEX_CALCULATION_FAILED_BORROWED_ASSET,\n        LIQUIDATE_NEW_SUPPLY_INDEX_CALCULATION_FAILED_COLLATERAL_ASSET,\n        LIQUIDATE_NEW_SUPPLY_RATE_CALCULATION_FAILED_BORROWED_ASSET,\n        LIQUIDATE_NEW_TOTAL_BORROW_CALCULATION_FAILED_BORROWED_ASSET,\n        LIQUIDATE_NEW_TOTAL_CASH_CALCULATION_FAILED_BORROWED_ASSET,\n        LIQUIDATE_NEW_TOTAL_SUPPLY_BALANCE_CALCULATION_FAILED_BORROWER_COLLATERAL_ASSET,\n        LIQUIDATE_NEW_TOTAL_SUPPLY_BALANCE_CALCULATION_FAILED_LIQUIDATOR_COLLATERAL_ASSET,\n        LIQUIDATE_FETCH_ASSET_PRICE_FAILED,\n        LIQUIDATE_TRANSFER_IN_FAILED,\n        LIQUIDATE_TRANSFER_IN_NOT_POSSIBLE,\n        REPAY_BORROW_ACCUMULATED_BALANCE_CALCULATION_FAILED,\n        REPAY_BORROW_CONTRACT_PAUSED,\n        REPAY_BORROW_NEW_BORROW_INDEX_CALCULATION_FAILED,\n        REPAY_BORROW_NEW_BORROW_RATE_CALCULATION_FAILED,\n        REPAY_BORROW_NEW_SUPPLY_INDEX_CALCULATION_FAILED,\n        REPAY_BORROW_NEW_SUPPLY_RATE_CALCULATION_FAILED,\n        REPAY_BORROW_NEW_TOTAL_BALANCE_CALCULATION_FAILED,\n        REPAY_BORROW_NEW_TOTAL_BORROW_CALCULATION_FAILED,\n        REPAY_BORROW_NEW_TOTAL_CASH_CALCULATION_FAILED,\n        REPAY_BORROW_TRANSFER_IN_FAILED,\n        REPAY_BORROW_TRANSFER_IN_NOT_POSSIBLE,\n        SET_ASSET_PRICE_CHECK_ORACLE,\n        SET_MARKET_INTEREST_RATE_MODEL_OWNER_CHECK,\n        SET_ORACLE_OWNER_CHECK,\n        SET_ORIGINATION_FEE_OWNER_CHECK,\n        SET_PAUSED_OWNER_CHECK,\n        SET_PENDING_ADMIN_OWNER_CHECK,\n        SET_RISK_PARAMETERS_OWNER_CHECK,\n        SET_RISK_PARAMETERS_VALIDATION,\n        SUPPLY_ACCUMULATED_BALANCE_CALCULATION_FAILED,\n        SUPPLY_CONTRACT_PAUSED,\n        SUPPLY_MARKET_NOT_SUPPORTED,\n        SUPPLY_NEW_BORROW_INDEX_CALCULATION_FAILED,\n        SUPPLY_NEW_BORROW_RATE_CALCULATION_FAILED,\n        SUPPLY_NEW_SUPPLY_INDEX_CALCULATION_FAILED,\n        SUPPLY_NEW_SUPPLY_RATE_CALCULATION_FAILED,\n        SUPPLY_NEW_TOTAL_BALANCE_CALCULATION_FAILED,\n        SUPPLY_NEW_TOTAL_CASH_CALCULATION_FAILED,\n        SUPPLY_NEW_TOTAL_SUPPLY_CALCULATION_FAILED,\n        SUPPLY_TRANSFER_IN_FAILED,\n        SUPPLY_TRANSFER_IN_NOT_POSSIBLE,\n        SUPPORT_MARKET_FETCH_PRICE_FAILED,\n        SUPPORT_MARKET_OWNER_CHECK,\n        SUPPORT_MARKET_PRICE_CHECK,\n        SUSPEND_MARKET_OWNER_CHECK,\n        WITHDRAW_ACCOUNT_LIQUIDITY_CALCULATION_FAILED,\n        WITHDRAW_ACCOUNT_SHORTFALL_PRESENT,\n        WITHDRAW_ACCUMULATED_BALANCE_CALCULATION_FAILED,\n        WITHDRAW_AMOUNT_LIQUIDITY_SHORTFALL,\n        WITHDRAW_AMOUNT_VALUE_CALCULATION_FAILED,\n        WITHDRAW_CAPACITY_CALCULATION_FAILED,\n        WITHDRAW_CONTRACT_PAUSED,\n        WITHDRAW_NEW_BORROW_INDEX_CALCULATION_FAILED,\n        WITHDRAW_NEW_BORROW_RATE_CALCULATION_FAILED,\n        WITHDRAW_NEW_SUPPLY_INDEX_CALCULATION_FAILED,\n        WITHDRAW_NEW_SUPPLY_RATE_CALCULATION_FAILED,\n        WITHDRAW_NEW_TOTAL_BALANCE_CALCULATION_FAILED,\n        WITHDRAW_NEW_TOTAL_SUPPLY_CALCULATION_FAILED,\n        WITHDRAW_TRANSFER_OUT_FAILED,\n        WITHDRAW_TRANSFER_OUT_NOT_POSSIBLE,\n        KYC_ADMIN_CHECK_FAILED,\n        KYC_ADMIN_ADD_OR_DELETE_ADMIN_CHECK_FAILED,\n        KYC_CUSTOMER_VERIFICATION_CHECK_FAILED,\n        LIQUIDATOR_CHECK_FAILED,\n        LIQUIDATOR_ADD_OR_DELETE_ADMIN_CHECK_FAILED,\n        SET_WETH_ADDRESS_ADMIN_CHECK_FAILED,\n        WETH_ADDRESS_NOT_SET_ERROR,\n        SEND_ETHER_ADMIN_CHECK_FAILED,\n        ETHER_AMOUNT_MISMATCH_ERROR\n    }\n\n    /**\n     * @dev use this when reporting a known error from the Alkemi Earn Verified or a non-upgradeable collaborator\n     */\n    function fail(Error err, FailureInfo info) internal returns (uint256) {\n        emit Failure(uint256(err), uint256(info), 0);\n\n        return uint256(err);\n    }\n\n    /**\n     * @dev use this when reporting an opaque error from an upgradeable collaborator contract\n     */\n    function failOpaque(FailureInfo info, uint256 opaqueError)\n        internal\n        returns (uint256)\n    {\n        emit Failure(uint256(Error.OPAQUE_ERROR), uint256(info), opaqueError);\n\n        return uint256(Error.OPAQUE_ERROR);\n    }\n}",
-  "sourcePath": "/Users/preethisjv/Documents/mumbai-test/contracts/ethereum/ErrorReporter.sol",
+  "sourcePath": "/Users/preethisjv/Documents/Alkemi/deployV2Rinkeby/alkemi-earn-protocol-v2/contracts/ethereum/ErrorReporter.sol",
   "ast": {
     "absolutePath": "project:/contracts/ethereum/ErrorReporter.sol",
     "exportedSymbols": {
       "ErrorReporter": [
-        14853
+        14049
       ]
     },
-    "id": 14854,
+    "id": 14050,
     "license": "MIT",
     "nodeType": "SourceUnit",
     "nodes": [
       {
-        "id": 14645,
+        "id": 13841,
         "literals": [
           "solidity",
           "0.8",
@@ -64,9 +64,9 @@
         "contractDependencies": [],
         "contractKind": "contract",
         "fullyImplemented": true,
-        "id": 14853,
+        "id": 14049,
         "linearizedBaseContracts": [
-          14853
+          14049
         ],
         "name": "ErrorReporter",
         "nameLocation": "65:13:8",
@@ -75,28 +75,28 @@
           {
             "anonymous": false,
             "documentation": {
-              "id": 14646,
+              "id": 13842,
               "nodeType": "StructuredDocumentation",
               "src": "85:230:8",
               "text": " @dev `error` corresponds to enum Error; `info` corresponds to enum FailureInfo, and `detail` is an arbitrary\n contract-specific code that enables us to report opaque error codes from upgradeable contracts."
             },
-            "id": 14654,
+            "id": 13850,
             "name": "Failure",
             "nameLocation": "326:7:8",
             "nodeType": "EventDefinition",
             "parameters": {
-              "id": 14653,
+              "id": 13849,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 14648,
+                  "id": 13844,
                   "indexed": false,
                   "mutability": "mutable",
                   "name": "error",
                   "nameLocation": "342:5:8",
                   "nodeType": "VariableDeclaration",
-                  "scope": 14654,
+                  "scope": 13850,
                   "src": "334:13:8",
                   "stateVariable": false,
                   "storageLocation": "default",
@@ -105,7 +105,7 @@
                     "typeString": "uint256"
                   },
                   "typeName": {
-                    "id": 14647,
+                    "id": 13843,
                     "name": "uint256",
                     "nodeType": "ElementaryTypeName",
                     "src": "334:7:8",
@@ -118,13 +118,13 @@
                 },
                 {
                   "constant": false,
-                  "id": 14650,
+                  "id": 13846,
                   "indexed": false,
                   "mutability": "mutable",
                   "name": "info",
                   "nameLocation": "357:4:8",
                   "nodeType": "VariableDeclaration",
-                  "scope": 14654,
+                  "scope": 13850,
                   "src": "349:12:8",
                   "stateVariable": false,
                   "storageLocation": "default",
@@ -133,7 +133,7 @@
                     "typeString": "uint256"
                   },
                   "typeName": {
-                    "id": 14649,
+                    "id": 13845,
                     "name": "uint256",
                     "nodeType": "ElementaryTypeName",
                     "src": "349:7:8",
@@ -146,13 +146,13 @@
                 },
                 {
                   "constant": false,
-                  "id": 14652,
+                  "id": 13848,
                   "indexed": false,
                   "mutability": "mutable",
                   "name": "detail",
                   "nameLocation": "371:6:8",
                   "nodeType": "VariableDeclaration",
-                  "scope": 14654,
+                  "scope": 13850,
                   "src": "363:14:8",
                   "stateVariable": false,
                   "storageLocation": "default",
@@ -161,7 +161,7 @@
                     "typeString": "uint256"
                   },
                   "typeName": {
-                    "id": 14651,
+                    "id": 13847,
                     "name": "uint256",
                     "nodeType": "ElementaryTypeName",
                     "src": "363:7:8",
@@ -179,241 +179,241 @@
           },
           {
             "canonicalName": "ErrorReporter.Error",
-            "id": 14689,
+            "id": 13885,
             "members": [
               {
-                "id": 14655,
+                "id": 13851,
                 "name": "NO_ERROR",
                 "nameLocation": "406:8:8",
                 "nodeType": "EnumValue",
                 "src": "406:8:8"
               },
               {
-                "id": 14656,
+                "id": 13852,
                 "name": "OPAQUE_ERROR",
                 "nameLocation": "424:12:8",
                 "nodeType": "EnumValue",
                 "src": "424:12:8"
               },
               {
-                "id": 14657,
+                "id": 13853,
                 "name": "UNAUTHORIZED",
                 "nameLocation": "577:12:8",
                 "nodeType": "EnumValue",
                 "src": "577:12:8"
               },
               {
-                "id": 14658,
+                "id": 13854,
                 "name": "INTEGER_OVERFLOW",
                 "nameLocation": "599:16:8",
                 "nodeType": "EnumValue",
                 "src": "599:16:8"
               },
               {
-                "id": 14659,
+                "id": 13855,
                 "name": "INTEGER_UNDERFLOW",
                 "nameLocation": "625:17:8",
                 "nodeType": "EnumValue",
                 "src": "625:17:8"
               },
               {
-                "id": 14660,
+                "id": 13856,
                 "name": "DIVISION_BY_ZERO",
                 "nameLocation": "652:16:8",
                 "nodeType": "EnumValue",
                 "src": "652:16:8"
               },
               {
-                "id": 14661,
+                "id": 13857,
                 "name": "BAD_INPUT",
                 "nameLocation": "678:9:8",
                 "nodeType": "EnumValue",
                 "src": "678:9:8"
               },
               {
-                "id": 14662,
+                "id": 13858,
                 "name": "TOKEN_INSUFFICIENT_ALLOWANCE",
                 "nameLocation": "697:28:8",
                 "nodeType": "EnumValue",
                 "src": "697:28:8"
               },
               {
-                "id": 14663,
+                "id": 13859,
                 "name": "TOKEN_INSUFFICIENT_BALANCE",
                 "nameLocation": "735:26:8",
                 "nodeType": "EnumValue",
                 "src": "735:26:8"
               },
               {
-                "id": 14664,
+                "id": 13860,
                 "name": "TOKEN_TRANSFER_FAILED",
                 "nameLocation": "771:21:8",
                 "nodeType": "EnumValue",
                 "src": "771:21:8"
               },
               {
-                "id": 14665,
+                "id": 13861,
                 "name": "MARKET_NOT_SUPPORTED",
                 "nameLocation": "802:20:8",
                 "nodeType": "EnumValue",
                 "src": "802:20:8"
               },
               {
-                "id": 14666,
+                "id": 13862,
                 "name": "SUPPLY_RATE_CALCULATION_FAILED",
                 "nameLocation": "832:30:8",
                 "nodeType": "EnumValue",
                 "src": "832:30:8"
               },
               {
-                "id": 14667,
+                "id": 13863,
                 "name": "BORROW_RATE_CALCULATION_FAILED",
                 "nameLocation": "872:30:8",
                 "nodeType": "EnumValue",
                 "src": "872:30:8"
               },
               {
-                "id": 14668,
+                "id": 13864,
                 "name": "TOKEN_INSUFFICIENT_CASH",
                 "nameLocation": "912:23:8",
                 "nodeType": "EnumValue",
                 "src": "912:23:8"
               },
               {
-                "id": 14669,
+                "id": 13865,
                 "name": "TOKEN_TRANSFER_OUT_FAILED",
                 "nameLocation": "945:25:8",
                 "nodeType": "EnumValue",
                 "src": "945:25:8"
               },
               {
-                "id": 14670,
+                "id": 13866,
                 "name": "INSUFFICIENT_LIQUIDITY",
                 "nameLocation": "980:22:8",
                 "nodeType": "EnumValue",
                 "src": "980:22:8"
               },
               {
-                "id": 14671,
+                "id": 13867,
                 "name": "INSUFFICIENT_BALANCE",
                 "nameLocation": "1012:20:8",
                 "nodeType": "EnumValue",
                 "src": "1012:20:8"
               },
               {
-                "id": 14672,
+                "id": 13868,
                 "name": "INVALID_COLLATERAL_RATIO",
                 "nameLocation": "1042:24:8",
                 "nodeType": "EnumValue",
                 "src": "1042:24:8"
               },
               {
-                "id": 14673,
+                "id": 13869,
                 "name": "MISSING_ASSET_PRICE",
                 "nameLocation": "1076:19:8",
                 "nodeType": "EnumValue",
                 "src": "1076:19:8"
               },
               {
-                "id": 14674,
+                "id": 13870,
                 "name": "EQUITY_INSUFFICIENT_BALANCE",
                 "nameLocation": "1105:27:8",
                 "nodeType": "EnumValue",
                 "src": "1105:27:8"
               },
               {
-                "id": 14675,
+                "id": 13871,
                 "name": "INVALID_CLOSE_AMOUNT_REQUESTED",
                 "nameLocation": "1142:30:8",
                 "nodeType": "EnumValue",
                 "src": "1142:30:8"
               },
               {
-                "id": 14676,
+                "id": 13872,
                 "name": "ASSET_NOT_PRICED",
                 "nameLocation": "1182:16:8",
                 "nodeType": "EnumValue",
                 "src": "1182:16:8"
               },
               {
-                "id": 14677,
+                "id": 13873,
                 "name": "INVALID_LIQUIDATION_DISCOUNT",
                 "nameLocation": "1208:28:8",
                 "nodeType": "EnumValue",
                 "src": "1208:28:8"
               },
               {
-                "id": 14678,
+                "id": 13874,
                 "name": "INVALID_COMBINED_RISK_PARAMETERS",
                 "nameLocation": "1246:32:8",
                 "nodeType": "EnumValue",
                 "src": "1246:32:8"
               },
               {
-                "id": 14679,
+                "id": 13875,
                 "name": "ZERO_ORACLE_ADDRESS",
                 "nameLocation": "1288:19:8",
                 "nodeType": "EnumValue",
                 "src": "1288:19:8"
               },
               {
-                "id": 14680,
+                "id": 13876,
                 "name": "CONTRACT_PAUSED",
                 "nameLocation": "1317:15:8",
                 "nodeType": "EnumValue",
                 "src": "1317:15:8"
               },
               {
-                "id": 14681,
+                "id": 13877,
                 "name": "KYC_ADMIN_CHECK_FAILED",
                 "nameLocation": "1342:22:8",
                 "nodeType": "EnumValue",
                 "src": "1342:22:8"
               },
               {
-                "id": 14682,
+                "id": 13878,
                 "name": "KYC_ADMIN_ADD_OR_DELETE_ADMIN_CHECK_FAILED",
                 "nameLocation": "1374:42:8",
                 "nodeType": "EnumValue",
                 "src": "1374:42:8"
               },
               {
-                "id": 14683,
+                "id": 13879,
                 "name": "KYC_CUSTOMER_VERIFICATION_CHECK_FAILED",
                 "nameLocation": "1426:38:8",
                 "nodeType": "EnumValue",
                 "src": "1426:38:8"
               },
               {
-                "id": 14684,
+                "id": 13880,
                 "name": "LIQUIDATOR_CHECK_FAILED",
                 "nameLocation": "1474:23:8",
                 "nodeType": "EnumValue",
                 "src": "1474:23:8"
               },
               {
-                "id": 14685,
+                "id": 13881,
                 "name": "LIQUIDATOR_ADD_OR_DELETE_ADMIN_CHECK_FAILED",
                 "nameLocation": "1507:43:8",
                 "nodeType": "EnumValue",
                 "src": "1507:43:8"
               },
               {
-                "id": 14686,
+                "id": 13882,
                 "name": "SET_WETH_ADDRESS_ADMIN_CHECK_FAILED",
                 "nameLocation": "1560:35:8",
                 "nodeType": "EnumValue",
                 "src": "1560:35:8"
               },
               {
-                "id": 14687,
+                "id": 13883,
                 "name": "WETH_ADDRESS_NOT_SET_ERROR",
                 "nameLocation": "1605:26:8",
                 "nodeType": "EnumValue",
                 "src": "1605:26:8"
               },
               {
-                "id": 14688,
+                "id": 13884,
                 "name": "ETHER_AMOUNT_MISMATCH_ERROR",
                 "nameLocation": "1641:27:8",
                 "nodeType": "EnumValue",
@@ -427,710 +427,710 @@
           },
           {
             "canonicalName": "ErrorReporter.FailureInfo",
-            "id": 14791,
+            "id": 13987,
             "members": [
               {
-                "id": 14690,
+                "id": 13886,
                 "name": "ACCEPT_ADMIN_PENDING_ADMIN_CHECK",
                 "nameLocation": "1984:32:8",
                 "nodeType": "EnumValue",
                 "src": "1984:32:8"
               },
               {
-                "id": 14691,
+                "id": 13887,
                 "name": "BORROW_ACCOUNT_LIQUIDITY_CALCULATION_FAILED",
                 "nameLocation": "2026:43:8",
                 "nodeType": "EnumValue",
                 "src": "2026:43:8"
               },
               {
-                "id": 14692,
+                "id": 13888,
                 "name": "BORROW_ACCOUNT_SHORTFALL_PRESENT",
                 "nameLocation": "2079:32:8",
                 "nodeType": "EnumValue",
                 "src": "2079:32:8"
               },
               {
-                "id": 14693,
+                "id": 13889,
                 "name": "BORROW_ACCUMULATED_BALANCE_CALCULATION_FAILED",
                 "nameLocation": "2121:45:8",
                 "nodeType": "EnumValue",
                 "src": "2121:45:8"
               },
               {
-                "id": 14694,
+                "id": 13890,
                 "name": "BORROW_AMOUNT_LIQUIDITY_SHORTFALL",
                 "nameLocation": "2176:33:8",
                 "nodeType": "EnumValue",
                 "src": "2176:33:8"
               },
               {
-                "id": 14695,
+                "id": 13891,
                 "name": "BORROW_AMOUNT_VALUE_CALCULATION_FAILED",
                 "nameLocation": "2219:38:8",
                 "nodeType": "EnumValue",
                 "src": "2219:38:8"
               },
               {
-                "id": 14696,
+                "id": 13892,
                 "name": "BORROW_CONTRACT_PAUSED",
                 "nameLocation": "2267:22:8",
                 "nodeType": "EnumValue",
                 "src": "2267:22:8"
               },
               {
-                "id": 14697,
+                "id": 13893,
                 "name": "BORROW_MARKET_NOT_SUPPORTED",
                 "nameLocation": "2299:27:8",
                 "nodeType": "EnumValue",
                 "src": "2299:27:8"
               },
               {
-                "id": 14698,
+                "id": 13894,
                 "name": "BORROW_NEW_BORROW_INDEX_CALCULATION_FAILED",
                 "nameLocation": "2336:42:8",
                 "nodeType": "EnumValue",
                 "src": "2336:42:8"
               },
               {
-                "id": 14699,
+                "id": 13895,
                 "name": "BORROW_NEW_BORROW_RATE_CALCULATION_FAILED",
                 "nameLocation": "2388:41:8",
                 "nodeType": "EnumValue",
                 "src": "2388:41:8"
               },
               {
-                "id": 14700,
+                "id": 13896,
                 "name": "BORROW_NEW_SUPPLY_INDEX_CALCULATION_FAILED",
                 "nameLocation": "2439:42:8",
                 "nodeType": "EnumValue",
                 "src": "2439:42:8"
               },
               {
-                "id": 14701,
+                "id": 13897,
                 "name": "BORROW_NEW_SUPPLY_RATE_CALCULATION_FAILED",
                 "nameLocation": "2491:41:8",
                 "nodeType": "EnumValue",
                 "src": "2491:41:8"
               },
               {
-                "id": 14702,
+                "id": 13898,
                 "name": "BORROW_NEW_TOTAL_BALANCE_CALCULATION_FAILED",
                 "nameLocation": "2542:43:8",
                 "nodeType": "EnumValue",
                 "src": "2542:43:8"
               },
               {
-                "id": 14703,
+                "id": 13899,
                 "name": "BORROW_NEW_TOTAL_BORROW_CALCULATION_FAILED",
                 "nameLocation": "2595:42:8",
                 "nodeType": "EnumValue",
                 "src": "2595:42:8"
               },
               {
-                "id": 14704,
+                "id": 13900,
                 "name": "BORROW_NEW_TOTAL_CASH_CALCULATION_FAILED",
                 "nameLocation": "2647:40:8",
                 "nodeType": "EnumValue",
                 "src": "2647:40:8"
               },
               {
-                "id": 14705,
+                "id": 13901,
                 "name": "BORROW_ORIGINATION_FEE_CALCULATION_FAILED",
                 "nameLocation": "2697:41:8",
                 "nodeType": "EnumValue",
                 "src": "2697:41:8"
               },
               {
-                "id": 14706,
+                "id": 13902,
                 "name": "BORROW_TRANSFER_OUT_FAILED",
                 "nameLocation": "2748:26:8",
                 "nodeType": "EnumValue",
                 "src": "2748:26:8"
               },
               {
-                "id": 14707,
+                "id": 13903,
                 "name": "EQUITY_WITHDRAWAL_AMOUNT_VALIDATION",
                 "nameLocation": "2784:35:8",
                 "nodeType": "EnumValue",
                 "src": "2784:35:8"
               },
               {
-                "id": 14708,
+                "id": 13904,
                 "name": "EQUITY_WITHDRAWAL_CALCULATE_EQUITY",
                 "nameLocation": "2829:34:8",
                 "nodeType": "EnumValue",
                 "src": "2829:34:8"
               },
               {
-                "id": 14709,
+                "id": 13905,
                 "name": "EQUITY_WITHDRAWAL_MODEL_OWNER_CHECK",
                 "nameLocation": "2873:35:8",
                 "nodeType": "EnumValue",
                 "src": "2873:35:8"
               },
               {
-                "id": 14710,
+                "id": 13906,
                 "name": "EQUITY_WITHDRAWAL_TRANSFER_OUT_FAILED",
                 "nameLocation": "2918:37:8",
                 "nodeType": "EnumValue",
                 "src": "2918:37:8"
               },
               {
-                "id": 14711,
+                "id": 13907,
                 "name": "LIQUIDATE_ACCUMULATED_BORROW_BALANCE_CALCULATION_FAILED",
                 "nameLocation": "2965:55:8",
                 "nodeType": "EnumValue",
                 "src": "2965:55:8"
               },
               {
-                "id": 14712,
+                "id": 13908,
                 "name": "LIQUIDATE_ACCUMULATED_SUPPLY_BALANCE_CALCULATION_FAILED_BORROWER_COLLATERAL_ASSET",
                 "nameLocation": "3030:81:8",
                 "nodeType": "EnumValue",
                 "src": "3030:81:8"
               },
               {
-                "id": 14713,
+                "id": 13909,
                 "name": "LIQUIDATE_ACCUMULATED_SUPPLY_BALANCE_CALCULATION_FAILED_LIQUIDATOR_COLLATERAL_ASSET",
                 "nameLocation": "3121:83:8",
                 "nodeType": "EnumValue",
                 "src": "3121:83:8"
               },
               {
-                "id": 14714,
+                "id": 13910,
                 "name": "LIQUIDATE_AMOUNT_SEIZE_CALCULATION_FAILED",
                 "nameLocation": "3214:41:8",
                 "nodeType": "EnumValue",
                 "src": "3214:41:8"
               },
               {
-                "id": 14715,
+                "id": 13911,
                 "name": "LIQUIDATE_BORROW_DENOMINATED_COLLATERAL_CALCULATION_FAILED",
                 "nameLocation": "3265:58:8",
                 "nodeType": "EnumValue",
                 "src": "3265:58:8"
               },
               {
-                "id": 14716,
+                "id": 13912,
                 "name": "LIQUIDATE_CLOSE_AMOUNT_TOO_HIGH",
                 "nameLocation": "3333:31:8",
                 "nodeType": "EnumValue",
                 "src": "3333:31:8"
               },
               {
-                "id": 14717,
+                "id": 13913,
                 "name": "LIQUIDATE_CONTRACT_PAUSED",
                 "nameLocation": "3374:25:8",
                 "nodeType": "EnumValue",
                 "src": "3374:25:8"
               },
               {
-                "id": 14718,
+                "id": 13914,
                 "name": "LIQUIDATE_DISCOUNTED_REPAY_TO_EVEN_AMOUNT_CALCULATION_FAILED",
                 "nameLocation": "3409:60:8",
                 "nodeType": "EnumValue",
                 "src": "3409:60:8"
               },
               {
-                "id": 14719,
+                "id": 13915,
                 "name": "LIQUIDATE_NEW_BORROW_INDEX_CALCULATION_FAILED_BORROWED_ASSET",
                 "nameLocation": "3479:60:8",
                 "nodeType": "EnumValue",
                 "src": "3479:60:8"
               },
               {
-                "id": 14720,
+                "id": 13916,
                 "name": "LIQUIDATE_NEW_BORROW_INDEX_CALCULATION_FAILED_COLLATERAL_ASSET",
                 "nameLocation": "3549:62:8",
                 "nodeType": "EnumValue",
                 "src": "3549:62:8"
               },
               {
-                "id": 14721,
+                "id": 13917,
                 "name": "LIQUIDATE_NEW_BORROW_RATE_CALCULATION_FAILED_BORROWED_ASSET",
                 "nameLocation": "3621:59:8",
                 "nodeType": "EnumValue",
                 "src": "3621:59:8"
               },
               {
-                "id": 14722,
+                "id": 13918,
                 "name": "LIQUIDATE_NEW_SUPPLY_INDEX_CALCULATION_FAILED_BORROWED_ASSET",
                 "nameLocation": "3690:60:8",
                 "nodeType": "EnumValue",
                 "src": "3690:60:8"
               },
               {
-                "id": 14723,
+                "id": 13919,
                 "name": "LIQUIDATE_NEW_SUPPLY_INDEX_CALCULATION_FAILED_COLLATERAL_ASSET",
                 "nameLocation": "3760:62:8",
                 "nodeType": "EnumValue",
                 "src": "3760:62:8"
               },
               {
-                "id": 14724,
+                "id": 13920,
                 "name": "LIQUIDATE_NEW_SUPPLY_RATE_CALCULATION_FAILED_BORROWED_ASSET",
                 "nameLocation": "3832:59:8",
                 "nodeType": "EnumValue",
                 "src": "3832:59:8"
               },
               {
-                "id": 14725,
+                "id": 13921,
                 "name": "LIQUIDATE_NEW_TOTAL_BORROW_CALCULATION_FAILED_BORROWED_ASSET",
                 "nameLocation": "3901:60:8",
                 "nodeType": "EnumValue",
                 "src": "3901:60:8"
               },
               {
-                "id": 14726,
+                "id": 13922,
                 "name": "LIQUIDATE_NEW_TOTAL_CASH_CALCULATION_FAILED_BORROWED_ASSET",
                 "nameLocation": "3971:58:8",
                 "nodeType": "EnumValue",
                 "src": "3971:58:8"
               },
               {
-                "id": 14727,
+                "id": 13923,
                 "name": "LIQUIDATE_NEW_TOTAL_SUPPLY_BALANCE_CALCULATION_FAILED_BORROWER_COLLATERAL_ASSET",
                 "nameLocation": "4039:79:8",
                 "nodeType": "EnumValue",
                 "src": "4039:79:8"
               },
               {
-                "id": 14728,
+                "id": 13924,
                 "name": "LIQUIDATE_NEW_TOTAL_SUPPLY_BALANCE_CALCULATION_FAILED_LIQUIDATOR_COLLATERAL_ASSET",
                 "nameLocation": "4128:81:8",
                 "nodeType": "EnumValue",
                 "src": "4128:81:8"
               },
               {
-                "id": 14729,
+                "id": 13925,
                 "name": "LIQUIDATE_FETCH_ASSET_PRICE_FAILED",
                 "nameLocation": "4219:34:8",
                 "nodeType": "EnumValue",
                 "src": "4219:34:8"
               },
               {
-                "id": 14730,
+                "id": 13926,
                 "name": "LIQUIDATE_TRANSFER_IN_FAILED",
                 "nameLocation": "4263:28:8",
                 "nodeType": "EnumValue",
                 "src": "4263:28:8"
               },
               {
-                "id": 14731,
+                "id": 13927,
                 "name": "LIQUIDATE_TRANSFER_IN_NOT_POSSIBLE",
                 "nameLocation": "4301:34:8",
                 "nodeType": "EnumValue",
                 "src": "4301:34:8"
               },
               {
-                "id": 14732,
+                "id": 13928,
                 "name": "REPAY_BORROW_ACCUMULATED_BALANCE_CALCULATION_FAILED",
                 "nameLocation": "4345:51:8",
                 "nodeType": "EnumValue",
                 "src": "4345:51:8"
               },
               {
-                "id": 14733,
+                "id": 13929,
                 "name": "REPAY_BORROW_CONTRACT_PAUSED",
                 "nameLocation": "4406:28:8",
                 "nodeType": "EnumValue",
                 "src": "4406:28:8"
               },
               {
-                "id": 14734,
+                "id": 13930,
                 "name": "REPAY_BORROW_NEW_BORROW_INDEX_CALCULATION_FAILED",
                 "nameLocation": "4444:48:8",
                 "nodeType": "EnumValue",
                 "src": "4444:48:8"
               },
               {
-                "id": 14735,
+                "id": 13931,
                 "name": "REPAY_BORROW_NEW_BORROW_RATE_CALCULATION_FAILED",
                 "nameLocation": "4502:47:8",
                 "nodeType": "EnumValue",
                 "src": "4502:47:8"
               },
               {
-                "id": 14736,
+                "id": 13932,
                 "name": "REPAY_BORROW_NEW_SUPPLY_INDEX_CALCULATION_FAILED",
                 "nameLocation": "4559:48:8",
                 "nodeType": "EnumValue",
                 "src": "4559:48:8"
               },
               {
-                "id": 14737,
+                "id": 13933,
                 "name": "REPAY_BORROW_NEW_SUPPLY_RATE_CALCULATION_FAILED",
                 "nameLocation": "4617:47:8",
                 "nodeType": "EnumValue",
                 "src": "4617:47:8"
               },
               {
-                "id": 14738,
+                "id": 13934,
                 "name": "REPAY_BORROW_NEW_TOTAL_BALANCE_CALCULATION_FAILED",
                 "nameLocation": "4674:49:8",
                 "nodeType": "EnumValue",
                 "src": "4674:49:8"
               },
               {
-                "id": 14739,
+                "id": 13935,
                 "name": "REPAY_BORROW_NEW_TOTAL_BORROW_CALCULATION_FAILED",
                 "nameLocation": "4733:48:8",
                 "nodeType": "EnumValue",
                 "src": "4733:48:8"
               },
               {
-                "id": 14740,
+                "id": 13936,
                 "name": "REPAY_BORROW_NEW_TOTAL_CASH_CALCULATION_FAILED",
                 "nameLocation": "4791:46:8",
                 "nodeType": "EnumValue",
                 "src": "4791:46:8"
               },
               {
-                "id": 14741,
+                "id": 13937,
                 "name": "REPAY_BORROW_TRANSFER_IN_FAILED",
                 "nameLocation": "4847:31:8",
                 "nodeType": "EnumValue",
                 "src": "4847:31:8"
               },
               {
-                "id": 14742,
+                "id": 13938,
                 "name": "REPAY_BORROW_TRANSFER_IN_NOT_POSSIBLE",
                 "nameLocation": "4888:37:8",
                 "nodeType": "EnumValue",
                 "src": "4888:37:8"
               },
               {
-                "id": 14743,
+                "id": 13939,
                 "name": "SET_ASSET_PRICE_CHECK_ORACLE",
                 "nameLocation": "4935:28:8",
                 "nodeType": "EnumValue",
                 "src": "4935:28:8"
               },
               {
-                "id": 14744,
+                "id": 13940,
                 "name": "SET_MARKET_INTEREST_RATE_MODEL_OWNER_CHECK",
                 "nameLocation": "4973:42:8",
                 "nodeType": "EnumValue",
                 "src": "4973:42:8"
               },
               {
-                "id": 14745,
+                "id": 13941,
                 "name": "SET_ORACLE_OWNER_CHECK",
                 "nameLocation": "5025:22:8",
                 "nodeType": "EnumValue",
                 "src": "5025:22:8"
               },
               {
-                "id": 14746,
+                "id": 13942,
                 "name": "SET_ORIGINATION_FEE_OWNER_CHECK",
                 "nameLocation": "5057:31:8",
                 "nodeType": "EnumValue",
                 "src": "5057:31:8"
               },
               {
-                "id": 14747,
+                "id": 13943,
                 "name": "SET_PAUSED_OWNER_CHECK",
                 "nameLocation": "5098:22:8",
                 "nodeType": "EnumValue",
                 "src": "5098:22:8"
               },
               {
-                "id": 14748,
+                "id": 13944,
                 "name": "SET_PENDING_ADMIN_OWNER_CHECK",
                 "nameLocation": "5130:29:8",
                 "nodeType": "EnumValue",
                 "src": "5130:29:8"
               },
               {
-                "id": 14749,
+                "id": 13945,
                 "name": "SET_RISK_PARAMETERS_OWNER_CHECK",
                 "nameLocation": "5169:31:8",
                 "nodeType": "EnumValue",
                 "src": "5169:31:8"
               },
               {
-                "id": 14750,
+                "id": 13946,
                 "name": "SET_RISK_PARAMETERS_VALIDATION",
                 "nameLocation": "5210:30:8",
                 "nodeType": "EnumValue",
                 "src": "5210:30:8"
               },
               {
-                "id": 14751,
+                "id": 13947,
                 "name": "SUPPLY_ACCUMULATED_BALANCE_CALCULATION_FAILED",
                 "nameLocation": "5250:45:8",
                 "nodeType": "EnumValue",
                 "src": "5250:45:8"
               },
               {
-                "id": 14752,
+                "id": 13948,
                 "name": "SUPPLY_CONTRACT_PAUSED",
                 "nameLocation": "5305:22:8",
                 "nodeType": "EnumValue",
                 "src": "5305:22:8"
               },
               {
-                "id": 14753,
+                "id": 13949,
                 "name": "SUPPLY_MARKET_NOT_SUPPORTED",
                 "nameLocation": "5337:27:8",
                 "nodeType": "EnumValue",
                 "src": "5337:27:8"
               },
               {
-                "id": 14754,
+                "id": 13950,
                 "name": "SUPPLY_NEW_BORROW_INDEX_CALCULATION_FAILED",
                 "nameLocation": "5374:42:8",
                 "nodeType": "EnumValue",
                 "src": "5374:42:8"
               },
               {
-                "id": 14755,
+                "id": 13951,
                 "name": "SUPPLY_NEW_BORROW_RATE_CALCULATION_FAILED",
                 "nameLocation": "5426:41:8",
                 "nodeType": "EnumValue",
                 "src": "5426:41:8"
               },
               {
-                "id": 14756,
+                "id": 13952,
                 "name": "SUPPLY_NEW_SUPPLY_INDEX_CALCULATION_FAILED",
                 "nameLocation": "5477:42:8",
                 "nodeType": "EnumValue",
                 "src": "5477:42:8"
               },
               {
-                "id": 14757,
+                "id": 13953,
                 "name": "SUPPLY_NEW_SUPPLY_RATE_CALCULATION_FAILED",
                 "nameLocation": "5529:41:8",
                 "nodeType": "EnumValue",
                 "src": "5529:41:8"
               },
               {
-                "id": 14758,
+                "id": 13954,
                 "name": "SUPPLY_NEW_TOTAL_BALANCE_CALCULATION_FAILED",
                 "nameLocation": "5580:43:8",
                 "nodeType": "EnumValue",
                 "src": "5580:43:8"
               },
               {
-                "id": 14759,
+                "id": 13955,
                 "name": "SUPPLY_NEW_TOTAL_CASH_CALCULATION_FAILED",
                 "nameLocation": "5633:40:8",
                 "nodeType": "EnumValue",
                 "src": "5633:40:8"
               },
               {
-                "id": 14760,
+                "id": 13956,
                 "name": "SUPPLY_NEW_TOTAL_SUPPLY_CALCULATION_FAILED",
                 "nameLocation": "5683:42:8",
                 "nodeType": "EnumValue",
                 "src": "5683:42:8"
               },
               {
-                "id": 14761,
+                "id": 13957,
                 "name": "SUPPLY_TRANSFER_IN_FAILED",
                 "nameLocation": "5735:25:8",
                 "nodeType": "EnumValue",
                 "src": "5735:25:8"
               },
               {
-                "id": 14762,
+                "id": 13958,
                 "name": "SUPPLY_TRANSFER_IN_NOT_POSSIBLE",
                 "nameLocation": "5770:31:8",
                 "nodeType": "EnumValue",
                 "src": "5770:31:8"
               },
               {
-                "id": 14763,
+                "id": 13959,
                 "name": "SUPPORT_MARKET_FETCH_PRICE_FAILED",
                 "nameLocation": "5811:33:8",
                 "nodeType": "EnumValue",
                 "src": "5811:33:8"
               },
               {
-                "id": 14764,
+                "id": 13960,
                 "name": "SUPPORT_MARKET_OWNER_CHECK",
                 "nameLocation": "5854:26:8",
                 "nodeType": "EnumValue",
                 "src": "5854:26:8"
               },
               {
-                "id": 14765,
+                "id": 13961,
                 "name": "SUPPORT_MARKET_PRICE_CHECK",
                 "nameLocation": "5890:26:8",
                 "nodeType": "EnumValue",
                 "src": "5890:26:8"
               },
               {
-                "id": 14766,
+                "id": 13962,
                 "name": "SUSPEND_MARKET_OWNER_CHECK",
                 "nameLocation": "5926:26:8",
                 "nodeType": "EnumValue",
                 "src": "5926:26:8"
               },
               {
-                "id": 14767,
+                "id": 13963,
                 "name": "WITHDRAW_ACCOUNT_LIQUIDITY_CALCULATION_FAILED",
                 "nameLocation": "5962:45:8",
                 "nodeType": "EnumValue",
                 "src": "5962:45:8"
               },
               {
-                "id": 14768,
+                "id": 13964,
                 "name": "WITHDRAW_ACCOUNT_SHORTFALL_PRESENT",
                 "nameLocation": "6017:34:8",
                 "nodeType": "EnumValue",
                 "src": "6017:34:8"
               },
               {
-                "id": 14769,
+                "id": 13965,
                 "name": "WITHDRAW_ACCUMULATED_BALANCE_CALCULATION_FAILED",
                 "nameLocation": "6061:47:8",
                 "nodeType": "EnumValue",
                 "src": "6061:47:8"
               },
               {
-                "id": 14770,
+                "id": 13966,
                 "name": "WITHDRAW_AMOUNT_LIQUIDITY_SHORTFALL",
                 "nameLocation": "6118:35:8",
                 "nodeType": "EnumValue",
                 "src": "6118:35:8"
               },
               {
-                "id": 14771,
+                "id": 13967,
                 "name": "WITHDRAW_AMOUNT_VALUE_CALCULATION_FAILED",
                 "nameLocation": "6163:40:8",
                 "nodeType": "EnumValue",
                 "src": "6163:40:8"
               },
               {
-                "id": 14772,
+                "id": 13968,
                 "name": "WITHDRAW_CAPACITY_CALCULATION_FAILED",
                 "nameLocation": "6213:36:8",
                 "nodeType": "EnumValue",
                 "src": "6213:36:8"
               },
               {
-                "id": 14773,
+                "id": 13969,
                 "name": "WITHDRAW_CONTRACT_PAUSED",
                 "nameLocation": "6259:24:8",
                 "nodeType": "EnumValue",
                 "src": "6259:24:8"
               },
               {
-                "id": 14774,
+                "id": 13970,
                 "name": "WITHDRAW_NEW_BORROW_INDEX_CALCULATION_FAILED",
                 "nameLocation": "6293:44:8",
                 "nodeType": "EnumValue",
                 "src": "6293:44:8"
               },
               {
-                "id": 14775,
+                "id": 13971,
                 "name": "WITHDRAW_NEW_BORROW_RATE_CALCULATION_FAILED",
                 "nameLocation": "6347:43:8",
                 "nodeType": "EnumValue",
                 "src": "6347:43:8"
               },
               {
-                "id": 14776,
+                "id": 13972,
                 "name": "WITHDRAW_NEW_SUPPLY_INDEX_CALCULATION_FAILED",
                 "nameLocation": "6400:44:8",
                 "nodeType": "EnumValue",
                 "src": "6400:44:8"
               },
               {
-                "id": 14777,
+                "id": 13973,
                 "name": "WITHDRAW_NEW_SUPPLY_RATE_CALCULATION_FAILED",
                 "nameLocation": "6454:43:8",
                 "nodeType": "EnumValue",
                 "src": "6454:43:8"
               },
               {
-                "id": 14778,
+                "id": 13974,
                 "name": "WITHDRAW_NEW_TOTAL_BALANCE_CALCULATION_FAILED",
                 "nameLocation": "6507:45:8",
                 "nodeType": "EnumValue",
                 "src": "6507:45:8"
               },
               {
-                "id": 14779,
+                "id": 13975,
                 "name": "WITHDRAW_NEW_TOTAL_SUPPLY_CALCULATION_FAILED",
                 "nameLocation": "6562:44:8",
                 "nodeType": "EnumValue",
                 "src": "6562:44:8"
               },
               {
-                "id": 14780,
+                "id": 13976,
                 "name": "WITHDRAW_TRANSFER_OUT_FAILED",
                 "nameLocation": "6616:28:8",
                 "nodeType": "EnumValue",
                 "src": "6616:28:8"
               },
               {
-                "id": 14781,
+                "id": 13977,
                 "name": "WITHDRAW_TRANSFER_OUT_NOT_POSSIBLE",
                 "nameLocation": "6654:34:8",
                 "nodeType": "EnumValue",
                 "src": "6654:34:8"
               },
               {
-                "id": 14782,
+                "id": 13978,
                 "name": "KYC_ADMIN_CHECK_FAILED",
                 "nameLocation": "6698:22:8",
                 "nodeType": "EnumValue",
                 "src": "6698:22:8"
               },
               {
-                "id": 14783,
+                "id": 13979,
                 "name": "KYC_ADMIN_ADD_OR_DELETE_ADMIN_CHECK_FAILED",
                 "nameLocation": "6730:42:8",
                 "nodeType": "EnumValue",
                 "src": "6730:42:8"
               },
               {
-                "id": 14784,
+                "id": 13980,
                 "name": "KYC_CUSTOMER_VERIFICATION_CHECK_FAILED",
                 "nameLocation": "6782:38:8",
                 "nodeType": "EnumValue",
                 "src": "6782:38:8"
               },
               {
-                "id": 14785,
+                "id": 13981,
                 "name": "LIQUIDATOR_CHECK_FAILED",
                 "nameLocation": "6830:23:8",
                 "nodeType": "EnumValue",
                 "src": "6830:23:8"
               },
               {
-                "id": 14786,
+                "id": 13982,
                 "name": "LIQUIDATOR_ADD_OR_DELETE_ADMIN_CHECK_FAILED",
                 "nameLocation": "6863:43:8",
                 "nodeType": "EnumValue",
                 "src": "6863:43:8"
               },
               {
-                "id": 14787,
+                "id": 13983,
                 "name": "SET_WETH_ADDRESS_ADMIN_CHECK_FAILED",
                 "nameLocation": "6916:35:8",
                 "nodeType": "EnumValue",
                 "src": "6916:35:8"
               },
               {
-                "id": 14788,
+                "id": 13984,
                 "name": "WETH_ADDRESS_NOT_SET_ERROR",
                 "nameLocation": "6961:26:8",
                 "nodeType": "EnumValue",
                 "src": "6961:26:8"
               },
               {
-                "id": 14789,
+                "id": 13985,
                 "name": "SEND_ETHER_ADMIN_CHECK_FAILED",
                 "nameLocation": "6997:29:8",
                 "nodeType": "EnumValue",
                 "src": "6997:29:8"
               },
               {
-                "id": 14790,
+                "id": 13986,
                 "name": "ETHER_AMOUNT_MISMATCH_ERROR",
                 "nameLocation": "7036:27:8",
                 "nodeType": "EnumValue",
@@ -1144,7 +1144,7 @@
           },
           {
             "body": {
-              "id": 14820,
+              "id": 14016,
               "nodeType": "Block",
               "src": "7275:91:8",
               "statements": [
@@ -1154,14 +1154,14 @@
                       {
                         "arguments": [
                           {
-                            "id": 14806,
+                            "id": 14002,
                             "name": "err",
                             "nodeType": "Identifier",
                             "overloadedDeclarations": [],
-                            "referencedDeclaration": 14795,
+                            "referencedDeclaration": 13991,
                             "src": "7306:3:8",
                             "typeDescriptions": {
-                              "typeIdentifier": "t_enum$_Error_$14689",
+                              "typeIdentifier": "t_enum$_Error_$13885",
                               "typeString": "enum ErrorReporter.Error"
                             }
                           }
@@ -1169,11 +1169,11 @@
                         "expression": {
                           "argumentTypes": [
                             {
-                              "typeIdentifier": "t_enum$_Error_$14689",
+                              "typeIdentifier": "t_enum$_Error_$13885",
                               "typeString": "enum ErrorReporter.Error"
                             }
                           ],
-                          "id": 14805,
+                          "id": 14001,
                           "isConstant": false,
                           "isLValue": false,
                           "isPure": true,
@@ -1185,14 +1185,14 @@
                             "typeString": "type(uint256)"
                           },
                           "typeName": {
-                            "id": 14804,
+                            "id": 14000,
                             "name": "uint256",
                             "nodeType": "ElementaryTypeName",
                             "src": "7298:7:8",
                             "typeDescriptions": {}
                           }
                         },
-                        "id": 14807,
+                        "id": 14003,
                         "isConstant": false,
                         "isLValue": false,
                         "isPure": false,
@@ -1210,14 +1210,14 @@
                       {
                         "arguments": [
                           {
-                            "id": 14810,
+                            "id": 14006,
                             "name": "info",
                             "nodeType": "Identifier",
                             "overloadedDeclarations": [],
-                            "referencedDeclaration": 14798,
+                            "referencedDeclaration": 13994,
                             "src": "7320:4:8",
                             "typeDescriptions": {
-                              "typeIdentifier": "t_enum$_FailureInfo_$14791",
+                              "typeIdentifier": "t_enum$_FailureInfo_$13987",
                               "typeString": "enum ErrorReporter.FailureInfo"
                             }
                           }
@@ -1225,11 +1225,11 @@
                         "expression": {
                           "argumentTypes": [
                             {
-                              "typeIdentifier": "t_enum$_FailureInfo_$14791",
+                              "typeIdentifier": "t_enum$_FailureInfo_$13987",
                               "typeString": "enum ErrorReporter.FailureInfo"
                             }
                           ],
-                          "id": 14809,
+                          "id": 14005,
                           "isConstant": false,
                           "isLValue": false,
                           "isPure": true,
@@ -1241,14 +1241,14 @@
                             "typeString": "type(uint256)"
                           },
                           "typeName": {
-                            "id": 14808,
+                            "id": 14004,
                             "name": "uint256",
                             "nodeType": "ElementaryTypeName",
                             "src": "7312:7:8",
                             "typeDescriptions": {}
                           }
                         },
-                        "id": 14811,
+                        "id": 14007,
                         "isConstant": false,
                         "isLValue": false,
                         "isPure": false,
@@ -1265,7 +1265,7 @@
                       },
                       {
                         "hexValue": "30",
-                        "id": 14812,
+                        "id": 14008,
                         "isConstant": false,
                         "isLValue": false,
                         "isPure": true,
@@ -1295,18 +1295,18 @@
                           "typeString": "int_const 0"
                         }
                       ],
-                      "id": 14803,
+                      "id": 13999,
                       "name": "Failure",
                       "nodeType": "Identifier",
                       "overloadedDeclarations": [],
-                      "referencedDeclaration": 14654,
+                      "referencedDeclaration": 13850,
                       "src": "7290:7:8",
                       "typeDescriptions": {
                         "typeIdentifier": "t_function_event_nonpayable$_t_uint256_$_t_uint256_$_t_uint256_$returns$__$",
                         "typeString": "function (uint256,uint256,uint256)"
                       }
                     },
-                    "id": 14813,
+                    "id": 14009,
                     "isConstant": false,
                     "isLValue": false,
                     "isPure": false,
@@ -1321,7 +1321,7 @@
                       "typeString": "tuple()"
                     }
                   },
-                  "id": 14814,
+                  "id": 14010,
                   "nodeType": "EmitStatement",
                   "src": "7285:44:8"
                 },
@@ -1329,14 +1329,14 @@
                   "expression": {
                     "arguments": [
                       {
-                        "id": 14817,
+                        "id": 14013,
                         "name": "err",
                         "nodeType": "Identifier",
                         "overloadedDeclarations": [],
-                        "referencedDeclaration": 14795,
+                        "referencedDeclaration": 13991,
                         "src": "7355:3:8",
                         "typeDescriptions": {
-                          "typeIdentifier": "t_enum$_Error_$14689",
+                          "typeIdentifier": "t_enum$_Error_$13885",
                           "typeString": "enum ErrorReporter.Error"
                         }
                       }
@@ -1344,11 +1344,11 @@
                     "expression": {
                       "argumentTypes": [
                         {
-                          "typeIdentifier": "t_enum$_Error_$14689",
+                          "typeIdentifier": "t_enum$_Error_$13885",
                           "typeString": "enum ErrorReporter.Error"
                         }
                       ],
-                      "id": 14816,
+                      "id": 14012,
                       "isConstant": false,
                       "isLValue": false,
                       "isPure": true,
@@ -1360,14 +1360,14 @@
                         "typeString": "type(uint256)"
                       },
                       "typeName": {
-                        "id": 14815,
+                        "id": 14011,
                         "name": "uint256",
                         "nodeType": "ElementaryTypeName",
                         "src": "7347:7:8",
                         "typeDescriptions": {}
                       }
                     },
-                    "id": 14818,
+                    "id": 14014,
                     "isConstant": false,
                     "isLValue": false,
                     "isPure": false,
@@ -1382,20 +1382,20 @@
                       "typeString": "uint256"
                     }
                   },
-                  "functionReturnParameters": 14802,
-                  "id": 14819,
+                  "functionReturnParameters": 13998,
+                  "id": 14015,
                   "nodeType": "Return",
                   "src": "7340:19:8"
                 }
               ]
             },
             "documentation": {
-              "id": 14792,
+              "id": 13988,
               "nodeType": "StructuredDocumentation",
               "src": "7075:125:8",
               "text": " @dev use this when reporting a known error from the Alkemi Earn Verified or a non-upgradeable collaborator"
             },
-            "id": 14821,
+            "id": 14017,
             "implemented": true,
             "kind": "function",
             "modifiers": [],
@@ -1403,38 +1403,38 @@
             "nameLocation": "7214:4:8",
             "nodeType": "FunctionDefinition",
             "parameters": {
-              "id": 14799,
+              "id": 13995,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 14795,
+                  "id": 13991,
                   "mutability": "mutable",
                   "name": "err",
                   "nameLocation": "7225:3:8",
                   "nodeType": "VariableDeclaration",
-                  "scope": 14821,
+                  "scope": 14017,
                   "src": "7219:9:8",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
-                    "typeIdentifier": "t_enum$_Error_$14689",
+                    "typeIdentifier": "t_enum$_Error_$13885",
                     "typeString": "enum ErrorReporter.Error"
                   },
                   "typeName": {
-                    "id": 14794,
+                    "id": 13990,
                     "nodeType": "UserDefinedTypeName",
                     "pathNode": {
-                      "id": 14793,
+                      "id": 13989,
                       "name": "Error",
                       "nodeType": "IdentifierPath",
-                      "referencedDeclaration": 14689,
+                      "referencedDeclaration": 13885,
                       "src": "7219:5:8"
                     },
-                    "referencedDeclaration": 14689,
+                    "referencedDeclaration": 13885,
                     "src": "7219:5:8",
                     "typeDescriptions": {
-                      "typeIdentifier": "t_enum$_Error_$14689",
+                      "typeIdentifier": "t_enum$_Error_$13885",
                       "typeString": "enum ErrorReporter.Error"
                     }
                   },
@@ -1442,33 +1442,33 @@
                 },
                 {
                   "constant": false,
-                  "id": 14798,
+                  "id": 13994,
                   "mutability": "mutable",
                   "name": "info",
                   "nameLocation": "7242:4:8",
                   "nodeType": "VariableDeclaration",
-                  "scope": 14821,
+                  "scope": 14017,
                   "src": "7230:16:8",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
-                    "typeIdentifier": "t_enum$_FailureInfo_$14791",
+                    "typeIdentifier": "t_enum$_FailureInfo_$13987",
                     "typeString": "enum ErrorReporter.FailureInfo"
                   },
                   "typeName": {
-                    "id": 14797,
+                    "id": 13993,
                     "nodeType": "UserDefinedTypeName",
                     "pathNode": {
-                      "id": 14796,
+                      "id": 13992,
                       "name": "FailureInfo",
                       "nodeType": "IdentifierPath",
-                      "referencedDeclaration": 14791,
+                      "referencedDeclaration": 13987,
                       "src": "7230:11:8"
                     },
-                    "referencedDeclaration": 14791,
+                    "referencedDeclaration": 13987,
                     "src": "7230:11:8",
                     "typeDescriptions": {
-                      "typeIdentifier": "t_enum$_FailureInfo_$14791",
+                      "typeIdentifier": "t_enum$_FailureInfo_$13987",
                       "typeString": "enum ErrorReporter.FailureInfo"
                     }
                   },
@@ -1478,17 +1478,17 @@
               "src": "7218:29:8"
             },
             "returnParameters": {
-              "id": 14802,
+              "id": 13998,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 14801,
+                  "id": 13997,
                   "mutability": "mutable",
                   "name": "",
                   "nameLocation": "-1:-1:-1",
                   "nodeType": "VariableDeclaration",
-                  "scope": 14821,
+                  "scope": 14017,
                   "src": "7266:7:8",
                   "stateVariable": false,
                   "storageLocation": "default",
@@ -1497,7 +1497,7 @@
                     "typeString": "uint256"
                   },
                   "typeName": {
-                    "id": 14800,
+                    "id": 13996,
                     "name": "uint256",
                     "nodeType": "ElementaryTypeName",
                     "src": "7266:7:8",
@@ -1511,7 +1511,7 @@
               ],
               "src": "7265:9:8"
             },
-            "scope": 14853,
+            "scope": 14049,
             "src": "7205:161:8",
             "stateMutability": "nonpayable",
             "virtual": false,
@@ -1519,7 +1519,7 @@
           },
           {
             "body": {
-              "id": 14851,
+              "id": 14047,
               "nodeType": "Block",
               "src": "7588:131:8",
               "statements": [
@@ -1530,28 +1530,28 @@
                         "arguments": [
                           {
                             "expression": {
-                              "id": 14835,
+                              "id": 14031,
                               "name": "Error",
                               "nodeType": "Identifier",
                               "overloadedDeclarations": [],
-                              "referencedDeclaration": 14689,
+                              "referencedDeclaration": 13885,
                               "src": "7619:5:8",
                               "typeDescriptions": {
-                                "typeIdentifier": "t_type$_t_enum$_Error_$14689_$",
+                                "typeIdentifier": "t_type$_t_enum$_Error_$13885_$",
                                 "typeString": "type(enum ErrorReporter.Error)"
                               }
                             },
-                            "id": 14836,
+                            "id": 14032,
                             "isConstant": false,
                             "isLValue": false,
                             "isPure": true,
                             "lValueRequested": false,
                             "memberName": "OPAQUE_ERROR",
                             "nodeType": "MemberAccess",
-                            "referencedDeclaration": 14656,
+                            "referencedDeclaration": 13852,
                             "src": "7619:18:8",
                             "typeDescriptions": {
-                              "typeIdentifier": "t_enum$_Error_$14689",
+                              "typeIdentifier": "t_enum$_Error_$13885",
                               "typeString": "enum ErrorReporter.Error"
                             }
                           }
@@ -1559,11 +1559,11 @@
                         "expression": {
                           "argumentTypes": [
                             {
-                              "typeIdentifier": "t_enum$_Error_$14689",
+                              "typeIdentifier": "t_enum$_Error_$13885",
                               "typeString": "enum ErrorReporter.Error"
                             }
                           ],
-                          "id": 14834,
+                          "id": 14030,
                           "isConstant": false,
                           "isLValue": false,
                           "isPure": true,
@@ -1575,14 +1575,14 @@
                             "typeString": "type(uint256)"
                           },
                           "typeName": {
-                            "id": 14833,
+                            "id": 14029,
                             "name": "uint256",
                             "nodeType": "ElementaryTypeName",
                             "src": "7611:7:8",
                             "typeDescriptions": {}
                           }
                         },
-                        "id": 14837,
+                        "id": 14033,
                         "isConstant": false,
                         "isLValue": false,
                         "isPure": true,
@@ -1600,14 +1600,14 @@
                       {
                         "arguments": [
                           {
-                            "id": 14840,
+                            "id": 14036,
                             "name": "info",
                             "nodeType": "Identifier",
                             "overloadedDeclarations": [],
-                            "referencedDeclaration": 14825,
+                            "referencedDeclaration": 14021,
                             "src": "7648:4:8",
                             "typeDescriptions": {
-                              "typeIdentifier": "t_enum$_FailureInfo_$14791",
+                              "typeIdentifier": "t_enum$_FailureInfo_$13987",
                               "typeString": "enum ErrorReporter.FailureInfo"
                             }
                           }
@@ -1615,11 +1615,11 @@
                         "expression": {
                           "argumentTypes": [
                             {
-                              "typeIdentifier": "t_enum$_FailureInfo_$14791",
+                              "typeIdentifier": "t_enum$_FailureInfo_$13987",
                               "typeString": "enum ErrorReporter.FailureInfo"
                             }
                           ],
-                          "id": 14839,
+                          "id": 14035,
                           "isConstant": false,
                           "isLValue": false,
                           "isPure": true,
@@ -1631,14 +1631,14 @@
                             "typeString": "type(uint256)"
                           },
                           "typeName": {
-                            "id": 14838,
+                            "id": 14034,
                             "name": "uint256",
                             "nodeType": "ElementaryTypeName",
                             "src": "7640:7:8",
                             "typeDescriptions": {}
                           }
                         },
-                        "id": 14841,
+                        "id": 14037,
                         "isConstant": false,
                         "isLValue": false,
                         "isPure": false,
@@ -1654,11 +1654,11 @@
                         }
                       },
                       {
-                        "id": 14842,
+                        "id": 14038,
                         "name": "opaqueError",
                         "nodeType": "Identifier",
                         "overloadedDeclarations": [],
-                        "referencedDeclaration": 14827,
+                        "referencedDeclaration": 14023,
                         "src": "7655:11:8",
                         "typeDescriptions": {
                           "typeIdentifier": "t_uint256",
@@ -1681,18 +1681,18 @@
                           "typeString": "uint256"
                         }
                       ],
-                      "id": 14832,
+                      "id": 14028,
                       "name": "Failure",
                       "nodeType": "Identifier",
                       "overloadedDeclarations": [],
-                      "referencedDeclaration": 14654,
+                      "referencedDeclaration": 13850,
                       "src": "7603:7:8",
                       "typeDescriptions": {
                         "typeIdentifier": "t_function_event_nonpayable$_t_uint256_$_t_uint256_$_t_uint256_$returns$__$",
                         "typeString": "function (uint256,uint256,uint256)"
                       }
                     },
-                    "id": 14843,
+                    "id": 14039,
                     "isConstant": false,
                     "isLValue": false,
                     "isPure": false,
@@ -1707,7 +1707,7 @@
                       "typeString": "tuple()"
                     }
                   },
-                  "id": 14844,
+                  "id": 14040,
                   "nodeType": "EmitStatement",
                   "src": "7598:69:8"
                 },
@@ -1716,28 +1716,28 @@
                     "arguments": [
                       {
                         "expression": {
-                          "id": 14847,
+                          "id": 14043,
                           "name": "Error",
                           "nodeType": "Identifier",
                           "overloadedDeclarations": [],
-                          "referencedDeclaration": 14689,
+                          "referencedDeclaration": 13885,
                           "src": "7693:5:8",
                           "typeDescriptions": {
-                            "typeIdentifier": "t_type$_t_enum$_Error_$14689_$",
+                            "typeIdentifier": "t_type$_t_enum$_Error_$13885_$",
                             "typeString": "type(enum ErrorReporter.Error)"
                           }
                         },
-                        "id": 14848,
+                        "id": 14044,
                         "isConstant": false,
                         "isLValue": false,
                         "isPure": true,
                         "lValueRequested": false,
                         "memberName": "OPAQUE_ERROR",
                         "nodeType": "MemberAccess",
-                        "referencedDeclaration": 14656,
+                        "referencedDeclaration": 13852,
                         "src": "7693:18:8",
                         "typeDescriptions": {
-                          "typeIdentifier": "t_enum$_Error_$14689",
+                          "typeIdentifier": "t_enum$_Error_$13885",
                           "typeString": "enum ErrorReporter.Error"
                         }
                       }
@@ -1745,11 +1745,11 @@
                     "expression": {
                       "argumentTypes": [
                         {
-                          "typeIdentifier": "t_enum$_Error_$14689",
+                          "typeIdentifier": "t_enum$_Error_$13885",
                           "typeString": "enum ErrorReporter.Error"
                         }
                       ],
-                      "id": 14846,
+                      "id": 14042,
                       "isConstant": false,
                       "isLValue": false,
                       "isPure": true,
@@ -1761,14 +1761,14 @@
                         "typeString": "type(uint256)"
                       },
                       "typeName": {
-                        "id": 14845,
+                        "id": 14041,
                         "name": "uint256",
                         "nodeType": "ElementaryTypeName",
                         "src": "7685:7:8",
                         "typeDescriptions": {}
                       }
                     },
-                    "id": 14849,
+                    "id": 14045,
                     "isConstant": false,
                     "isLValue": false,
                     "isPure": true,
@@ -1783,20 +1783,20 @@
                       "typeString": "uint256"
                     }
                   },
-                  "functionReturnParameters": 14831,
-                  "id": 14850,
+                  "functionReturnParameters": 14027,
+                  "id": 14046,
                   "nodeType": "Return",
                   "src": "7678:34:8"
                 }
               ]
             },
             "documentation": {
-              "id": 14822,
+              "id": 14018,
               "nodeType": "StructuredDocumentation",
               "src": "7372:105:8",
               "text": " @dev use this when reporting an opaque error from an upgradeable collaborator contract"
             },
-            "id": 14852,
+            "id": 14048,
             "implemented": true,
             "kind": "function",
             "modifiers": [],
@@ -1804,38 +1804,38 @@
             "nameLocation": "7491:10:8",
             "nodeType": "FunctionDefinition",
             "parameters": {
-              "id": 14828,
+              "id": 14024,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 14825,
+                  "id": 14021,
                   "mutability": "mutable",
                   "name": "info",
                   "nameLocation": "7514:4:8",
                   "nodeType": "VariableDeclaration",
-                  "scope": 14852,
+                  "scope": 14048,
                   "src": "7502:16:8",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
-                    "typeIdentifier": "t_enum$_FailureInfo_$14791",
+                    "typeIdentifier": "t_enum$_FailureInfo_$13987",
                     "typeString": "enum ErrorReporter.FailureInfo"
                   },
                   "typeName": {
-                    "id": 14824,
+                    "id": 14020,
                     "nodeType": "UserDefinedTypeName",
                     "pathNode": {
-                      "id": 14823,
+                      "id": 14019,
                       "name": "FailureInfo",
                       "nodeType": "IdentifierPath",
-                      "referencedDeclaration": 14791,
+                      "referencedDeclaration": 13987,
                       "src": "7502:11:8"
                     },
-                    "referencedDeclaration": 14791,
+                    "referencedDeclaration": 13987,
                     "src": "7502:11:8",
                     "typeDescriptions": {
-                      "typeIdentifier": "t_enum$_FailureInfo_$14791",
+                      "typeIdentifier": "t_enum$_FailureInfo_$13987",
                       "typeString": "enum ErrorReporter.FailureInfo"
                     }
                   },
@@ -1843,12 +1843,12 @@
                 },
                 {
                   "constant": false,
-                  "id": 14827,
+                  "id": 14023,
                   "mutability": "mutable",
                   "name": "opaqueError",
                   "nameLocation": "7528:11:8",
                   "nodeType": "VariableDeclaration",
-                  "scope": 14852,
+                  "scope": 14048,
                   "src": "7520:19:8",
                   "stateVariable": false,
                   "storageLocation": "default",
@@ -1857,7 +1857,7 @@
                     "typeString": "uint256"
                   },
                   "typeName": {
-                    "id": 14826,
+                    "id": 14022,
                     "name": "uint256",
                     "nodeType": "ElementaryTypeName",
                     "src": "7520:7:8",
@@ -1872,17 +1872,17 @@
               "src": "7501:39:8"
             },
             "returnParameters": {
-              "id": 14831,
+              "id": 14027,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 14830,
+                  "id": 14026,
                   "mutability": "mutable",
                   "name": "",
                   "nameLocation": "-1:-1:-1",
                   "nodeType": "VariableDeclaration",
-                  "scope": 14852,
+                  "scope": 14048,
                   "src": "7575:7:8",
                   "stateVariable": false,
                   "storageLocation": "default",
@@ -1891,7 +1891,7 @@
                     "typeString": "uint256"
                   },
                   "typeName": {
-                    "id": 14829,
+                    "id": 14025,
                     "name": "uint256",
                     "nodeType": "ElementaryTypeName",
                     "src": "7575:7:8",
@@ -1905,14 +1905,14 @@
               ],
               "src": "7574:9:8"
             },
-            "scope": 14853,
+            "scope": 14049,
             "src": "7482:237:8",
             "stateMutability": "nonpayable",
             "virtual": false,
             "visibility": "internal"
           }
         ],
-        "scope": 14854,
+        "scope": 14050,
         "src": "56:7665:8",
         "usedErrors": []
       }
@@ -1923,15 +1923,15 @@
     "absolutePath": "project:/contracts/ethereum/ErrorReporter.sol",
     "exportedSymbols": {
       "ErrorReporter": [
-        14853
+        14049
       ]
     },
-    "id": 14854,
+    "id": 14050,
     "license": "MIT",
     "nodeType": "SourceUnit",
     "nodes": [
       {
-        "id": 14645,
+        "id": 13841,
         "literals": [
           "solidity",
           "0.8",
@@ -1946,9 +1946,9 @@
         "contractDependencies": [],
         "contractKind": "contract",
         "fullyImplemented": true,
-        "id": 14853,
+        "id": 14049,
         "linearizedBaseContracts": [
-          14853
+          14049
         ],
         "name": "ErrorReporter",
         "nameLocation": "65:13:8",
@@ -1957,28 +1957,28 @@
           {
             "anonymous": false,
             "documentation": {
-              "id": 14646,
+              "id": 13842,
               "nodeType": "StructuredDocumentation",
               "src": "85:230:8",
               "text": " @dev `error` corresponds to enum Error; `info` corresponds to enum FailureInfo, and `detail` is an arbitrary\n contract-specific code that enables us to report opaque error codes from upgradeable contracts."
             },
-            "id": 14654,
+            "id": 13850,
             "name": "Failure",
             "nameLocation": "326:7:8",
             "nodeType": "EventDefinition",
             "parameters": {
-              "id": 14653,
+              "id": 13849,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 14648,
+                  "id": 13844,
                   "indexed": false,
                   "mutability": "mutable",
                   "name": "error",
                   "nameLocation": "342:5:8",
                   "nodeType": "VariableDeclaration",
-                  "scope": 14654,
+                  "scope": 13850,
                   "src": "334:13:8",
                   "stateVariable": false,
                   "storageLocation": "default",
@@ -1987,7 +1987,7 @@
                     "typeString": "uint256"
                   },
                   "typeName": {
-                    "id": 14647,
+                    "id": 13843,
                     "name": "uint256",
                     "nodeType": "ElementaryTypeName",
                     "src": "334:7:8",
@@ -2000,13 +2000,13 @@
                 },
                 {
                   "constant": false,
-                  "id": 14650,
+                  "id": 13846,
                   "indexed": false,
                   "mutability": "mutable",
                   "name": "info",
                   "nameLocation": "357:4:8",
                   "nodeType": "VariableDeclaration",
-                  "scope": 14654,
+                  "scope": 13850,
                   "src": "349:12:8",
                   "stateVariable": false,
                   "storageLocation": "default",
@@ -2015,7 +2015,7 @@
                     "typeString": "uint256"
                   },
                   "typeName": {
-                    "id": 14649,
+                    "id": 13845,
                     "name": "uint256",
                     "nodeType": "ElementaryTypeName",
                     "src": "349:7:8",
@@ -2028,13 +2028,13 @@
                 },
                 {
                   "constant": false,
-                  "id": 14652,
+                  "id": 13848,
                   "indexed": false,
                   "mutability": "mutable",
                   "name": "detail",
                   "nameLocation": "371:6:8",
                   "nodeType": "VariableDeclaration",
-                  "scope": 14654,
+                  "scope": 13850,
                   "src": "363:14:8",
                   "stateVariable": false,
                   "storageLocation": "default",
@@ -2043,7 +2043,7 @@
                     "typeString": "uint256"
                   },
                   "typeName": {
-                    "id": 14651,
+                    "id": 13847,
                     "name": "uint256",
                     "nodeType": "ElementaryTypeName",
                     "src": "363:7:8",
@@ -2061,241 +2061,241 @@
           },
           {
             "canonicalName": "ErrorReporter.Error",
-            "id": 14689,
+            "id": 13885,
             "members": [
               {
-                "id": 14655,
+                "id": 13851,
                 "name": "NO_ERROR",
                 "nameLocation": "406:8:8",
                 "nodeType": "EnumValue",
                 "src": "406:8:8"
               },
               {
-                "id": 14656,
+                "id": 13852,
                 "name": "OPAQUE_ERROR",
                 "nameLocation": "424:12:8",
                 "nodeType": "EnumValue",
                 "src": "424:12:8"
               },
               {
-                "id": 14657,
+                "id": 13853,
                 "name": "UNAUTHORIZED",
                 "nameLocation": "577:12:8",
                 "nodeType": "EnumValue",
                 "src": "577:12:8"
               },
               {
-                "id": 14658,
+                "id": 13854,
                 "name": "INTEGER_OVERFLOW",
                 "nameLocation": "599:16:8",
                 "nodeType": "EnumValue",
                 "src": "599:16:8"
               },
               {
-                "id": 14659,
+                "id": 13855,
                 "name": "INTEGER_UNDERFLOW",
                 "nameLocation": "625:17:8",
                 "nodeType": "EnumValue",
                 "src": "625:17:8"
               },
               {
-                "id": 14660,
+                "id": 13856,
                 "name": "DIVISION_BY_ZERO",
                 "nameLocation": "652:16:8",
                 "nodeType": "EnumValue",
                 "src": "652:16:8"
               },
               {
-                "id": 14661,
+                "id": 13857,
                 "name": "BAD_INPUT",
                 "nameLocation": "678:9:8",
                 "nodeType": "EnumValue",
                 "src": "678:9:8"
               },
               {
-                "id": 14662,
+                "id": 13858,
                 "name": "TOKEN_INSUFFICIENT_ALLOWANCE",
                 "nameLocation": "697:28:8",
                 "nodeType": "EnumValue",
                 "src": "697:28:8"
               },
               {
-                "id": 14663,
+                "id": 13859,
                 "name": "TOKEN_INSUFFICIENT_BALANCE",
                 "nameLocation": "735:26:8",
                 "nodeType": "EnumValue",
                 "src": "735:26:8"
               },
               {
-                "id": 14664,
+                "id": 13860,
                 "name": "TOKEN_TRANSFER_FAILED",
                 "nameLocation": "771:21:8",
                 "nodeType": "EnumValue",
                 "src": "771:21:8"
               },
               {
-                "id": 14665,
+                "id": 13861,
                 "name": "MARKET_NOT_SUPPORTED",
                 "nameLocation": "802:20:8",
                 "nodeType": "EnumValue",
                 "src": "802:20:8"
               },
               {
-                "id": 14666,
+                "id": 13862,
                 "name": "SUPPLY_RATE_CALCULATION_FAILED",
                 "nameLocation": "832:30:8",
                 "nodeType": "EnumValue",
                 "src": "832:30:8"
               },
               {
-                "id": 14667,
+                "id": 13863,
                 "name": "BORROW_RATE_CALCULATION_FAILED",
                 "nameLocation": "872:30:8",
                 "nodeType": "EnumValue",
                 "src": "872:30:8"
               },
               {
-                "id": 14668,
+                "id": 13864,
                 "name": "TOKEN_INSUFFICIENT_CASH",
                 "nameLocation": "912:23:8",
                 "nodeType": "EnumValue",
                 "src": "912:23:8"
               },
               {
-                "id": 14669,
+                "id": 13865,
                 "name": "TOKEN_TRANSFER_OUT_FAILED",
                 "nameLocation": "945:25:8",
                 "nodeType": "EnumValue",
                 "src": "945:25:8"
               },
               {
-                "id": 14670,
+                "id": 13866,
                 "name": "INSUFFICIENT_LIQUIDITY",
                 "nameLocation": "980:22:8",
                 "nodeType": "EnumValue",
                 "src": "980:22:8"
               },
               {
-                "id": 14671,
+                "id": 13867,
                 "name": "INSUFFICIENT_BALANCE",
                 "nameLocation": "1012:20:8",
                 "nodeType": "EnumValue",
                 "src": "1012:20:8"
               },
               {
-                "id": 14672,
+                "id": 13868,
                 "name": "INVALID_COLLATERAL_RATIO",
                 "nameLocation": "1042:24:8",
                 "nodeType": "EnumValue",
                 "src": "1042:24:8"
               },
               {
-                "id": 14673,
+                "id": 13869,
                 "name": "MISSING_ASSET_PRICE",
                 "nameLocation": "1076:19:8",
                 "nodeType": "EnumValue",
                 "src": "1076:19:8"
               },
               {
-                "id": 14674,
+                "id": 13870,
                 "name": "EQUITY_INSUFFICIENT_BALANCE",
                 "nameLocation": "1105:27:8",
                 "nodeType": "EnumValue",
                 "src": "1105:27:8"
               },
               {
-                "id": 14675,
+                "id": 13871,
                 "name": "INVALID_CLOSE_AMOUNT_REQUESTED",
                 "nameLocation": "1142:30:8",
                 "nodeType": "EnumValue",
                 "src": "1142:30:8"
               },
               {
-                "id": 14676,
+                "id": 13872,
                 "name": "ASSET_NOT_PRICED",
                 "nameLocation": "1182:16:8",
                 "nodeType": "EnumValue",
                 "src": "1182:16:8"
               },
               {
-                "id": 14677,
+                "id": 13873,
                 "name": "INVALID_LIQUIDATION_DISCOUNT",
                 "nameLocation": "1208:28:8",
                 "nodeType": "EnumValue",
                 "src": "1208:28:8"
               },
               {
-                "id": 14678,
+                "id": 13874,
                 "name": "INVALID_COMBINED_RISK_PARAMETERS",
                 "nameLocation": "1246:32:8",
                 "nodeType": "EnumValue",
                 "src": "1246:32:8"
               },
               {
-                "id": 14679,
+                "id": 13875,
                 "name": "ZERO_ORACLE_ADDRESS",
                 "nameLocation": "1288:19:8",
                 "nodeType": "EnumValue",
                 "src": "1288:19:8"
               },
               {
-                "id": 14680,
+                "id": 13876,
                 "name": "CONTRACT_PAUSED",
                 "nameLocation": "1317:15:8",
                 "nodeType": "EnumValue",
                 "src": "1317:15:8"
               },
               {
-                "id": 14681,
+                "id": 13877,
                 "name": "KYC_ADMIN_CHECK_FAILED",
                 "nameLocation": "1342:22:8",
                 "nodeType": "EnumValue",
                 "src": "1342:22:8"
               },
               {
-                "id": 14682,
+                "id": 13878,
                 "name": "KYC_ADMIN_ADD_OR_DELETE_ADMIN_CHECK_FAILED",
                 "nameLocation": "1374:42:8",
                 "nodeType": "EnumValue",
                 "src": "1374:42:8"
               },
               {
-                "id": 14683,
+                "id": 13879,
                 "name": "KYC_CUSTOMER_VERIFICATION_CHECK_FAILED",
                 "nameLocation": "1426:38:8",
                 "nodeType": "EnumValue",
                 "src": "1426:38:8"
               },
               {
-                "id": 14684,
+                "id": 13880,
                 "name": "LIQUIDATOR_CHECK_FAILED",
                 "nameLocation": "1474:23:8",
                 "nodeType": "EnumValue",
                 "src": "1474:23:8"
               },
               {
-                "id": 14685,
+                "id": 13881,
                 "name": "LIQUIDATOR_ADD_OR_DELETE_ADMIN_CHECK_FAILED",
                 "nameLocation": "1507:43:8",
                 "nodeType": "EnumValue",
                 "src": "1507:43:8"
               },
               {
-                "id": 14686,
+                "id": 13882,
                 "name": "SET_WETH_ADDRESS_ADMIN_CHECK_FAILED",
                 "nameLocation": "1560:35:8",
                 "nodeType": "EnumValue",
                 "src": "1560:35:8"
               },
               {
-                "id": 14687,
+                "id": 13883,
                 "name": "WETH_ADDRESS_NOT_SET_ERROR",
                 "nameLocation": "1605:26:8",
                 "nodeType": "EnumValue",
                 "src": "1605:26:8"
               },
               {
-                "id": 14688,
+                "id": 13884,
                 "name": "ETHER_AMOUNT_MISMATCH_ERROR",
                 "nameLocation": "1641:27:8",
                 "nodeType": "EnumValue",
@@ -2309,710 +2309,710 @@
           },
           {
             "canonicalName": "ErrorReporter.FailureInfo",
-            "id": 14791,
+            "id": 13987,
             "members": [
               {
-                "id": 14690,
+                "id": 13886,
                 "name": "ACCEPT_ADMIN_PENDING_ADMIN_CHECK",
                 "nameLocation": "1984:32:8",
                 "nodeType": "EnumValue",
                 "src": "1984:32:8"
               },
               {
-                "id": 14691,
+                "id": 13887,
                 "name": "BORROW_ACCOUNT_LIQUIDITY_CALCULATION_FAILED",
                 "nameLocation": "2026:43:8",
                 "nodeType": "EnumValue",
                 "src": "2026:43:8"
               },
               {
-                "id": 14692,
+                "id": 13888,
                 "name": "BORROW_ACCOUNT_SHORTFALL_PRESENT",
                 "nameLocation": "2079:32:8",
                 "nodeType": "EnumValue",
                 "src": "2079:32:8"
               },
               {
-                "id": 14693,
+                "id": 13889,
                 "name": "BORROW_ACCUMULATED_BALANCE_CALCULATION_FAILED",
                 "nameLocation": "2121:45:8",
                 "nodeType": "EnumValue",
                 "src": "2121:45:8"
               },
               {
-                "id": 14694,
+                "id": 13890,
                 "name": "BORROW_AMOUNT_LIQUIDITY_SHORTFALL",
                 "nameLocation": "2176:33:8",
                 "nodeType": "EnumValue",
                 "src": "2176:33:8"
               },
               {
-                "id": 14695,
+                "id": 13891,
                 "name": "BORROW_AMOUNT_VALUE_CALCULATION_FAILED",
                 "nameLocation": "2219:38:8",
                 "nodeType": "EnumValue",
                 "src": "2219:38:8"
               },
               {
-                "id": 14696,
+                "id": 13892,
                 "name": "BORROW_CONTRACT_PAUSED",
                 "nameLocation": "2267:22:8",
                 "nodeType": "EnumValue",
                 "src": "2267:22:8"
               },
               {
-                "id": 14697,
+                "id": 13893,
                 "name": "BORROW_MARKET_NOT_SUPPORTED",
                 "nameLocation": "2299:27:8",
                 "nodeType": "EnumValue",
                 "src": "2299:27:8"
               },
               {
-                "id": 14698,
+                "id": 13894,
                 "name": "BORROW_NEW_BORROW_INDEX_CALCULATION_FAILED",
                 "nameLocation": "2336:42:8",
                 "nodeType": "EnumValue",
                 "src": "2336:42:8"
               },
               {
-                "id": 14699,
+                "id": 13895,
                 "name": "BORROW_NEW_BORROW_RATE_CALCULATION_FAILED",
                 "nameLocation": "2388:41:8",
                 "nodeType": "EnumValue",
                 "src": "2388:41:8"
               },
               {
-                "id": 14700,
+                "id": 13896,
                 "name": "BORROW_NEW_SUPPLY_INDEX_CALCULATION_FAILED",
                 "nameLocation": "2439:42:8",
                 "nodeType": "EnumValue",
                 "src": "2439:42:8"
               },
               {
-                "id": 14701,
+                "id": 13897,
                 "name": "BORROW_NEW_SUPPLY_RATE_CALCULATION_FAILED",
                 "nameLocation": "2491:41:8",
                 "nodeType": "EnumValue",
                 "src": "2491:41:8"
               },
               {
-                "id": 14702,
+                "id": 13898,
                 "name": "BORROW_NEW_TOTAL_BALANCE_CALCULATION_FAILED",
                 "nameLocation": "2542:43:8",
                 "nodeType": "EnumValue",
                 "src": "2542:43:8"
               },
               {
-                "id": 14703,
+                "id": 13899,
                 "name": "BORROW_NEW_TOTAL_BORROW_CALCULATION_FAILED",
                 "nameLocation": "2595:42:8",
                 "nodeType": "EnumValue",
                 "src": "2595:42:8"
               },
               {
-                "id": 14704,
+                "id": 13900,
                 "name": "BORROW_NEW_TOTAL_CASH_CALCULATION_FAILED",
                 "nameLocation": "2647:40:8",
                 "nodeType": "EnumValue",
                 "src": "2647:40:8"
               },
               {
-                "id": 14705,
+                "id": 13901,
                 "name": "BORROW_ORIGINATION_FEE_CALCULATION_FAILED",
                 "nameLocation": "2697:41:8",
                 "nodeType": "EnumValue",
                 "src": "2697:41:8"
               },
               {
-                "id": 14706,
+                "id": 13902,
                 "name": "BORROW_TRANSFER_OUT_FAILED",
                 "nameLocation": "2748:26:8",
                 "nodeType": "EnumValue",
                 "src": "2748:26:8"
               },
               {
-                "id": 14707,
+                "id": 13903,
                 "name": "EQUITY_WITHDRAWAL_AMOUNT_VALIDATION",
                 "nameLocation": "2784:35:8",
                 "nodeType": "EnumValue",
                 "src": "2784:35:8"
               },
               {
-                "id": 14708,
+                "id": 13904,
                 "name": "EQUITY_WITHDRAWAL_CALCULATE_EQUITY",
                 "nameLocation": "2829:34:8",
                 "nodeType": "EnumValue",
                 "src": "2829:34:8"
               },
               {
-                "id": 14709,
+                "id": 13905,
                 "name": "EQUITY_WITHDRAWAL_MODEL_OWNER_CHECK",
                 "nameLocation": "2873:35:8",
                 "nodeType": "EnumValue",
                 "src": "2873:35:8"
               },
               {
-                "id": 14710,
+                "id": 13906,
                 "name": "EQUITY_WITHDRAWAL_TRANSFER_OUT_FAILED",
                 "nameLocation": "2918:37:8",
                 "nodeType": "EnumValue",
                 "src": "2918:37:8"
               },
               {
-                "id": 14711,
+                "id": 13907,
                 "name": "LIQUIDATE_ACCUMULATED_BORROW_BALANCE_CALCULATION_FAILED",
                 "nameLocation": "2965:55:8",
                 "nodeType": "EnumValue",
                 "src": "2965:55:8"
               },
               {
-                "id": 14712,
+                "id": 13908,
                 "name": "LIQUIDATE_ACCUMULATED_SUPPLY_BALANCE_CALCULATION_FAILED_BORROWER_COLLATERAL_ASSET",
                 "nameLocation": "3030:81:8",
                 "nodeType": "EnumValue",
                 "src": "3030:81:8"
               },
               {
-                "id": 14713,
+                "id": 13909,
                 "name": "LIQUIDATE_ACCUMULATED_SUPPLY_BALANCE_CALCULATION_FAILED_LIQUIDATOR_COLLATERAL_ASSET",
                 "nameLocation": "3121:83:8",
                 "nodeType": "EnumValue",
                 "src": "3121:83:8"
               },
               {
-                "id": 14714,
+                "id": 13910,
                 "name": "LIQUIDATE_AMOUNT_SEIZE_CALCULATION_FAILED",
                 "nameLocation": "3214:41:8",
                 "nodeType": "EnumValue",
                 "src": "3214:41:8"
               },
               {
-                "id": 14715,
+                "id": 13911,
                 "name": "LIQUIDATE_BORROW_DENOMINATED_COLLATERAL_CALCULATION_FAILED",
                 "nameLocation": "3265:58:8",
                 "nodeType": "EnumValue",
                 "src": "3265:58:8"
               },
               {
-                "id": 14716,
+                "id": 13912,
                 "name": "LIQUIDATE_CLOSE_AMOUNT_TOO_HIGH",
                 "nameLocation": "3333:31:8",
                 "nodeType": "EnumValue",
                 "src": "3333:31:8"
               },
               {
-                "id": 14717,
+                "id": 13913,
                 "name": "LIQUIDATE_CONTRACT_PAUSED",
                 "nameLocation": "3374:25:8",
                 "nodeType": "EnumValue",
                 "src": "3374:25:8"
               },
               {
-                "id": 14718,
+                "id": 13914,
                 "name": "LIQUIDATE_DISCOUNTED_REPAY_TO_EVEN_AMOUNT_CALCULATION_FAILED",
                 "nameLocation": "3409:60:8",
                 "nodeType": "EnumValue",
                 "src": "3409:60:8"
               },
               {
-                "id": 14719,
+                "id": 13915,
                 "name": "LIQUIDATE_NEW_BORROW_INDEX_CALCULATION_FAILED_BORROWED_ASSET",
                 "nameLocation": "3479:60:8",
                 "nodeType": "EnumValue",
                 "src": "3479:60:8"
               },
               {
-                "id": 14720,
+                "id": 13916,
                 "name": "LIQUIDATE_NEW_BORROW_INDEX_CALCULATION_FAILED_COLLATERAL_ASSET",
                 "nameLocation": "3549:62:8",
                 "nodeType": "EnumValue",
                 "src": "3549:62:8"
               },
               {
-                "id": 14721,
+                "id": 13917,
                 "name": "LIQUIDATE_NEW_BORROW_RATE_CALCULATION_FAILED_BORROWED_ASSET",
                 "nameLocation": "3621:59:8",
                 "nodeType": "EnumValue",
                 "src": "3621:59:8"
               },
               {
-                "id": 14722,
+                "id": 13918,
                 "name": "LIQUIDATE_NEW_SUPPLY_INDEX_CALCULATION_FAILED_BORROWED_ASSET",
                 "nameLocation": "3690:60:8",
                 "nodeType": "EnumValue",
                 "src": "3690:60:8"
               },
               {
-                "id": 14723,
+                "id": 13919,
                 "name": "LIQUIDATE_NEW_SUPPLY_INDEX_CALCULATION_FAILED_COLLATERAL_ASSET",
                 "nameLocation": "3760:62:8",
                 "nodeType": "EnumValue",
                 "src": "3760:62:8"
               },
               {
-                "id": 14724,
+                "id": 13920,
                 "name": "LIQUIDATE_NEW_SUPPLY_RATE_CALCULATION_FAILED_BORROWED_ASSET",
                 "nameLocation": "3832:59:8",
                 "nodeType": "EnumValue",
                 "src": "3832:59:8"
               },
               {
-                "id": 14725,
+                "id": 13921,
                 "name": "LIQUIDATE_NEW_TOTAL_BORROW_CALCULATION_FAILED_BORROWED_ASSET",
                 "nameLocation": "3901:60:8",
                 "nodeType": "EnumValue",
                 "src": "3901:60:8"
               },
               {
-                "id": 14726,
+                "id": 13922,
                 "name": "LIQUIDATE_NEW_TOTAL_CASH_CALCULATION_FAILED_BORROWED_ASSET",
                 "nameLocation": "3971:58:8",
                 "nodeType": "EnumValue",
                 "src": "3971:58:8"
               },
               {
-                "id": 14727,
+                "id": 13923,
                 "name": "LIQUIDATE_NEW_TOTAL_SUPPLY_BALANCE_CALCULATION_FAILED_BORROWER_COLLATERAL_ASSET",
                 "nameLocation": "4039:79:8",
                 "nodeType": "EnumValue",
                 "src": "4039:79:8"
               },
               {
-                "id": 14728,
+                "id": 13924,
                 "name": "LIQUIDATE_NEW_TOTAL_SUPPLY_BALANCE_CALCULATION_FAILED_LIQUIDATOR_COLLATERAL_ASSET",
                 "nameLocation": "4128:81:8",
                 "nodeType": "EnumValue",
                 "src": "4128:81:8"
               },
               {
-                "id": 14729,
+                "id": 13925,
                 "name": "LIQUIDATE_FETCH_ASSET_PRICE_FAILED",
                 "nameLocation": "4219:34:8",
                 "nodeType": "EnumValue",
                 "src": "4219:34:8"
               },
               {
-                "id": 14730,
+                "id": 13926,
                 "name": "LIQUIDATE_TRANSFER_IN_FAILED",
                 "nameLocation": "4263:28:8",
                 "nodeType": "EnumValue",
                 "src": "4263:28:8"
               },
               {
-                "id": 14731,
+                "id": 13927,
                 "name": "LIQUIDATE_TRANSFER_IN_NOT_POSSIBLE",
                 "nameLocation": "4301:34:8",
                 "nodeType": "EnumValue",
                 "src": "4301:34:8"
               },
               {
-                "id": 14732,
+                "id": 13928,
                 "name": "REPAY_BORROW_ACCUMULATED_BALANCE_CALCULATION_FAILED",
                 "nameLocation": "4345:51:8",
                 "nodeType": "EnumValue",
                 "src": "4345:51:8"
               },
               {
-                "id": 14733,
+                "id": 13929,
                 "name": "REPAY_BORROW_CONTRACT_PAUSED",
                 "nameLocation": "4406:28:8",
                 "nodeType": "EnumValue",
                 "src": "4406:28:8"
               },
               {
-                "id": 14734,
+                "id": 13930,
                 "name": "REPAY_BORROW_NEW_BORROW_INDEX_CALCULATION_FAILED",
                 "nameLocation": "4444:48:8",
                 "nodeType": "EnumValue",
                 "src": "4444:48:8"
               },
               {
-                "id": 14735,
+                "id": 13931,
                 "name": "REPAY_BORROW_NEW_BORROW_RATE_CALCULATION_FAILED",
                 "nameLocation": "4502:47:8",
                 "nodeType": "EnumValue",
                 "src": "4502:47:8"
               },
               {
-                "id": 14736,
+                "id": 13932,
                 "name": "REPAY_BORROW_NEW_SUPPLY_INDEX_CALCULATION_FAILED",
                 "nameLocation": "4559:48:8",
                 "nodeType": "EnumValue",
                 "src": "4559:48:8"
               },
               {
-                "id": 14737,
+                "id": 13933,
                 "name": "REPAY_BORROW_NEW_SUPPLY_RATE_CALCULATION_FAILED",
                 "nameLocation": "4617:47:8",
                 "nodeType": "EnumValue",
                 "src": "4617:47:8"
               },
               {
-                "id": 14738,
+                "id": 13934,
                 "name": "REPAY_BORROW_NEW_TOTAL_BALANCE_CALCULATION_FAILED",
                 "nameLocation": "4674:49:8",
                 "nodeType": "EnumValue",
                 "src": "4674:49:8"
               },
               {
-                "id": 14739,
+                "id": 13935,
                 "name": "REPAY_BORROW_NEW_TOTAL_BORROW_CALCULATION_FAILED",
                 "nameLocation": "4733:48:8",
                 "nodeType": "EnumValue",
                 "src": "4733:48:8"
               },
               {
-                "id": 14740,
+                "id": 13936,
                 "name": "REPAY_BORROW_NEW_TOTAL_CASH_CALCULATION_FAILED",
                 "nameLocation": "4791:46:8",
                 "nodeType": "EnumValue",
                 "src": "4791:46:8"
               },
               {
-                "id": 14741,
+                "id": 13937,
                 "name": "REPAY_BORROW_TRANSFER_IN_FAILED",
                 "nameLocation": "4847:31:8",
                 "nodeType": "EnumValue",
                 "src": "4847:31:8"
               },
               {
-                "id": 14742,
+                "id": 13938,
                 "name": "REPAY_BORROW_TRANSFER_IN_NOT_POSSIBLE",
                 "nameLocation": "4888:37:8",
                 "nodeType": "EnumValue",
                 "src": "4888:37:8"
               },
               {
-                "id": 14743,
+                "id": 13939,
                 "name": "SET_ASSET_PRICE_CHECK_ORACLE",
                 "nameLocation": "4935:28:8",
                 "nodeType": "EnumValue",
                 "src": "4935:28:8"
               },
               {
-                "id": 14744,
+                "id": 13940,
                 "name": "SET_MARKET_INTEREST_RATE_MODEL_OWNER_CHECK",
                 "nameLocation": "4973:42:8",
                 "nodeType": "EnumValue",
                 "src": "4973:42:8"
               },
               {
-                "id": 14745,
+                "id": 13941,
                 "name": "SET_ORACLE_OWNER_CHECK",
                 "nameLocation": "5025:22:8",
                 "nodeType": "EnumValue",
                 "src": "5025:22:8"
               },
               {
-                "id": 14746,
+                "id": 13942,
                 "name": "SET_ORIGINATION_FEE_OWNER_CHECK",
                 "nameLocation": "5057:31:8",
                 "nodeType": "EnumValue",
                 "src": "5057:31:8"
               },
               {
-                "id": 14747,
+                "id": 13943,
                 "name": "SET_PAUSED_OWNER_CHECK",
                 "nameLocation": "5098:22:8",
                 "nodeType": "EnumValue",
                 "src": "5098:22:8"
               },
               {
-                "id": 14748,
+                "id": 13944,
                 "name": "SET_PENDING_ADMIN_OWNER_CHECK",
                 "nameLocation": "5130:29:8",
                 "nodeType": "EnumValue",
                 "src": "5130:29:8"
               },
               {
-                "id": 14749,
+                "id": 13945,
                 "name": "SET_RISK_PARAMETERS_OWNER_CHECK",
                 "nameLocation": "5169:31:8",
                 "nodeType": "EnumValue",
                 "src": "5169:31:8"
               },
               {
-                "id": 14750,
+                "id": 13946,
                 "name": "SET_RISK_PARAMETERS_VALIDATION",
                 "nameLocation": "5210:30:8",
                 "nodeType": "EnumValue",
                 "src": "5210:30:8"
               },
               {
-                "id": 14751,
+                "id": 13947,
                 "name": "SUPPLY_ACCUMULATED_BALANCE_CALCULATION_FAILED",
                 "nameLocation": "5250:45:8",
                 "nodeType": "EnumValue",
                 "src": "5250:45:8"
               },
               {
-                "id": 14752,
+                "id": 13948,
                 "name": "SUPPLY_CONTRACT_PAUSED",
                 "nameLocation": "5305:22:8",
                 "nodeType": "EnumValue",
                 "src": "5305:22:8"
               },
               {
-                "id": 14753,
+                "id": 13949,
                 "name": "SUPPLY_MARKET_NOT_SUPPORTED",
                 "nameLocation": "5337:27:8",
                 "nodeType": "EnumValue",
                 "src": "5337:27:8"
               },
               {
-                "id": 14754,
+                "id": 13950,
                 "name": "SUPPLY_NEW_BORROW_INDEX_CALCULATION_FAILED",
                 "nameLocation": "5374:42:8",
                 "nodeType": "EnumValue",
                 "src": "5374:42:8"
               },
               {
-                "id": 14755,
+                "id": 13951,
                 "name": "SUPPLY_NEW_BORROW_RATE_CALCULATION_FAILED",
                 "nameLocation": "5426:41:8",
                 "nodeType": "EnumValue",
                 "src": "5426:41:8"
               },
               {
-                "id": 14756,
+                "id": 13952,
                 "name": "SUPPLY_NEW_SUPPLY_INDEX_CALCULATION_FAILED",
                 "nameLocation": "5477:42:8",
                 "nodeType": "EnumValue",
                 "src": "5477:42:8"
               },
               {
-                "id": 14757,
+                "id": 13953,
                 "name": "SUPPLY_NEW_SUPPLY_RATE_CALCULATION_FAILED",
                 "nameLocation": "5529:41:8",
                 "nodeType": "EnumValue",
                 "src": "5529:41:8"
               },
               {
-                "id": 14758,
+                "id": 13954,
                 "name": "SUPPLY_NEW_TOTAL_BALANCE_CALCULATION_FAILED",
                 "nameLocation": "5580:43:8",
                 "nodeType": "EnumValue",
                 "src": "5580:43:8"
               },
               {
-                "id": 14759,
+                "id": 13955,
                 "name": "SUPPLY_NEW_TOTAL_CASH_CALCULATION_FAILED",
                 "nameLocation": "5633:40:8",
                 "nodeType": "EnumValue",
                 "src": "5633:40:8"
               },
               {
-                "id": 14760,
+                "id": 13956,
                 "name": "SUPPLY_NEW_TOTAL_SUPPLY_CALCULATION_FAILED",
                 "nameLocation": "5683:42:8",
                 "nodeType": "EnumValue",
                 "src": "5683:42:8"
               },
               {
-                "id": 14761,
+                "id": 13957,
                 "name": "SUPPLY_TRANSFER_IN_FAILED",
                 "nameLocation": "5735:25:8",
                 "nodeType": "EnumValue",
                 "src": "5735:25:8"
               },
               {
-                "id": 14762,
+                "id": 13958,
                 "name": "SUPPLY_TRANSFER_IN_NOT_POSSIBLE",
                 "nameLocation": "5770:31:8",
                 "nodeType": "EnumValue",
                 "src": "5770:31:8"
               },
               {
-                "id": 14763,
+                "id": 13959,
                 "name": "SUPPORT_MARKET_FETCH_PRICE_FAILED",
                 "nameLocation": "5811:33:8",
                 "nodeType": "EnumValue",
                 "src": "5811:33:8"
               },
               {
-                "id": 14764,
+                "id": 13960,
                 "name": "SUPPORT_MARKET_OWNER_CHECK",
                 "nameLocation": "5854:26:8",
                 "nodeType": "EnumValue",
                 "src": "5854:26:8"
               },
               {
-                "id": 14765,
+                "id": 13961,
                 "name": "SUPPORT_MARKET_PRICE_CHECK",
                 "nameLocation": "5890:26:8",
                 "nodeType": "EnumValue",
                 "src": "5890:26:8"
               },
               {
-                "id": 14766,
+                "id": 13962,
                 "name": "SUSPEND_MARKET_OWNER_CHECK",
                 "nameLocation": "5926:26:8",
                 "nodeType": "EnumValue",
                 "src": "5926:26:8"
               },
               {
-                "id": 14767,
+                "id": 13963,
                 "name": "WITHDRAW_ACCOUNT_LIQUIDITY_CALCULATION_FAILED",
                 "nameLocation": "5962:45:8",
                 "nodeType": "EnumValue",
                 "src": "5962:45:8"
               },
               {
-                "id": 14768,
+                "id": 13964,
                 "name": "WITHDRAW_ACCOUNT_SHORTFALL_PRESENT",
                 "nameLocation": "6017:34:8",
                 "nodeType": "EnumValue",
                 "src": "6017:34:8"
               },
               {
-                "id": 14769,
+                "id": 13965,
                 "name": "WITHDRAW_ACCUMULATED_BALANCE_CALCULATION_FAILED",
                 "nameLocation": "6061:47:8",
                 "nodeType": "EnumValue",
                 "src": "6061:47:8"
               },
               {
-                "id": 14770,
+                "id": 13966,
                 "name": "WITHDRAW_AMOUNT_LIQUIDITY_SHORTFALL",
                 "nameLocation": "6118:35:8",
                 "nodeType": "EnumValue",
                 "src": "6118:35:8"
               },
               {
-                "id": 14771,
+                "id": 13967,
                 "name": "WITHDRAW_AMOUNT_VALUE_CALCULATION_FAILED",
                 "nameLocation": "6163:40:8",
                 "nodeType": "EnumValue",
                 "src": "6163:40:8"
               },
               {
-                "id": 14772,
+                "id": 13968,
                 "name": "WITHDRAW_CAPACITY_CALCULATION_FAILED",
                 "nameLocation": "6213:36:8",
                 "nodeType": "EnumValue",
                 "src": "6213:36:8"
               },
               {
-                "id": 14773,
+                "id": 13969,
                 "name": "WITHDRAW_CONTRACT_PAUSED",
                 "nameLocation": "6259:24:8",
                 "nodeType": "EnumValue",
                 "src": "6259:24:8"
               },
               {
-                "id": 14774,
+                "id": 13970,
                 "name": "WITHDRAW_NEW_BORROW_INDEX_CALCULATION_FAILED",
                 "nameLocation": "6293:44:8",
                 "nodeType": "EnumValue",
                 "src": "6293:44:8"
               },
               {
-                "id": 14775,
+                "id": 13971,
                 "name": "WITHDRAW_NEW_BORROW_RATE_CALCULATION_FAILED",
                 "nameLocation": "6347:43:8",
                 "nodeType": "EnumValue",
                 "src": "6347:43:8"
               },
               {
-                "id": 14776,
+                "id": 13972,
                 "name": "WITHDRAW_NEW_SUPPLY_INDEX_CALCULATION_FAILED",
                 "nameLocation": "6400:44:8",
                 "nodeType": "EnumValue",
                 "src": "6400:44:8"
               },
               {
-                "id": 14777,
+                "id": 13973,
                 "name": "WITHDRAW_NEW_SUPPLY_RATE_CALCULATION_FAILED",
                 "nameLocation": "6454:43:8",
                 "nodeType": "EnumValue",
                 "src": "6454:43:8"
               },
               {
-                "id": 14778,
+                "id": 13974,
                 "name": "WITHDRAW_NEW_TOTAL_BALANCE_CALCULATION_FAILED",
                 "nameLocation": "6507:45:8",
                 "nodeType": "EnumValue",
                 "src": "6507:45:8"
               },
               {
-                "id": 14779,
+                "id": 13975,
                 "name": "WITHDRAW_NEW_TOTAL_SUPPLY_CALCULATION_FAILED",
                 "nameLocation": "6562:44:8",
                 "nodeType": "EnumValue",
                 "src": "6562:44:8"
               },
               {
-                "id": 14780,
+                "id": 13976,
                 "name": "WITHDRAW_TRANSFER_OUT_FAILED",
                 "nameLocation": "6616:28:8",
                 "nodeType": "EnumValue",
                 "src": "6616:28:8"
               },
               {
-                "id": 14781,
+                "id": 13977,
                 "name": "WITHDRAW_TRANSFER_OUT_NOT_POSSIBLE",
                 "nameLocation": "6654:34:8",
                 "nodeType": "EnumValue",
                 "src": "6654:34:8"
               },
               {
-                "id": 14782,
+                "id": 13978,
                 "name": "KYC_ADMIN_CHECK_FAILED",
                 "nameLocation": "6698:22:8",
                 "nodeType": "EnumValue",
                 "src": "6698:22:8"
               },
               {
-                "id": 14783,
+                "id": 13979,
                 "name": "KYC_ADMIN_ADD_OR_DELETE_ADMIN_CHECK_FAILED",
                 "nameLocation": "6730:42:8",
                 "nodeType": "EnumValue",
                 "src": "6730:42:8"
               },
               {
-                "id": 14784,
+                "id": 13980,
                 "name": "KYC_CUSTOMER_VERIFICATION_CHECK_FAILED",
                 "nameLocation": "6782:38:8",
                 "nodeType": "EnumValue",
                 "src": "6782:38:8"
               },
               {
-                "id": 14785,
+                "id": 13981,
                 "name": "LIQUIDATOR_CHECK_FAILED",
                 "nameLocation": "6830:23:8",
                 "nodeType": "EnumValue",
                 "src": "6830:23:8"
               },
               {
-                "id": 14786,
+                "id": 13982,
                 "name": "LIQUIDATOR_ADD_OR_DELETE_ADMIN_CHECK_FAILED",
                 "nameLocation": "6863:43:8",
                 "nodeType": "EnumValue",
                 "src": "6863:43:8"
               },
               {
-                "id": 14787,
+                "id": 13983,
                 "name": "SET_WETH_ADDRESS_ADMIN_CHECK_FAILED",
                 "nameLocation": "6916:35:8",
                 "nodeType": "EnumValue",
                 "src": "6916:35:8"
               },
               {
-                "id": 14788,
+                "id": 13984,
                 "name": "WETH_ADDRESS_NOT_SET_ERROR",
                 "nameLocation": "6961:26:8",
                 "nodeType": "EnumValue",
                 "src": "6961:26:8"
               },
               {
-                "id": 14789,
+                "id": 13985,
                 "name": "SEND_ETHER_ADMIN_CHECK_FAILED",
                 "nameLocation": "6997:29:8",
                 "nodeType": "EnumValue",
                 "src": "6997:29:8"
               },
               {
-                "id": 14790,
+                "id": 13986,
                 "name": "ETHER_AMOUNT_MISMATCH_ERROR",
                 "nameLocation": "7036:27:8",
                 "nodeType": "EnumValue",
@@ -3026,7 +3026,7 @@
           },
           {
             "body": {
-              "id": 14820,
+              "id": 14016,
               "nodeType": "Block",
               "src": "7275:91:8",
               "statements": [
@@ -3036,14 +3036,14 @@
                       {
                         "arguments": [
                           {
-                            "id": 14806,
+                            "id": 14002,
                             "name": "err",
                             "nodeType": "Identifier",
                             "overloadedDeclarations": [],
-                            "referencedDeclaration": 14795,
+                            "referencedDeclaration": 13991,
                             "src": "7306:3:8",
                             "typeDescriptions": {
-                              "typeIdentifier": "t_enum$_Error_$14689",
+                              "typeIdentifier": "t_enum$_Error_$13885",
                               "typeString": "enum ErrorReporter.Error"
                             }
                           }
@@ -3051,11 +3051,11 @@
                         "expression": {
                           "argumentTypes": [
                             {
-                              "typeIdentifier": "t_enum$_Error_$14689",
+                              "typeIdentifier": "t_enum$_Error_$13885",
                               "typeString": "enum ErrorReporter.Error"
                             }
                           ],
-                          "id": 14805,
+                          "id": 14001,
                           "isConstant": false,
                           "isLValue": false,
                           "isPure": true,
@@ -3067,14 +3067,14 @@
                             "typeString": "type(uint256)"
                           },
                           "typeName": {
-                            "id": 14804,
+                            "id": 14000,
                             "name": "uint256",
                             "nodeType": "ElementaryTypeName",
                             "src": "7298:7:8",
                             "typeDescriptions": {}
                           }
                         },
-                        "id": 14807,
+                        "id": 14003,
                         "isConstant": false,
                         "isLValue": false,
                         "isPure": false,
@@ -3092,14 +3092,14 @@
                       {
                         "arguments": [
                           {
-                            "id": 14810,
+                            "id": 14006,
                             "name": "info",
                             "nodeType": "Identifier",
                             "overloadedDeclarations": [],
-                            "referencedDeclaration": 14798,
+                            "referencedDeclaration": 13994,
                             "src": "7320:4:8",
                             "typeDescriptions": {
-                              "typeIdentifier": "t_enum$_FailureInfo_$14791",
+                              "typeIdentifier": "t_enum$_FailureInfo_$13987",
                               "typeString": "enum ErrorReporter.FailureInfo"
                             }
                           }
@@ -3107,11 +3107,11 @@
                         "expression": {
                           "argumentTypes": [
                             {
-                              "typeIdentifier": "t_enum$_FailureInfo_$14791",
+                              "typeIdentifier": "t_enum$_FailureInfo_$13987",
                               "typeString": "enum ErrorReporter.FailureInfo"
                             }
                           ],
-                          "id": 14809,
+                          "id": 14005,
                           "isConstant": false,
                           "isLValue": false,
                           "isPure": true,
@@ -3123,14 +3123,14 @@
                             "typeString": "type(uint256)"
                           },
                           "typeName": {
-                            "id": 14808,
+                            "id": 14004,
                             "name": "uint256",
                             "nodeType": "ElementaryTypeName",
                             "src": "7312:7:8",
                             "typeDescriptions": {}
                           }
                         },
-                        "id": 14811,
+                        "id": 14007,
                         "isConstant": false,
                         "isLValue": false,
                         "isPure": false,
@@ -3147,7 +3147,7 @@
                       },
                       {
                         "hexValue": "30",
-                        "id": 14812,
+                        "id": 14008,
                         "isConstant": false,
                         "isLValue": false,
                         "isPure": true,
@@ -3177,18 +3177,18 @@
                           "typeString": "int_const 0"
                         }
                       ],
-                      "id": 14803,
+                      "id": 13999,
                       "name": "Failure",
                       "nodeType": "Identifier",
                       "overloadedDeclarations": [],
-                      "referencedDeclaration": 14654,
+                      "referencedDeclaration": 13850,
                       "src": "7290:7:8",
                       "typeDescriptions": {
                         "typeIdentifier": "t_function_event_nonpayable$_t_uint256_$_t_uint256_$_t_uint256_$returns$__$",
                         "typeString": "function (uint256,uint256,uint256)"
                       }
                     },
-                    "id": 14813,
+                    "id": 14009,
                     "isConstant": false,
                     "isLValue": false,
                     "isPure": false,
@@ -3203,7 +3203,7 @@
                       "typeString": "tuple()"
                     }
                   },
-                  "id": 14814,
+                  "id": 14010,
                   "nodeType": "EmitStatement",
                   "src": "7285:44:8"
                 },
@@ -3211,14 +3211,14 @@
                   "expression": {
                     "arguments": [
                       {
-                        "id": 14817,
+                        "id": 14013,
                         "name": "err",
                         "nodeType": "Identifier",
                         "overloadedDeclarations": [],
-                        "referencedDeclaration": 14795,
+                        "referencedDeclaration": 13991,
                         "src": "7355:3:8",
                         "typeDescriptions": {
-                          "typeIdentifier": "t_enum$_Error_$14689",
+                          "typeIdentifier": "t_enum$_Error_$13885",
                           "typeString": "enum ErrorReporter.Error"
                         }
                       }
@@ -3226,11 +3226,11 @@
                     "expression": {
                       "argumentTypes": [
                         {
-                          "typeIdentifier": "t_enum$_Error_$14689",
+                          "typeIdentifier": "t_enum$_Error_$13885",
                           "typeString": "enum ErrorReporter.Error"
                         }
                       ],
-                      "id": 14816,
+                      "id": 14012,
                       "isConstant": false,
                       "isLValue": false,
                       "isPure": true,
@@ -3242,14 +3242,14 @@
                         "typeString": "type(uint256)"
                       },
                       "typeName": {
-                        "id": 14815,
+                        "id": 14011,
                         "name": "uint256",
                         "nodeType": "ElementaryTypeName",
                         "src": "7347:7:8",
                         "typeDescriptions": {}
                       }
                     },
-                    "id": 14818,
+                    "id": 14014,
                     "isConstant": false,
                     "isLValue": false,
                     "isPure": false,
@@ -3264,20 +3264,20 @@
                       "typeString": "uint256"
                     }
                   },
-                  "functionReturnParameters": 14802,
-                  "id": 14819,
+                  "functionReturnParameters": 13998,
+                  "id": 14015,
                   "nodeType": "Return",
                   "src": "7340:19:8"
                 }
               ]
             },
             "documentation": {
-              "id": 14792,
+              "id": 13988,
               "nodeType": "StructuredDocumentation",
               "src": "7075:125:8",
               "text": " @dev use this when reporting a known error from the Alkemi Earn Verified or a non-upgradeable collaborator"
             },
-            "id": 14821,
+            "id": 14017,
             "implemented": true,
             "kind": "function",
             "modifiers": [],
@@ -3285,38 +3285,38 @@
             "nameLocation": "7214:4:8",
             "nodeType": "FunctionDefinition",
             "parameters": {
-              "id": 14799,
+              "id": 13995,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 14795,
+                  "id": 13991,
                   "mutability": "mutable",
                   "name": "err",
                   "nameLocation": "7225:3:8",
                   "nodeType": "VariableDeclaration",
-                  "scope": 14821,
+                  "scope": 14017,
                   "src": "7219:9:8",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
-                    "typeIdentifier": "t_enum$_Error_$14689",
+                    "typeIdentifier": "t_enum$_Error_$13885",
                     "typeString": "enum ErrorReporter.Error"
                   },
                   "typeName": {
-                    "id": 14794,
+                    "id": 13990,
                     "nodeType": "UserDefinedTypeName",
                     "pathNode": {
-                      "id": 14793,
+                      "id": 13989,
                       "name": "Error",
                       "nodeType": "IdentifierPath",
-                      "referencedDeclaration": 14689,
+                      "referencedDeclaration": 13885,
                       "src": "7219:5:8"
                     },
-                    "referencedDeclaration": 14689,
+                    "referencedDeclaration": 13885,
                     "src": "7219:5:8",
                     "typeDescriptions": {
-                      "typeIdentifier": "t_enum$_Error_$14689",
+                      "typeIdentifier": "t_enum$_Error_$13885",
                       "typeString": "enum ErrorReporter.Error"
                     }
                   },
@@ -3324,33 +3324,33 @@
                 },
                 {
                   "constant": false,
-                  "id": 14798,
+                  "id": 13994,
                   "mutability": "mutable",
                   "name": "info",
                   "nameLocation": "7242:4:8",
                   "nodeType": "VariableDeclaration",
-                  "scope": 14821,
+                  "scope": 14017,
                   "src": "7230:16:8",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
-                    "typeIdentifier": "t_enum$_FailureInfo_$14791",
+                    "typeIdentifier": "t_enum$_FailureInfo_$13987",
                     "typeString": "enum ErrorReporter.FailureInfo"
                   },
                   "typeName": {
-                    "id": 14797,
+                    "id": 13993,
                     "nodeType": "UserDefinedTypeName",
                     "pathNode": {
-                      "id": 14796,
+                      "id": 13992,
                       "name": "FailureInfo",
                       "nodeType": "IdentifierPath",
-                      "referencedDeclaration": 14791,
+                      "referencedDeclaration": 13987,
                       "src": "7230:11:8"
                     },
-                    "referencedDeclaration": 14791,
+                    "referencedDeclaration": 13987,
                     "src": "7230:11:8",
                     "typeDescriptions": {
-                      "typeIdentifier": "t_enum$_FailureInfo_$14791",
+                      "typeIdentifier": "t_enum$_FailureInfo_$13987",
                       "typeString": "enum ErrorReporter.FailureInfo"
                     }
                   },
@@ -3360,17 +3360,17 @@
               "src": "7218:29:8"
             },
             "returnParameters": {
-              "id": 14802,
+              "id": 13998,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 14801,
+                  "id": 13997,
                   "mutability": "mutable",
                   "name": "",
                   "nameLocation": "-1:-1:-1",
                   "nodeType": "VariableDeclaration",
-                  "scope": 14821,
+                  "scope": 14017,
                   "src": "7266:7:8",
                   "stateVariable": false,
                   "storageLocation": "default",
@@ -3379,7 +3379,7 @@
                     "typeString": "uint256"
                   },
                   "typeName": {
-                    "id": 14800,
+                    "id": 13996,
                     "name": "uint256",
                     "nodeType": "ElementaryTypeName",
                     "src": "7266:7:8",
@@ -3393,7 +3393,7 @@
               ],
               "src": "7265:9:8"
             },
-            "scope": 14853,
+            "scope": 14049,
             "src": "7205:161:8",
             "stateMutability": "nonpayable",
             "virtual": false,
@@ -3401,7 +3401,7 @@
           },
           {
             "body": {
-              "id": 14851,
+              "id": 14047,
               "nodeType": "Block",
               "src": "7588:131:8",
               "statements": [
@@ -3412,28 +3412,28 @@
                         "arguments": [
                           {
                             "expression": {
-                              "id": 14835,
+                              "id": 14031,
                               "name": "Error",
                               "nodeType": "Identifier",
                               "overloadedDeclarations": [],
-                              "referencedDeclaration": 14689,
+                              "referencedDeclaration": 13885,
                               "src": "7619:5:8",
                               "typeDescriptions": {
-                                "typeIdentifier": "t_type$_t_enum$_Error_$14689_$",
+                                "typeIdentifier": "t_type$_t_enum$_Error_$13885_$",
                                 "typeString": "type(enum ErrorReporter.Error)"
                               }
                             },
-                            "id": 14836,
+                            "id": 14032,
                             "isConstant": false,
                             "isLValue": false,
                             "isPure": true,
                             "lValueRequested": false,
                             "memberName": "OPAQUE_ERROR",
                             "nodeType": "MemberAccess",
-                            "referencedDeclaration": 14656,
+                            "referencedDeclaration": 13852,
                             "src": "7619:18:8",
                             "typeDescriptions": {
-                              "typeIdentifier": "t_enum$_Error_$14689",
+                              "typeIdentifier": "t_enum$_Error_$13885",
                               "typeString": "enum ErrorReporter.Error"
                             }
                           }
@@ -3441,11 +3441,11 @@
                         "expression": {
                           "argumentTypes": [
                             {
-                              "typeIdentifier": "t_enum$_Error_$14689",
+                              "typeIdentifier": "t_enum$_Error_$13885",
                               "typeString": "enum ErrorReporter.Error"
                             }
                           ],
-                          "id": 14834,
+                          "id": 14030,
                           "isConstant": false,
                           "isLValue": false,
                           "isPure": true,
@@ -3457,14 +3457,14 @@
                             "typeString": "type(uint256)"
                           },
                           "typeName": {
-                            "id": 14833,
+                            "id": 14029,
                             "name": "uint256",
                             "nodeType": "ElementaryTypeName",
                             "src": "7611:7:8",
                             "typeDescriptions": {}
                           }
                         },
-                        "id": 14837,
+                        "id": 14033,
                         "isConstant": false,
                         "isLValue": false,
                         "isPure": true,
@@ -3482,14 +3482,14 @@
                       {
                         "arguments": [
                           {
-                            "id": 14840,
+                            "id": 14036,
                             "name": "info",
                             "nodeType": "Identifier",
                             "overloadedDeclarations": [],
-                            "referencedDeclaration": 14825,
+                            "referencedDeclaration": 14021,
                             "src": "7648:4:8",
                             "typeDescriptions": {
-                              "typeIdentifier": "t_enum$_FailureInfo_$14791",
+                              "typeIdentifier": "t_enum$_FailureInfo_$13987",
                               "typeString": "enum ErrorReporter.FailureInfo"
                             }
                           }
@@ -3497,11 +3497,11 @@
                         "expression": {
                           "argumentTypes": [
                             {
-                              "typeIdentifier": "t_enum$_FailureInfo_$14791",
+                              "typeIdentifier": "t_enum$_FailureInfo_$13987",
                               "typeString": "enum ErrorReporter.FailureInfo"
                             }
                           ],
-                          "id": 14839,
+                          "id": 14035,
                           "isConstant": false,
                           "isLValue": false,
                           "isPure": true,
@@ -3513,14 +3513,14 @@
                             "typeString": "type(uint256)"
                           },
                           "typeName": {
-                            "id": 14838,
+                            "id": 14034,
                             "name": "uint256",
                             "nodeType": "ElementaryTypeName",
                             "src": "7640:7:8",
                             "typeDescriptions": {}
                           }
                         },
-                        "id": 14841,
+                        "id": 14037,
                         "isConstant": false,
                         "isLValue": false,
                         "isPure": false,
@@ -3536,11 +3536,11 @@
                         }
                       },
                       {
-                        "id": 14842,
+                        "id": 14038,
                         "name": "opaqueError",
                         "nodeType": "Identifier",
                         "overloadedDeclarations": [],
-                        "referencedDeclaration": 14827,
+                        "referencedDeclaration": 14023,
                         "src": "7655:11:8",
                         "typeDescriptions": {
                           "typeIdentifier": "t_uint256",
@@ -3563,18 +3563,18 @@
                           "typeString": "uint256"
                         }
                       ],
-                      "id": 14832,
+                      "id": 14028,
                       "name": "Failure",
                       "nodeType": "Identifier",
                       "overloadedDeclarations": [],
-                      "referencedDeclaration": 14654,
+                      "referencedDeclaration": 13850,
                       "src": "7603:7:8",
                       "typeDescriptions": {
                         "typeIdentifier": "t_function_event_nonpayable$_t_uint256_$_t_uint256_$_t_uint256_$returns$__$",
                         "typeString": "function (uint256,uint256,uint256)"
                       }
                     },
-                    "id": 14843,
+                    "id": 14039,
                     "isConstant": false,
                     "isLValue": false,
                     "isPure": false,
@@ -3589,7 +3589,7 @@
                       "typeString": "tuple()"
                     }
                   },
-                  "id": 14844,
+                  "id": 14040,
                   "nodeType": "EmitStatement",
                   "src": "7598:69:8"
                 },
@@ -3598,28 +3598,28 @@
                     "arguments": [
                       {
                         "expression": {
-                          "id": 14847,
+                          "id": 14043,
                           "name": "Error",
                           "nodeType": "Identifier",
                           "overloadedDeclarations": [],
-                          "referencedDeclaration": 14689,
+                          "referencedDeclaration": 13885,
                           "src": "7693:5:8",
                           "typeDescriptions": {
-                            "typeIdentifier": "t_type$_t_enum$_Error_$14689_$",
+                            "typeIdentifier": "t_type$_t_enum$_Error_$13885_$",
                             "typeString": "type(enum ErrorReporter.Error)"
                           }
                         },
-                        "id": 14848,
+                        "id": 14044,
                         "isConstant": false,
                         "isLValue": false,
                         "isPure": true,
                         "lValueRequested": false,
                         "memberName": "OPAQUE_ERROR",
                         "nodeType": "MemberAccess",
-                        "referencedDeclaration": 14656,
+                        "referencedDeclaration": 13852,
                         "src": "7693:18:8",
                         "typeDescriptions": {
-                          "typeIdentifier": "t_enum$_Error_$14689",
+                          "typeIdentifier": "t_enum$_Error_$13885",
                           "typeString": "enum ErrorReporter.Error"
                         }
                       }
@@ -3627,11 +3627,11 @@
                     "expression": {
                       "argumentTypes": [
                         {
-                          "typeIdentifier": "t_enum$_Error_$14689",
+                          "typeIdentifier": "t_enum$_Error_$13885",
                           "typeString": "enum ErrorReporter.Error"
                         }
                       ],
-                      "id": 14846,
+                      "id": 14042,
                       "isConstant": false,
                       "isLValue": false,
                       "isPure": true,
@@ -3643,14 +3643,14 @@
                         "typeString": "type(uint256)"
                       },
                       "typeName": {
-                        "id": 14845,
+                        "id": 14041,
                         "name": "uint256",
                         "nodeType": "ElementaryTypeName",
                         "src": "7685:7:8",
                         "typeDescriptions": {}
                       }
                     },
-                    "id": 14849,
+                    "id": 14045,
                     "isConstant": false,
                     "isLValue": false,
                     "isPure": true,
@@ -3665,20 +3665,20 @@
                       "typeString": "uint256"
                     }
                   },
-                  "functionReturnParameters": 14831,
-                  "id": 14850,
+                  "functionReturnParameters": 14027,
+                  "id": 14046,
                   "nodeType": "Return",
                   "src": "7678:34:8"
                 }
               ]
             },
             "documentation": {
-              "id": 14822,
+              "id": 14018,
               "nodeType": "StructuredDocumentation",
               "src": "7372:105:8",
               "text": " @dev use this when reporting an opaque error from an upgradeable collaborator contract"
             },
-            "id": 14852,
+            "id": 14048,
             "implemented": true,
             "kind": "function",
             "modifiers": [],
@@ -3686,38 +3686,38 @@
             "nameLocation": "7491:10:8",
             "nodeType": "FunctionDefinition",
             "parameters": {
-              "id": 14828,
+              "id": 14024,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 14825,
+                  "id": 14021,
                   "mutability": "mutable",
                   "name": "info",
                   "nameLocation": "7514:4:8",
                   "nodeType": "VariableDeclaration",
-                  "scope": 14852,
+                  "scope": 14048,
                   "src": "7502:16:8",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
-                    "typeIdentifier": "t_enum$_FailureInfo_$14791",
+                    "typeIdentifier": "t_enum$_FailureInfo_$13987",
                     "typeString": "enum ErrorReporter.FailureInfo"
                   },
                   "typeName": {
-                    "id": 14824,
+                    "id": 14020,
                     "nodeType": "UserDefinedTypeName",
                     "pathNode": {
-                      "id": 14823,
+                      "id": 14019,
                       "name": "FailureInfo",
                       "nodeType": "IdentifierPath",
-                      "referencedDeclaration": 14791,
+                      "referencedDeclaration": 13987,
                       "src": "7502:11:8"
                     },
-                    "referencedDeclaration": 14791,
+                    "referencedDeclaration": 13987,
                     "src": "7502:11:8",
                     "typeDescriptions": {
-                      "typeIdentifier": "t_enum$_FailureInfo_$14791",
+                      "typeIdentifier": "t_enum$_FailureInfo_$13987",
                       "typeString": "enum ErrorReporter.FailureInfo"
                     }
                   },
@@ -3725,12 +3725,12 @@
                 },
                 {
                   "constant": false,
-                  "id": 14827,
+                  "id": 14023,
                   "mutability": "mutable",
                   "name": "opaqueError",
                   "nameLocation": "7528:11:8",
                   "nodeType": "VariableDeclaration",
-                  "scope": 14852,
+                  "scope": 14048,
                   "src": "7520:19:8",
                   "stateVariable": false,
                   "storageLocation": "default",
@@ -3739,7 +3739,7 @@
                     "typeString": "uint256"
                   },
                   "typeName": {
-                    "id": 14826,
+                    "id": 14022,
                     "name": "uint256",
                     "nodeType": "ElementaryTypeName",
                     "src": "7520:7:8",
@@ -3754,17 +3754,17 @@
               "src": "7501:39:8"
             },
             "returnParameters": {
-              "id": 14831,
+              "id": 14027,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 14830,
+                  "id": 14026,
                   "mutability": "mutable",
                   "name": "",
                   "nameLocation": "-1:-1:-1",
                   "nodeType": "VariableDeclaration",
-                  "scope": 14852,
+                  "scope": 14048,
                   "src": "7575:7:8",
                   "stateVariable": false,
                   "storageLocation": "default",
@@ -3773,7 +3773,7 @@
                     "typeString": "uint256"
                   },
                   "typeName": {
-                    "id": 14829,
+                    "id": 14025,
                     "name": "uint256",
                     "nodeType": "ElementaryTypeName",
                     "src": "7575:7:8",
@@ -3787,14 +3787,14 @@
               ],
               "src": "7574:9:8"
             },
-            "scope": 14853,
+            "scope": 14049,
             "src": "7482:237:8",
             "stateMutability": "nonpayable",
             "virtual": false,
             "visibility": "internal"
           }
         ],
-        "scope": 14854,
+        "scope": 14050,
         "src": "56:7665:8",
         "usedErrors": []
       }
@@ -3807,7 +3807,7 @@
   },
   "networks": {},
   "schemaVersion": "3.4.3",
-  "updatedAt": "2021-09-28T15:47:40.509Z",
+  "updatedAt": "2021-10-25T10:08:52.423Z",
   "devdoc": {
     "events": {
       "Failure(uint256,uint256,uint256)": {

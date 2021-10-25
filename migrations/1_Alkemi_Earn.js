@@ -13,10 +13,10 @@ module.exports = async function(deployer, accounts){
   const alkemiEarnPublic = await AlkemiEarnPublic.deployed();
   await deployer.deploy(AlkemiEarnVerified);
   const alkemiEarnVerified = await AlkemiEarnVerified.deployed();
-  // await deployer.deploy(ChainLink);
-	// const priceOracle = await ChainLink.deployed();
-  // await deployer.deploy(AlkemiWETH);
-	// const alkEth = await AlkemiWETH.deployed();
+  await deployer.deploy(ChainLink);
+  const priceOracle = await ChainLink.deployed();
+  await deployer.deploy(AlkemiWETH);
+  const alkEth = await AlkemiWETH.deployed();
 
   // const alkemiEarnPublic = 0xFB24f69Fb304a6696E303b2102CFd897f3a9f839;
   // const alkemiEarnVerified = 0x65ec27C8F963EBE0590b27Ee232c1830CBCB79bC;
@@ -33,19 +33,24 @@ module.exports = async function(deployer, accounts){
 		);
     //DAI
 		await priceOracle.addAsset(
-			0x001B3B4d0F3714Ca98ba10F6042DaEbF0B1B7b6F,
-			0x0FCAa9c899EC5A91eBc3D5Dd869De833b06fB046
+			0x5592ec0cfb4dbc12d3ab100b257153436a1f0fea,
+			0x74825DbC8BF76CC4e9494d0ecB210f676Efa001D
 		);
     //USDC
     await priceOracle.addAsset(
-			0x2058A9D7613eEE744279e3856Ef0eAda5FCbaA7e,
-			0x572dDec9087154dC5dfBB1546Bb62713147e0Ab0
+		0x4dbcdf9b62e891a7cec5a2568c3f4faf9e8abe2b,
+		0xdCA36F27cbC4E38aE16C4E9f99D39b42337F6dcf
 		);
     //ETH
     await priceOracle.addAsset(
-			0x714550C2C1Ea08688607D86ed8EeF4f5E4F22323,
-			0x0715A7794a1dc8e42615F059dD6e406A6594651A
+		0xc778417E063141139Fce010982780140Aa0cD5Ab,
+		0x8A753747A1Fa494EC906cE90E9f37563A8AF630e
 		);
+		//BTC
+		await priceOracle.addAsset(
+			0x577d296678535e4903d59a4c929b718e1d575e0a,
+			0x2431452A0010a43878bF198e170F6319Af6d27F4
+			);
 
     await alkemiEarnPublic.setWethAddress(
       alkEth.address
@@ -70,3 +75,8 @@ module.exports = async function(deployer, accounts){
 
 
 
+//BTC Rate model - 0x283733895e03Cb65F0FcF49E1a65217F636C280e
+//ETH Rate model - 0x642BD09f78dB5618E071F46B36217160cF65CbC6
+//stable Rate model - 0x70A9C3457791c6a807D9CCd6fD23aeEa0d7f4364
+//Alkemi ETH - 0xf4dB1e40AC72CF9063b12a7e78BFd9Dd6374FEA7
+//chainLink - 0xEcCFf176e0eBdF6421957b0B63B47a4382ae8Af0
