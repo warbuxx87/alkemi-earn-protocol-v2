@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: MIT
-pragma solidity 0.8.7;
+pragma solidity 0.8.11;
 
 import "./EIP20Interface.sol";
 import "./EIP20NonStandardInterface.sol";
-import "./ErrorReporter.sol";
+import {Error} from "./ErrorReporter.sol";
 
-contract SafeToken is ErrorReporter {
+contract SafeToken {
     /**
      * @dev Checks whether or not there is sufficient allowance for this contract to move amount from `from` and
      *      whether or not `from` has a balance of at least `amount`. Does NOT do a transfer.
@@ -14,18 +14,14 @@ contract SafeToken is ErrorReporter {
         address asset,
         address from,
         uint256 amount
-    ) internal returns (Error) {
+    ) internal returns (bool) {
         EIP20Interface token = EIP20Interface(asset);
 
-        if (token.allowance(from, address(this)) < amount) {
-            return Error.TOKEN_INSUFFICIENT_ALLOWANCE;
-        }
+        require((token.allowance(from, address(this)) > amount), Error.TOKEN_INSUFFICIENT_ALLOWANCE); 
 
-        if (token.balanceOf(from) < amount) {
-            return Error.TOKEN_INSUFFICIENT_BALANCE;
-        }
+        require(token.balanceOf(from) > amount, Error.TOKEN_INSUFFICIENT_BALANCE); 
 
-        return Error.NO_ERROR;
+        return true;
     }
 
     /**
@@ -41,7 +37,7 @@ contract SafeToken is ErrorReporter {
         address asset,
         address from,
         uint256 amount
-    ) internal returns (Error) {
+    ) internal returns (bool) {
         EIP20NonStandardInterface token = EIP20NonStandardInterface(asset);
 
         bool result;
@@ -65,11 +61,9 @@ contract SafeToken is ErrorReporter {
             }
         }
 
-        if (!result) {
-            return Error.TOKEN_TRANSFER_FAILED;
-        }
+        require(result, Error.TOKEN_TRANSFER_FAILED); 
 
-        return Error.NO_ERROR;
+        return true;
     }
 
     /**
@@ -106,7 +100,7 @@ contract SafeToken is ErrorReporter {
         address asset,
         address to,
         uint256 amount
-    ) internal returns (Error) {
+    ) internal returns (bool) {
         EIP20NonStandardInterface token = EIP20NonStandardInterface(asset);
 
         bool result;
@@ -130,18 +124,15 @@ contract SafeToken is ErrorReporter {
             }
         }
 
-        if (!result) {
-            return Error.TOKEN_TRANSFER_OUT_FAILED;
-        }
-
-        return Error.NO_ERROR;
+        require(result, Error.TRANSFER_OUT_FAILED); 
+        return true;
     }
 
     function doApprove(
         address asset,
         address to,
         uint256 amount
-    ) internal returns (Error) {
+    ) internal returns (bool) {
         EIP20NonStandardInterface token = EIP20NonStandardInterface(asset);
         bool result;
         token.approve(to, amount);
@@ -161,9 +152,7 @@ contract SafeToken is ErrorReporter {
                 revert(0, 0)
             }
         }
-        if (!result) {
-            return Error.TOKEN_TRANSFER_OUT_FAILED;
-        }
-        return Error.NO_ERROR;
+        require(result, Error.TRANSFER_OUT_FAILED); 
+        return true;
     }
 }

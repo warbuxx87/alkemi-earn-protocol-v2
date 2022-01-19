@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-pragma solidity 0.8.7;
+pragma solidity 0.8.11;
 
 /**
  * @title InterestRateModel Interface
@@ -21,7 +21,7 @@ abstract contract InterestRateModel {
         address asset,
         uint256 cash,
         uint256 borrows
-    ) public virtual returns (uint256, uint256);
+    ) public virtual returns (bool, uint256);
 
     /**
      * @notice Gets the current borrow interest rate based on the given asset, total cash and total borrows
@@ -36,5 +36,5 @@ abstract contract InterestRateModel {
         address asset,
         uint256 cash,
         uint256 borrows
-    ) public virtual returns (uint256, uint256);
+    ) public virtual returns (bool, uint256);
 }

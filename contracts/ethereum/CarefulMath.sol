@@ -2,65 +2,58 @@
 // Cloned from https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/utils/math/SafeMath.sol -> Commit id: 24a0bc2
 // and added custom functions related to Alkemi
 
-pragma solidity 0.8.7;
-
-import "./ErrorReporter.sol";
+pragma solidity 0.8.11;
 
 /**
  * @title Careful Math
  * @notice Derived from OpenZeppelin's SafeMath library
  *         https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/utils/math/SafeMath.sol
  */
-contract CarefulMath is ErrorReporter {
-    /**
-     * @dev Multiplies two numbers, returns an error on overflow.
+contract CarefulMath {
+    
+     /**
+     * @dev Returns the multiplication of two unsigned integers, with an overflow flag.
      */
-    function mul(uint256 a, uint256 b) internal pure returns (Error, uint256) {
-        if (a == 0) {
-            return (Error.NO_ERROR, 0);
+    function mul(uint256 a, uint256 b) internal pure returns (bool, uint256) {
+        unchecked {
+            // Gas optimization: this is cheaper than requiring 'a' not being zero, but the
+            // benefit is lost if 'b' is also tested.
+            // See: https://github.com/OpenZeppelin/openzeppelin-contracts/pull/522
+            if (a == 0) return (true, 0);
+            uint256 c = a * b;
+            if (c / a != b) return (false, 0);
+            return (true, c);
         }
+    }
 
-        uint256 c = a * b;
+   /**
+     * @dev Returns the division of two unsigned integers, with a division by zero flag.
+     */
+    function div(uint256 a, uint256 b) internal pure returns (bool, uint256) {
+        unchecked {
+            if (b == 0) return (false, 0);
+            return (true, a / b);
+        }
+    }
 
-        if (c / a != b) {
-            return (Error.INTEGER_OVERFLOW, 0);
-        } else {
-            return (Error.NO_ERROR, c);
+   /**
+     * @dev Returns the substraction of two unsigned integers, with an overflow flag.
+     */
+    function sub(uint256 a, uint256 b) internal pure returns (bool, uint256) {
+        unchecked {
+            if (b > a) return (false, 0);
+            return (true, a - b);
         }
     }
 
     /**
-     * @dev Integer division of two numbers, truncating the quotient.
+     * @dev Returns the addition of two unsigned integers, with an overflow flag.
      */
-    function div(uint256 a, uint256 b) internal pure returns (Error, uint256) {
-        if (b == 0) {
-            return (Error.DIVISION_BY_ZERO, 0);
-        }
-
-        return (Error.NO_ERROR, a / b);
-    }
-
-    /**
-     * @dev Subtracts two numbers, returns an error on overflow (i.e. if subtrahend is greater than minuend).
-     */
-    function sub(uint256 a, uint256 b) internal pure returns (Error, uint256) {
-        if (b <= a) {
-            return (Error.NO_ERROR, a - b);
-        } else {
-            return (Error.INTEGER_UNDERFLOW, 0);
-        }
-    }
-
-    /**
-     * @dev Adds two numbers, returns an error on overflow.
-     */
-    function add(uint256 a, uint256 b) internal pure returns (Error, uint256) {
-        uint256 c = a + b;
-
-        if (c >= a) {
-            return (Error.NO_ERROR, c);
-        } else {
-            return (Error.INTEGER_OVERFLOW, 0);
+    function add(uint256 a, uint256 b) internal pure returns (bool, uint256) {
+        unchecked {
+            uint256 c = a + b;
+            if (c < a) return (false, 0);
+            return (true, c);
         }
     }
 
@@ -71,11 +64,11 @@ contract CarefulMath is ErrorReporter {
         uint256 a,
         uint256 b,
         uint256 c
-    ) internal pure returns (Error, uint256) {
-        (Error err0, uint256 sum) = add(a, b);
+    ) internal pure returns (bool, uint256) {
+        (bool success, uint256 sum) = add(a, b);
 
-        if (err0 != Error.NO_ERROR) {
-            return (err0, 0);
+        if (!success) {
+            return (success, 0);
         }
 
         return sub(sum, c);

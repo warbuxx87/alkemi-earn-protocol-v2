@@ -1,6 +1,6 @@
 // Cloned from https://github.com/gnosis/canonical-weth/blob/master/contracts/WETH9.sol -> Commit id: 0dd1ea3
 // SPDX-License-Identifier: MIT
-pragma solidity 0.8.7;
+pragma solidity 0.8.11;
 
 contract AlkemiWETH {
     string public name = "Wrapped Ether";

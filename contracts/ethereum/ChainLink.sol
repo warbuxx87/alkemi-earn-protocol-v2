@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-pragma solidity 0.8.7;
+pragma solidity 0.8.11;
 
 import "./AggregatorV3Interface.sol";
 import "./EIP20Interface.sol";
@@ -28,7 +28,7 @@ contract ChainLink {
     modifier onlyAdmin() {
         require(
             msg.sender == admin,
-            "Not an admin"
+            "Unauthorized"
         );
         _;
     }
@@ -158,7 +158,7 @@ contract ChainLink {
     receive() external payable {
         require(
             payable(msg.sender).send(msg.value),
-            "Fallback function"
+            "Fallback function refund failed"
         );
     }
 }
