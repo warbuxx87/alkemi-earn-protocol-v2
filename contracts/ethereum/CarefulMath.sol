@@ -73,4 +73,15 @@ contract CarefulMath {
 
         return sub(sum, c);
     }
+
+            /**
+     * @dev Simple function to calculate min between two numbers.
+     */
+    function min(uint256 a, uint256 b) internal pure returns (uint256) {
+        if (a < b) {
+            return a;
+        } else {
+            return b;
+        }
+    }
 }

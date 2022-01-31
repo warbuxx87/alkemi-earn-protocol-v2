@@ -198,7 +198,7 @@
       "type": "function"
     }
   ],
-  "metadata": "{\"compiler\":{\"version\":\"0.8.7+commit.e28d00a7\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"_owner\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"_spender\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"_value\",\"type\":\"uint256\"}],\"name\":\"Approval\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"_from\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"_to\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"_value\",\"type\":\"uint256\"}],\"name\":\"Transfer\",\"type\":\"event\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"_owner\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"_spender\",\"type\":\"address\"}],\"name\":\"allowance\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"remaining\",\"type\":\"uint256\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"_spender\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"_value\",\"type\":\"uint256\"}],\"name\":\"approve\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"success\",\"type\":\"bool\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"_owner\",\"type\":\"address\"}],\"name\":\"balanceOf\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"balance\",\"type\":\"uint256\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"decimals\",\"outputs\":[{\"internalType\":\"uint8\",\"name\":\"\",\"type\":\"uint8\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"totalSupply\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"_to\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"_value\",\"type\":\"uint256\"}],\"name\":\"transfer\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"success\",\"type\":\"bool\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"_from\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"_to\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"_value\",\"type\":\"uint256\"}],\"name\":\"transferFrom\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"success\",\"type\":\"bool\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"}],\"devdoc\":{\"kind\":\"dev\",\"methods\":{\"allowance(address,address)\":{\"params\":{\"_owner\":\"The address of the account owning tokens\",\"_spender\":\"The address of the account able to transfer the tokens\"},\"returns\":{\"remaining\":\"Amount of remaining tokens allowed to spent\"}},\"approve(address,uint256)\":{\"params\":{\"_spender\":\"The address of the account able to transfer the tokens\",\"_value\":\"The amount of tokens to be approved for transfer\"},\"returns\":{\"success\":\"Whether the approval was successful or not\"}},\"balanceOf(address)\":{\"params\":{\"_owner\":\"The address from which the balance will be retrieved\"},\"returns\":{\"balance\":\"balance\"}},\"transfer(address,uint256)\":{\"params\":{\"_to\":\"The address of the recipient\",\"_value\":\"The amount of token to be transferred\"},\"returns\":{\"success\":\"Whether the transfer was successful or not\"}},\"transferFrom(address,address,uint256)\":{\"params\":{\"_from\":\"The address of the sender\",\"_to\":\"The address of the recipient\",\"_value\":\"The amount of token to be transferred\"},\"returns\":{\"success\":\"Whether the transfer was successful or not\"}}},\"version\":1},\"userdoc\":{\"kind\":\"user\",\"methods\":{\"approve(address,uint256)\":{\"notice\":\"`msg.sender` approves `_spender` to spend `_value` tokens\"},\"transfer(address,uint256)\":{\"notice\":\"send `_value` token to `_to` from `msg.sender`\"},\"transferFrom(address,address,uint256)\":{\"notice\":\"send `_value` token to `_to` from `_from` on the condition it is approved by `_from`\"}},\"version\":1}},\"settings\":{\"compilationTarget\":{\"project:/contracts/ethereum/EIP20Interface.sol\":\"EIP20Interface\"},\"evmVersion\":\"london\",\"libraries\":{},\"metadata\":{\"bytecodeHash\":\"ipfs\"},\"optimizer\":{\"enabled\":true,\"runs\":1},\"remappings\":[]},\"sources\":{\"project:/contracts/ethereum/EIP20Interface.sol\":{\"keccak256\":\"0x282c2d3911f5aaafc4c35e49526623706cbcb1cc2563d1cd9d7416b2876811ab\",\"license\":\"MIT\",\"urls\":[\"bzz-raw://067a35e03277f2947fd2f0076f6546b479f4100cf76357d4df6f142fe8a83346\",\"dweb:/ipfs/QmcT7ppBzuXj91jHv9y3igKXacoH5VW65YsHbLWxiBVpCn\"]}},\"version\":1}",
+  "metadata": "{\"compiler\":{\"version\":\"0.8.11+commit.d7f03943\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"_owner\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"_spender\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"_value\",\"type\":\"uint256\"}],\"name\":\"Approval\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"_from\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"_to\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"_value\",\"type\":\"uint256\"}],\"name\":\"Transfer\",\"type\":\"event\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"_owner\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"_spender\",\"type\":\"address\"}],\"name\":\"allowance\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"remaining\",\"type\":\"uint256\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"_spender\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"_value\",\"type\":\"uint256\"}],\"name\":\"approve\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"success\",\"type\":\"bool\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"_owner\",\"type\":\"address\"}],\"name\":\"balanceOf\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"balance\",\"type\":\"uint256\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"decimals\",\"outputs\":[{\"internalType\":\"uint8\",\"name\":\"\",\"type\":\"uint8\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"totalSupply\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"_to\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"_value\",\"type\":\"uint256\"}],\"name\":\"transfer\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"success\",\"type\":\"bool\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"_from\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"_to\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"_value\",\"type\":\"uint256\"}],\"name\":\"transferFrom\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"success\",\"type\":\"bool\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"}],\"devdoc\":{\"kind\":\"dev\",\"methods\":{\"allowance(address,address)\":{\"params\":{\"_owner\":\"The address of the account owning tokens\",\"_spender\":\"The address of the account able to transfer the tokens\"},\"returns\":{\"remaining\":\"Amount of remaining tokens allowed to spent\"}},\"approve(address,uint256)\":{\"params\":{\"_spender\":\"The address of the account able to transfer the tokens\",\"_value\":\"The amount of tokens to be approved for transfer\"},\"returns\":{\"success\":\"Whether the approval was successful or not\"}},\"balanceOf(address)\":{\"params\":{\"_owner\":\"The address from which the balance will be retrieved\"},\"returns\":{\"balance\":\"balance\"}},\"transfer(address,uint256)\":{\"params\":{\"_to\":\"The address of the recipient\",\"_value\":\"The amount of token to be transferred\"},\"returns\":{\"success\":\"Whether the transfer was successful or not\"}},\"transferFrom(address,address,uint256)\":{\"params\":{\"_from\":\"The address of the sender\",\"_to\":\"The address of the recipient\",\"_value\":\"The amount of token to be transferred\"},\"returns\":{\"success\":\"Whether the transfer was successful or not\"}}},\"version\":1},\"userdoc\":{\"kind\":\"user\",\"methods\":{\"approve(address,uint256)\":{\"notice\":\"`msg.sender` approves `_spender` to spend `_value` tokens\"},\"transfer(address,uint256)\":{\"notice\":\"send `_value` token to `_to` from `msg.sender`\"},\"transferFrom(address,address,uint256)\":{\"notice\":\"send `_value` token to `_to` from `_from` on the condition it is approved by `_from`\"}},\"version\":1}},\"settings\":{\"compilationTarget\":{\"project:/contracts/ethereum/EIP20Interface.sol\":\"EIP20Interface\"},\"evmVersion\":\"london\",\"libraries\":{},\"metadata\":{\"bytecodeHash\":\"ipfs\"},\"optimizer\":{\"enabled\":true,\"runs\":1},\"remappings\":[]},\"sources\":{\"project:/contracts/ethereum/EIP20Interface.sol\":{\"keccak256\":\"0x5f0db8e1abf0d323fcbaad8923809c876156596cb9939107e9745bf64a8f32fa\",\"license\":\"MIT\",\"urls\":[\"bzz-raw://c96cf0fc41839499232ca87d048fdfdd238901c38a589906733a30d85ffd2f28\",\"dweb:/ipfs/QmbHkzmAJVuicy2ZwxCMP9tBtvPM7eCMNLy8wMPhAXKc6k\"]}},\"version\":1}",
   "bytecode": "0x",
   "deployedBytecode": "0x",
   "immutableReferences": {},
@@ -206,53 +206,54 @@
   "deployedGeneratedSources": [],
   "sourceMap": "",
   "deployedSourceMap": "",
-  "source": "// Abstract contract for the full ERC 20 Token standard\n// https://github.com/ethereum/EIPs/issues/20\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.7;\n\nabstract contract EIP20Interface {\n    /* This is a slight change to the ERC20 base standard.\n    function totalSupply() constant returns (uint256 supply);\n    is replaced with:\n    uint256 public totalSupply;\n    This automatically creates a getter function for the totalSupply.\n    This is moved to the base contract since public getter functions are not\n    currently recognised as an implementation of the matching abstract\n    function by the compiler.\n    */\n    // total amount of tokens\n    uint256 public totalSupply;\n    // token decimals\n    uint8 public decimals; // maximum is 18 decimals\n\n    /**\n     * @param _owner The address from which the balance will be retrieved\n     * @return balance\n     */\n    function balanceOf(address _owner) public virtual returns (uint256 balance);\n\n    /**\n     * @notice send `_value` token to `_to` from `msg.sender`\n     * @param _to The address of the recipient\n     * @param _value The amount of token to be transferred\n     * @return success Whether the transfer was successful or not\n     */\n    function transfer(address _to, uint256 _value) public virtual returns (bool success);\n\n    /**\n     * @notice send `_value` token to `_to` from `_from` on the condition it is approved by `_from`\n     * @param _from The address of the sender\n     * @param _to The address of the recipient\n     * @param _value The amount of token to be transferred\n     * @return  success Whether the transfer was successful or not\n     */\n    function transferFrom(\n        address _from,\n        address _to,\n        uint256 _value\n    ) public virtual returns (bool success);\n\n    /**\n     * @notice `msg.sender` approves `_spender` to spend `_value` tokens\n     * @param _spender The address of the account able to transfer the tokens\n     * @param _value The amount of tokens to be approved for transfer\n     * @return success Whether the approval was successful or not\n     */\n    function approve(address _spender, uint256 _value)\n        public\n        virtual\n        returns (bool success);\n\n    /**\n     * @param _owner The address of the account owning tokens\n     * @param _spender The address of the account able to transfer the tokens\n     * @return  remaining Amount of remaining tokens allowed to spent\n     */\n    function allowance(address _owner, address _spender)\n        public\n        virtual\n        returns (uint256 remaining);\n\n    // solhint-disable-next-line no-simple-event-func-name\n    event Transfer(address indexed _from, address indexed _to, uint256 _value);\n    event Approval(\n        address indexed _owner,\n        address indexed _spender,\n        uint256 _value\n    );\n}",
-  "sourcePath": "/Users/preethisjv/Documents/mumbai-test/contracts/ethereum/EIP20Interface.sol",
+  "source": "// Abstract contract for the full ERC 20 Token standard\n// https://github.com/ethereum/EIPs/issues/20\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.11;\n\nabstract contract EIP20Interface {\n    /* This is a slight change to the ERC20 base standard.\n    function totalSupply() constant returns (uint256 supply);\n    is replaced with:\n    uint256 public totalSupply;\n    This automatically creates a getter function for the totalSupply.\n    This is moved to the base contract since public getter functions are not\n    currently recognised as an implementation of the matching abstract\n    function by the compiler.\n    */\n    // total amount of tokens\n    uint256 public totalSupply;\n    // token decimals\n    uint8 public decimals; // maximum is 18 decimals\n\n    /**\n     * @param _owner The address from which the balance will be retrieved\n     * @return balance\n     */\n    function balanceOf(address _owner) public virtual returns (uint256 balance);\n\n    /**\n     * @notice send `_value` token to `_to` from `msg.sender`\n     * @param _to The address of the recipient\n     * @param _value The amount of token to be transferred\n     * @return success Whether the transfer was successful or not\n     */\n    function transfer(address _to, uint256 _value) public virtual returns (bool success);\n\n    /**\n     * @notice send `_value` token to `_to` from `_from` on the condition it is approved by `_from`\n     * @param _from The address of the sender\n     * @param _to The address of the recipient\n     * @param _value The amount of token to be transferred\n     * @return  success Whether the transfer was successful or not\n     */\n    function transferFrom(\n        address _from,\n        address _to,\n        uint256 _value\n    ) public virtual returns (bool success);\n\n    /**\n     * @notice `msg.sender` approves `_spender` to spend `_value` tokens\n     * @param _spender The address of the account able to transfer the tokens\n     * @param _value The amount of tokens to be approved for transfer\n     * @return success Whether the approval was successful or not\n     */\n    function approve(address _spender, uint256 _value)\n        public\n        virtual\n        returns (bool success);\n\n    /**\n     * @param _owner The address of the account owning tokens\n     * @param _spender The address of the account able to transfer the tokens\n     * @return  remaining Amount of remaining tokens allowed to spent\n     */\n    function allowance(address _owner, address _spender)\n        public\n        virtual\n        returns (uint256 remaining);\n\n    // solhint-disable-next-line no-simple-event-func-name\n    event Transfer(address indexed _from, address indexed _to, uint256 _value);\n    event Approval(\n        address indexed _owner,\n        address indexed _spender,\n        uint256 _value\n    );\n}",
+  "sourcePath": "/Users/preethisjv/Documents/Alkemi/alkemi-earn-protocol-v2/contracts/ethereum/EIP20Interface.sol",
   "ast": {
     "absolutePath": "project:/contracts/ethereum/EIP20Interface.sol",
     "exportedSymbols": {
       "EIP20Interface": [
-        14575
+        12317
       ]
     },
-    "id": 14576,
+    "id": 12318,
     "license": "MIT",
     "nodeType": "SourceUnit",
     "nodes": [
       {
-        "id": 14504,
+        "id": 12246,
         "literals": [
           "solidity",
           "0.8",
-          ".7"
+          ".11"
         ],
         "nodeType": "PragmaDirective",
-        "src": "134:22:6"
+        "src": "134:23:10"
       },
       {
         "abstract": true,
         "baseContracts": [],
+        "canonicalName": "EIP20Interface",
         "contractDependencies": [],
         "contractKind": "contract",
         "fullyImplemented": false,
-        "id": 14575,
+        "id": 12317,
         "linearizedBaseContracts": [
-          14575
+          12317
         ],
         "name": "EIP20Interface",
-        "nameLocation": "176:14:6",
+        "nameLocation": "177:14:10",
         "nodeType": "ContractDefinition",
         "nodes": [
           {
             "constant": false,
             "functionSelector": "18160ddd",
-            "id": 14506,
+            "id": 12248,
             "mutability": "mutable",
             "name": "totalSupply",
-            "nameLocation": "672:11:6",
+            "nameLocation": "673:11:10",
             "nodeType": "VariableDeclaration",
-            "scope": 14575,
-            "src": "657:26:6",
+            "scope": 12317,
+            "src": "658:26:10",
             "stateVariable": true,
             "storageLocation": "default",
             "typeDescriptions": {
@@ -260,10 +261,10 @@
               "typeString": "uint256"
             },
             "typeName": {
-              "id": 14505,
+              "id": 12247,
               "name": "uint256",
               "nodeType": "ElementaryTypeName",
-              "src": "657:7:6",
+              "src": "658:7:10",
               "typeDescriptions": {
                 "typeIdentifier": "t_uint256",
                 "typeString": "uint256"
@@ -274,13 +275,13 @@
           {
             "constant": false,
             "functionSelector": "313ce567",
-            "id": 14508,
+            "id": 12250,
             "mutability": "mutable",
             "name": "decimals",
-            "nameLocation": "724:8:6",
+            "nameLocation": "725:8:10",
             "nodeType": "VariableDeclaration",
-            "scope": 14575,
-            "src": "711:21:6",
+            "scope": 12317,
+            "src": "712:21:10",
             "stateVariable": true,
             "storageLocation": "default",
             "typeDescriptions": {
@@ -288,10 +289,10 @@
               "typeString": "uint8"
             },
             "typeName": {
-              "id": 14507,
+              "id": 12249,
               "name": "uint8",
               "nodeType": "ElementaryTypeName",
-              "src": "711:5:6",
+              "src": "712:5:10",
               "typeDescriptions": {
                 "typeIdentifier": "t_uint8",
                 "typeString": "uint8"
@@ -301,32 +302,32 @@
           },
           {
             "documentation": {
-              "id": 14509,
+              "id": 12251,
               "nodeType": "StructuredDocumentation",
-              "src": "765:108:6",
+              "src": "766:108:10",
               "text": " @param _owner The address from which the balance will be retrieved\n @return balance"
             },
             "functionSelector": "70a08231",
-            "id": 14516,
+            "id": 12258,
             "implemented": false,
             "kind": "function",
             "modifiers": [],
             "name": "balanceOf",
-            "nameLocation": "887:9:6",
+            "nameLocation": "888:9:10",
             "nodeType": "FunctionDefinition",
             "parameters": {
-              "id": 14512,
+              "id": 12254,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 14511,
+                  "id": 12253,
                   "mutability": "mutable",
                   "name": "_owner",
-                  "nameLocation": "905:6:6",
+                  "nameLocation": "906:6:10",
                   "nodeType": "VariableDeclaration",
-                  "scope": 14516,
-                  "src": "897:14:6",
+                  "scope": 12258,
+                  "src": "898:14:10",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -334,10 +335,10 @@
                     "typeString": "address"
                   },
                   "typeName": {
-                    "id": 14510,
+                    "id": 12252,
                     "name": "address",
                     "nodeType": "ElementaryTypeName",
-                    "src": "897:7:6",
+                    "src": "898:7:10",
                     "stateMutability": "nonpayable",
                     "typeDescriptions": {
                       "typeIdentifier": "t_address",
@@ -347,21 +348,21 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "896:16:6"
+              "src": "897:16:10"
             },
             "returnParameters": {
-              "id": 14515,
+              "id": 12257,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 14514,
+                  "id": 12256,
                   "mutability": "mutable",
                   "name": "balance",
-                  "nameLocation": "945:7:6",
+                  "nameLocation": "946:7:10",
                   "nodeType": "VariableDeclaration",
-                  "scope": 14516,
-                  "src": "937:15:6",
+                  "scope": 12258,
+                  "src": "938:15:10",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -369,10 +370,10 @@
                     "typeString": "uint256"
                   },
                   "typeName": {
-                    "id": 14513,
+                    "id": 12255,
                     "name": "uint256",
                     "nodeType": "ElementaryTypeName",
-                    "src": "937:7:6",
+                    "src": "938:7:10",
                     "typeDescriptions": {
                       "typeIdentifier": "t_uint256",
                       "typeString": "uint256"
@@ -381,42 +382,42 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "936:17:6"
+              "src": "937:17:10"
             },
-            "scope": 14575,
-            "src": "878:76:6",
+            "scope": 12317,
+            "src": "879:76:10",
             "stateMutability": "nonpayable",
             "virtual": true,
             "visibility": "public"
           },
           {
             "documentation": {
-              "id": 14517,
+              "id": 12259,
               "nodeType": "StructuredDocumentation",
-              "src": "960:245:6",
+              "src": "961:245:10",
               "text": " @notice send `_value` token to `_to` from `msg.sender`\n @param _to The address of the recipient\n @param _value The amount of token to be transferred\n @return success Whether the transfer was successful or not"
             },
             "functionSelector": "a9059cbb",
-            "id": 14526,
+            "id": 12268,
             "implemented": false,
             "kind": "function",
             "modifiers": [],
             "name": "transfer",
-            "nameLocation": "1219:8:6",
+            "nameLocation": "1220:8:10",
             "nodeType": "FunctionDefinition",
             "parameters": {
-              "id": 14522,
+              "id": 12264,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 14519,
+                  "id": 12261,
                   "mutability": "mutable",
                   "name": "_to",
-                  "nameLocation": "1236:3:6",
+                  "nameLocation": "1237:3:10",
                   "nodeType": "VariableDeclaration",
-                  "scope": 14526,
-                  "src": "1228:11:6",
+                  "scope": 12268,
+                  "src": "1229:11:10",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -424,10 +425,10 @@
                     "typeString": "address"
                   },
                   "typeName": {
-                    "id": 14518,
+                    "id": 12260,
                     "name": "address",
                     "nodeType": "ElementaryTypeName",
-                    "src": "1228:7:6",
+                    "src": "1229:7:10",
                     "stateMutability": "nonpayable",
                     "typeDescriptions": {
                       "typeIdentifier": "t_address",
@@ -438,13 +439,13 @@
                 },
                 {
                   "constant": false,
-                  "id": 14521,
+                  "id": 12263,
                   "mutability": "mutable",
                   "name": "_value",
-                  "nameLocation": "1249:6:6",
+                  "nameLocation": "1250:6:10",
                   "nodeType": "VariableDeclaration",
-                  "scope": 14526,
-                  "src": "1241:14:6",
+                  "scope": 12268,
+                  "src": "1242:14:10",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -452,10 +453,10 @@
                     "typeString": "uint256"
                   },
                   "typeName": {
-                    "id": 14520,
+                    "id": 12262,
                     "name": "uint256",
                     "nodeType": "ElementaryTypeName",
-                    "src": "1241:7:6",
+                    "src": "1242:7:10",
                     "typeDescriptions": {
                       "typeIdentifier": "t_uint256",
                       "typeString": "uint256"
@@ -464,21 +465,21 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "1227:29:6"
+              "src": "1228:29:10"
             },
             "returnParameters": {
-              "id": 14525,
+              "id": 12267,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 14524,
+                  "id": 12266,
                   "mutability": "mutable",
                   "name": "success",
-                  "nameLocation": "1286:7:6",
+                  "nameLocation": "1287:7:10",
                   "nodeType": "VariableDeclaration",
-                  "scope": 14526,
-                  "src": "1281:12:6",
+                  "scope": 12268,
+                  "src": "1282:12:10",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -486,10 +487,10 @@
                     "typeString": "bool"
                   },
                   "typeName": {
-                    "id": 14523,
+                    "id": 12265,
                     "name": "bool",
                     "nodeType": "ElementaryTypeName",
-                    "src": "1281:4:6",
+                    "src": "1282:4:10",
                     "typeDescriptions": {
                       "typeIdentifier": "t_bool",
                       "typeString": "bool"
@@ -498,42 +499,42 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "1280:14:6"
+              "src": "1281:14:10"
             },
-            "scope": 14575,
-            "src": "1210:85:6",
+            "scope": 12317,
+            "src": "1211:85:10",
             "stateMutability": "nonpayable",
             "virtual": true,
             "visibility": "public"
           },
           {
             "documentation": {
-              "id": 14527,
+              "id": 12269,
               "nodeType": "StructuredDocumentation",
-              "src": "1301:330:6",
+              "src": "1302:330:10",
               "text": " @notice send `_value` token to `_to` from `_from` on the condition it is approved by `_from`\n @param _from The address of the sender\n @param _to The address of the recipient\n @param _value The amount of token to be transferred\n @return  success Whether the transfer was successful or not"
             },
             "functionSelector": "23b872dd",
-            "id": 14538,
+            "id": 12280,
             "implemented": false,
             "kind": "function",
             "modifiers": [],
             "name": "transferFrom",
-            "nameLocation": "1645:12:6",
+            "nameLocation": "1646:12:10",
             "nodeType": "FunctionDefinition",
             "parameters": {
-              "id": 14534,
+              "id": 12276,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 14529,
+                  "id": 12271,
                   "mutability": "mutable",
                   "name": "_from",
-                  "nameLocation": "1675:5:6",
+                  "nameLocation": "1676:5:10",
                   "nodeType": "VariableDeclaration",
-                  "scope": 14538,
-                  "src": "1667:13:6",
+                  "scope": 12280,
+                  "src": "1668:13:10",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -541,10 +542,10 @@
                     "typeString": "address"
                   },
                   "typeName": {
-                    "id": 14528,
+                    "id": 12270,
                     "name": "address",
                     "nodeType": "ElementaryTypeName",
-                    "src": "1667:7:6",
+                    "src": "1668:7:10",
                     "stateMutability": "nonpayable",
                     "typeDescriptions": {
                       "typeIdentifier": "t_address",
@@ -555,13 +556,13 @@
                 },
                 {
                   "constant": false,
-                  "id": 14531,
+                  "id": 12273,
                   "mutability": "mutable",
                   "name": "_to",
-                  "nameLocation": "1698:3:6",
+                  "nameLocation": "1699:3:10",
                   "nodeType": "VariableDeclaration",
-                  "scope": 14538,
-                  "src": "1690:11:6",
+                  "scope": 12280,
+                  "src": "1691:11:10",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -569,10 +570,10 @@
                     "typeString": "address"
                   },
                   "typeName": {
-                    "id": 14530,
+                    "id": 12272,
                     "name": "address",
                     "nodeType": "ElementaryTypeName",
-                    "src": "1690:7:6",
+                    "src": "1691:7:10",
                     "stateMutability": "nonpayable",
                     "typeDescriptions": {
                       "typeIdentifier": "t_address",
@@ -583,13 +584,13 @@
                 },
                 {
                   "constant": false,
-                  "id": 14533,
+                  "id": 12275,
                   "mutability": "mutable",
                   "name": "_value",
-                  "nameLocation": "1719:6:6",
+                  "nameLocation": "1720:6:10",
                   "nodeType": "VariableDeclaration",
-                  "scope": 14538,
-                  "src": "1711:14:6",
+                  "scope": 12280,
+                  "src": "1712:14:10",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -597,10 +598,10 @@
                     "typeString": "uint256"
                   },
                   "typeName": {
-                    "id": 14532,
+                    "id": 12274,
                     "name": "uint256",
                     "nodeType": "ElementaryTypeName",
-                    "src": "1711:7:6",
+                    "src": "1712:7:10",
                     "typeDescriptions": {
                       "typeIdentifier": "t_uint256",
                       "typeString": "uint256"
@@ -609,21 +610,21 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "1657:74:6"
+              "src": "1658:74:10"
             },
             "returnParameters": {
-              "id": 14537,
+              "id": 12279,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 14536,
+                  "id": 12278,
                   "mutability": "mutable",
                   "name": "success",
-                  "nameLocation": "1761:7:6",
+                  "nameLocation": "1762:7:10",
                   "nodeType": "VariableDeclaration",
-                  "scope": 14538,
-                  "src": "1756:12:6",
+                  "scope": 12280,
+                  "src": "1757:12:10",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -631,10 +632,10 @@
                     "typeString": "bool"
                   },
                   "typeName": {
-                    "id": 14535,
+                    "id": 12277,
                     "name": "bool",
                     "nodeType": "ElementaryTypeName",
-                    "src": "1756:4:6",
+                    "src": "1757:4:10",
                     "typeDescriptions": {
                       "typeIdentifier": "t_bool",
                       "typeString": "bool"
@@ -643,42 +644,42 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "1755:14:6"
+              "src": "1756:14:10"
             },
-            "scope": 14575,
-            "src": "1636:134:6",
+            "scope": 12317,
+            "src": "1637:134:10",
             "stateMutability": "nonpayable",
             "virtual": true,
             "visibility": "public"
           },
           {
             "documentation": {
-              "id": 14539,
+              "id": 12281,
               "nodeType": "StructuredDocumentation",
-              "src": "1776:298:6",
+              "src": "1777:298:10",
               "text": " @notice `msg.sender` approves `_spender` to spend `_value` tokens\n @param _spender The address of the account able to transfer the tokens\n @param _value The amount of tokens to be approved for transfer\n @return success Whether the approval was successful or not"
             },
             "functionSelector": "095ea7b3",
-            "id": 14548,
+            "id": 12290,
             "implemented": false,
             "kind": "function",
             "modifiers": [],
             "name": "approve",
-            "nameLocation": "2088:7:6",
+            "nameLocation": "2089:7:10",
             "nodeType": "FunctionDefinition",
             "parameters": {
-              "id": 14544,
+              "id": 12286,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 14541,
+                  "id": 12283,
                   "mutability": "mutable",
                   "name": "_spender",
-                  "nameLocation": "2104:8:6",
+                  "nameLocation": "2105:8:10",
                   "nodeType": "VariableDeclaration",
-                  "scope": 14548,
-                  "src": "2096:16:6",
+                  "scope": 12290,
+                  "src": "2097:16:10",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -686,10 +687,10 @@
                     "typeString": "address"
                   },
                   "typeName": {
-                    "id": 14540,
+                    "id": 12282,
                     "name": "address",
                     "nodeType": "ElementaryTypeName",
-                    "src": "2096:7:6",
+                    "src": "2097:7:10",
                     "stateMutability": "nonpayable",
                     "typeDescriptions": {
                       "typeIdentifier": "t_address",
@@ -700,13 +701,13 @@
                 },
                 {
                   "constant": false,
-                  "id": 14543,
+                  "id": 12285,
                   "mutability": "mutable",
                   "name": "_value",
-                  "nameLocation": "2122:6:6",
+                  "nameLocation": "2123:6:10",
                   "nodeType": "VariableDeclaration",
-                  "scope": 14548,
-                  "src": "2114:14:6",
+                  "scope": 12290,
+                  "src": "2115:14:10",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -714,10 +715,10 @@
                     "typeString": "uint256"
                   },
                   "typeName": {
-                    "id": 14542,
+                    "id": 12284,
                     "name": "uint256",
                     "nodeType": "ElementaryTypeName",
-                    "src": "2114:7:6",
+                    "src": "2115:7:10",
                     "typeDescriptions": {
                       "typeIdentifier": "t_uint256",
                       "typeString": "uint256"
@@ -726,21 +727,21 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "2095:34:6"
+              "src": "2096:34:10"
             },
             "returnParameters": {
-              "id": 14547,
+              "id": 12289,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 14546,
+                  "id": 12288,
                   "mutability": "mutable",
                   "name": "success",
-                  "nameLocation": "2183:7:6",
+                  "nameLocation": "2184:7:10",
                   "nodeType": "VariableDeclaration",
-                  "scope": 14548,
-                  "src": "2178:12:6",
+                  "scope": 12290,
+                  "src": "2179:12:10",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -748,10 +749,10 @@
                     "typeString": "bool"
                   },
                   "typeName": {
-                    "id": 14545,
+                    "id": 12287,
                     "name": "bool",
                     "nodeType": "ElementaryTypeName",
-                    "src": "2178:4:6",
+                    "src": "2179:4:10",
                     "typeDescriptions": {
                       "typeIdentifier": "t_bool",
                       "typeString": "bool"
@@ -760,42 +761,42 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "2177:14:6"
+              "src": "2178:14:10"
             },
-            "scope": 14575,
-            "src": "2079:113:6",
+            "scope": 12317,
+            "src": "2080:113:10",
             "stateMutability": "nonpayable",
             "virtual": true,
             "visibility": "public"
           },
           {
             "documentation": {
-              "id": 14549,
+              "id": 12291,
               "nodeType": "StructuredDocumentation",
-              "src": "2198:221:6",
+              "src": "2199:221:10",
               "text": " @param _owner The address of the account owning tokens\n @param _spender The address of the account able to transfer the tokens\n @return  remaining Amount of remaining tokens allowed to spent"
             },
             "functionSelector": "dd62ed3e",
-            "id": 14558,
+            "id": 12300,
             "implemented": false,
             "kind": "function",
             "modifiers": [],
             "name": "allowance",
-            "nameLocation": "2433:9:6",
+            "nameLocation": "2434:9:10",
             "nodeType": "FunctionDefinition",
             "parameters": {
-              "id": 14554,
+              "id": 12296,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 14551,
+                  "id": 12293,
                   "mutability": "mutable",
                   "name": "_owner",
-                  "nameLocation": "2451:6:6",
+                  "nameLocation": "2452:6:10",
                   "nodeType": "VariableDeclaration",
-                  "scope": 14558,
-                  "src": "2443:14:6",
+                  "scope": 12300,
+                  "src": "2444:14:10",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -803,10 +804,10 @@
                     "typeString": "address"
                   },
                   "typeName": {
-                    "id": 14550,
+                    "id": 12292,
                     "name": "address",
                     "nodeType": "ElementaryTypeName",
-                    "src": "2443:7:6",
+                    "src": "2444:7:10",
                     "stateMutability": "nonpayable",
                     "typeDescriptions": {
                       "typeIdentifier": "t_address",
@@ -817,13 +818,13 @@
                 },
                 {
                   "constant": false,
-                  "id": 14553,
+                  "id": 12295,
                   "mutability": "mutable",
                   "name": "_spender",
-                  "nameLocation": "2467:8:6",
+                  "nameLocation": "2468:8:10",
                   "nodeType": "VariableDeclaration",
-                  "scope": 14558,
-                  "src": "2459:16:6",
+                  "scope": 12300,
+                  "src": "2460:16:10",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -831,10 +832,10 @@
                     "typeString": "address"
                   },
                   "typeName": {
-                    "id": 14552,
+                    "id": 12294,
                     "name": "address",
                     "nodeType": "ElementaryTypeName",
-                    "src": "2459:7:6",
+                    "src": "2460:7:10",
                     "stateMutability": "nonpayable",
                     "typeDescriptions": {
                       "typeIdentifier": "t_address",
@@ -844,21 +845,21 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "2442:34:6"
+              "src": "2443:34:10"
             },
             "returnParameters": {
-              "id": 14557,
+              "id": 12299,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 14556,
+                  "id": 12298,
                   "mutability": "mutable",
                   "name": "remaining",
-                  "nameLocation": "2533:9:6",
+                  "nameLocation": "2534:9:10",
                   "nodeType": "VariableDeclaration",
-                  "scope": 14558,
-                  "src": "2525:17:6",
+                  "scope": 12300,
+                  "src": "2526:17:10",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -866,10 +867,10 @@
                     "typeString": "uint256"
                   },
                   "typeName": {
-                    "id": 14555,
+                    "id": 12297,
                     "name": "uint256",
                     "nodeType": "ElementaryTypeName",
-                    "src": "2525:7:6",
+                    "src": "2526:7:10",
                     "typeDescriptions": {
                       "typeIdentifier": "t_uint256",
                       "typeString": "uint256"
@@ -878,34 +879,34 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "2524:19:6"
+              "src": "2525:19:10"
             },
-            "scope": 14575,
-            "src": "2424:120:6",
+            "scope": 12317,
+            "src": "2425:120:10",
             "stateMutability": "nonpayable",
             "virtual": true,
             "visibility": "public"
           },
           {
             "anonymous": false,
-            "id": 14566,
+            "id": 12308,
             "name": "Transfer",
-            "nameLocation": "2615:8:6",
+            "nameLocation": "2616:8:10",
             "nodeType": "EventDefinition",
             "parameters": {
-              "id": 14565,
+              "id": 12307,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 14560,
+                  "id": 12302,
                   "indexed": true,
                   "mutability": "mutable",
                   "name": "_from",
-                  "nameLocation": "2640:5:6",
+                  "nameLocation": "2641:5:10",
                   "nodeType": "VariableDeclaration",
-                  "scope": 14566,
-                  "src": "2624:21:6",
+                  "scope": 12308,
+                  "src": "2625:21:10",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -913,10 +914,10 @@
                     "typeString": "address"
                   },
                   "typeName": {
-                    "id": 14559,
+                    "id": 12301,
                     "name": "address",
                     "nodeType": "ElementaryTypeName",
-                    "src": "2624:7:6",
+                    "src": "2625:7:10",
                     "stateMutability": "nonpayable",
                     "typeDescriptions": {
                       "typeIdentifier": "t_address",
@@ -927,14 +928,14 @@
                 },
                 {
                   "constant": false,
-                  "id": 14562,
+                  "id": 12304,
                   "indexed": true,
                   "mutability": "mutable",
                   "name": "_to",
-                  "nameLocation": "2663:3:6",
+                  "nameLocation": "2664:3:10",
                   "nodeType": "VariableDeclaration",
-                  "scope": 14566,
-                  "src": "2647:19:6",
+                  "scope": 12308,
+                  "src": "2648:19:10",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -942,10 +943,10 @@
                     "typeString": "address"
                   },
                   "typeName": {
-                    "id": 14561,
+                    "id": 12303,
                     "name": "address",
                     "nodeType": "ElementaryTypeName",
-                    "src": "2647:7:6",
+                    "src": "2648:7:10",
                     "stateMutability": "nonpayable",
                     "typeDescriptions": {
                       "typeIdentifier": "t_address",
@@ -956,14 +957,14 @@
                 },
                 {
                   "constant": false,
-                  "id": 14564,
+                  "id": 12306,
                   "indexed": false,
                   "mutability": "mutable",
                   "name": "_value",
-                  "nameLocation": "2676:6:6",
+                  "nameLocation": "2677:6:10",
                   "nodeType": "VariableDeclaration",
-                  "scope": 14566,
-                  "src": "2668:14:6",
+                  "scope": 12308,
+                  "src": "2669:14:10",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -971,10 +972,10 @@
                     "typeString": "uint256"
                   },
                   "typeName": {
-                    "id": 14563,
+                    "id": 12305,
                     "name": "uint256",
                     "nodeType": "ElementaryTypeName",
-                    "src": "2668:7:6",
+                    "src": "2669:7:10",
                     "typeDescriptions": {
                       "typeIdentifier": "t_uint256",
                       "typeString": "uint256"
@@ -983,30 +984,30 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "2623:60:6"
+              "src": "2624:60:10"
             },
-            "src": "2609:75:6"
+            "src": "2610:75:10"
           },
           {
             "anonymous": false,
-            "id": 14574,
+            "id": 12316,
             "name": "Approval",
-            "nameLocation": "2695:8:6",
+            "nameLocation": "2696:8:10",
             "nodeType": "EventDefinition",
             "parameters": {
-              "id": 14573,
+              "id": 12315,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 14568,
+                  "id": 12310,
                   "indexed": true,
                   "mutability": "mutable",
                   "name": "_owner",
-                  "nameLocation": "2729:6:6",
+                  "nameLocation": "2730:6:10",
                   "nodeType": "VariableDeclaration",
-                  "scope": 14574,
-                  "src": "2713:22:6",
+                  "scope": 12316,
+                  "src": "2714:22:10",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -1014,10 +1015,10 @@
                     "typeString": "address"
                   },
                   "typeName": {
-                    "id": 14567,
+                    "id": 12309,
                     "name": "address",
                     "nodeType": "ElementaryTypeName",
-                    "src": "2713:7:6",
+                    "src": "2714:7:10",
                     "stateMutability": "nonpayable",
                     "typeDescriptions": {
                       "typeIdentifier": "t_address",
@@ -1028,14 +1029,14 @@
                 },
                 {
                   "constant": false,
-                  "id": 14570,
+                  "id": 12312,
                   "indexed": true,
                   "mutability": "mutable",
                   "name": "_spender",
-                  "nameLocation": "2761:8:6",
+                  "nameLocation": "2762:8:10",
                   "nodeType": "VariableDeclaration",
-                  "scope": 14574,
-                  "src": "2745:24:6",
+                  "scope": 12316,
+                  "src": "2746:24:10",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -1043,10 +1044,10 @@
                     "typeString": "address"
                   },
                   "typeName": {
-                    "id": 14569,
+                    "id": 12311,
                     "name": "address",
                     "nodeType": "ElementaryTypeName",
-                    "src": "2745:7:6",
+                    "src": "2746:7:10",
                     "stateMutability": "nonpayable",
                     "typeDescriptions": {
                       "typeIdentifier": "t_address",
@@ -1057,14 +1058,14 @@
                 },
                 {
                   "constant": false,
-                  "id": 14572,
+                  "id": 12314,
                   "indexed": false,
                   "mutability": "mutable",
                   "name": "_value",
-                  "nameLocation": "2787:6:6",
+                  "nameLocation": "2788:6:10",
                   "nodeType": "VariableDeclaration",
-                  "scope": 14574,
-                  "src": "2779:14:6",
+                  "scope": 12316,
+                  "src": "2780:14:10",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -1072,10 +1073,10 @@
                     "typeString": "uint256"
                   },
                   "typeName": {
-                    "id": 14571,
+                    "id": 12313,
                     "name": "uint256",
                     "nodeType": "ElementaryTypeName",
-                    "src": "2779:7:6",
+                    "src": "2780:7:10",
                     "typeDescriptions": {
                       "typeIdentifier": "t_uint256",
                       "typeString": "uint256"
@@ -1084,63 +1085,64 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "2703:96:6"
+              "src": "2704:96:10"
             },
-            "src": "2689:111:6"
+            "src": "2690:111:10"
           }
         ],
-        "scope": 14576,
-        "src": "158:2644:6",
+        "scope": 12318,
+        "src": "159:2644:10",
         "usedErrors": []
       }
     ],
-    "src": "134:2668:6"
+    "src": "134:2669:10"
   },
   "legacyAST": {
     "absolutePath": "project:/contracts/ethereum/EIP20Interface.sol",
     "exportedSymbols": {
       "EIP20Interface": [
-        14575
+        12317
       ]
     },
-    "id": 14576,
+    "id": 12318,
     "license": "MIT",
     "nodeType": "SourceUnit",
     "nodes": [
       {
-        "id": 14504,
+        "id": 12246,
         "literals": [
           "solidity",
           "0.8",
-          ".7"
+          ".11"
         ],
         "nodeType": "PragmaDirective",
-        "src": "134:22:6"
+        "src": "134:23:10"
       },
       {
         "abstract": true,
         "baseContracts": [],
+        "canonicalName": "EIP20Interface",
         "contractDependencies": [],
         "contractKind": "contract",
         "fullyImplemented": false,
-        "id": 14575,
+        "id": 12317,
         "linearizedBaseContracts": [
-          14575
+          12317
         ],
         "name": "EIP20Interface",
-        "nameLocation": "176:14:6",
+        "nameLocation": "177:14:10",
         "nodeType": "ContractDefinition",
         "nodes": [
           {
             "constant": false,
             "functionSelector": "18160ddd",
-            "id": 14506,
+            "id": 12248,
             "mutability": "mutable",
             "name": "totalSupply",
-            "nameLocation": "672:11:6",
+            "nameLocation": "673:11:10",
             "nodeType": "VariableDeclaration",
-            "scope": 14575,
-            "src": "657:26:6",
+            "scope": 12317,
+            "src": "658:26:10",
             "stateVariable": true,
             "storageLocation": "default",
             "typeDescriptions": {
@@ -1148,10 +1150,10 @@
               "typeString": "uint256"
             },
             "typeName": {
-              "id": 14505,
+              "id": 12247,
               "name": "uint256",
               "nodeType": "ElementaryTypeName",
-              "src": "657:7:6",
+              "src": "658:7:10",
               "typeDescriptions": {
                 "typeIdentifier": "t_uint256",
                 "typeString": "uint256"
@@ -1162,13 +1164,13 @@
           {
             "constant": false,
             "functionSelector": "313ce567",
-            "id": 14508,
+            "id": 12250,
             "mutability": "mutable",
             "name": "decimals",
-            "nameLocation": "724:8:6",
+            "nameLocation": "725:8:10",
             "nodeType": "VariableDeclaration",
-            "scope": 14575,
-            "src": "711:21:6",
+            "scope": 12317,
+            "src": "712:21:10",
             "stateVariable": true,
             "storageLocation": "default",
             "typeDescriptions": {
@@ -1176,10 +1178,10 @@
               "typeString": "uint8"
             },
             "typeName": {
-              "id": 14507,
+              "id": 12249,
               "name": "uint8",
               "nodeType": "ElementaryTypeName",
-              "src": "711:5:6",
+              "src": "712:5:10",
               "typeDescriptions": {
                 "typeIdentifier": "t_uint8",
                 "typeString": "uint8"
@@ -1189,32 +1191,32 @@
           },
           {
             "documentation": {
-              "id": 14509,
+              "id": 12251,
               "nodeType": "StructuredDocumentation",
-              "src": "765:108:6",
+              "src": "766:108:10",
               "text": " @param _owner The address from which the balance will be retrieved\n @return balance"
             },
             "functionSelector": "70a08231",
-            "id": 14516,
+            "id": 12258,
             "implemented": false,
             "kind": "function",
             "modifiers": [],
             "name": "balanceOf",
-            "nameLocation": "887:9:6",
+            "nameLocation": "888:9:10",
             "nodeType": "FunctionDefinition",
             "parameters": {
-              "id": 14512,
+              "id": 12254,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 14511,
+                  "id": 12253,
                   "mutability": "mutable",
                   "name": "_owner",
-                  "nameLocation": "905:6:6",
+                  "nameLocation": "906:6:10",
                   "nodeType": "VariableDeclaration",
-                  "scope": 14516,
-                  "src": "897:14:6",
+                  "scope": 12258,
+                  "src": "898:14:10",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -1222,10 +1224,10 @@
                     "typeString": "address"
                   },
                   "typeName": {
-                    "id": 14510,
+                    "id": 12252,
                     "name": "address",
                     "nodeType": "ElementaryTypeName",
-                    "src": "897:7:6",
+                    "src": "898:7:10",
                     "stateMutability": "nonpayable",
                     "typeDescriptions": {
                       "typeIdentifier": "t_address",
@@ -1235,21 +1237,21 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "896:16:6"
+              "src": "897:16:10"
             },
             "returnParameters": {
-              "id": 14515,
+              "id": 12257,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 14514,
+                  "id": 12256,
                   "mutability": "mutable",
                   "name": "balance",
-                  "nameLocation": "945:7:6",
+                  "nameLocation": "946:7:10",
                   "nodeType": "VariableDeclaration",
-                  "scope": 14516,
-                  "src": "937:15:6",
+                  "scope": 12258,
+                  "src": "938:15:10",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -1257,10 +1259,10 @@
                     "typeString": "uint256"
                   },
                   "typeName": {
-                    "id": 14513,
+                    "id": 12255,
                     "name": "uint256",
                     "nodeType": "ElementaryTypeName",
-                    "src": "937:7:6",
+                    "src": "938:7:10",
                     "typeDescriptions": {
                       "typeIdentifier": "t_uint256",
                       "typeString": "uint256"
@@ -1269,42 +1271,42 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "936:17:6"
+              "src": "937:17:10"
             },
-            "scope": 14575,
-            "src": "878:76:6",
+            "scope": 12317,
+            "src": "879:76:10",
             "stateMutability": "nonpayable",
             "virtual": true,
             "visibility": "public"
           },
           {
             "documentation": {
-              "id": 14517,
+              "id": 12259,
               "nodeType": "StructuredDocumentation",
-              "src": "960:245:6",
+              "src": "961:245:10",
               "text": " @notice send `_value` token to `_to` from `msg.sender`\n @param _to The address of the recipient\n @param _value The amount of token to be transferred\n @return success Whether the transfer was successful or not"
             },
             "functionSelector": "a9059cbb",
-            "id": 14526,
+            "id": 12268,
             "implemented": false,
             "kind": "function",
             "modifiers": [],
             "name": "transfer",
-            "nameLocation": "1219:8:6",
+            "nameLocation": "1220:8:10",
             "nodeType": "FunctionDefinition",
             "parameters": {
-              "id": 14522,
+              "id": 12264,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 14519,
+                  "id": 12261,
                   "mutability": "mutable",
                   "name": "_to",
-                  "nameLocation": "1236:3:6",
+                  "nameLocation": "1237:3:10",
                   "nodeType": "VariableDeclaration",
-                  "scope": 14526,
-                  "src": "1228:11:6",
+                  "scope": 12268,
+                  "src": "1229:11:10",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -1312,10 +1314,10 @@
                     "typeString": "address"
                   },
                   "typeName": {
-                    "id": 14518,
+                    "id": 12260,
                     "name": "address",
                     "nodeType": "ElementaryTypeName",
-                    "src": "1228:7:6",
+                    "src": "1229:7:10",
                     "stateMutability": "nonpayable",
                     "typeDescriptions": {
                       "typeIdentifier": "t_address",
@@ -1326,13 +1328,13 @@
                 },
                 {
                   "constant": false,
-                  "id": 14521,
+                  "id": 12263,
                   "mutability": "mutable",
                   "name": "_value",
-                  "nameLocation": "1249:6:6",
+                  "nameLocation": "1250:6:10",
                   "nodeType": "VariableDeclaration",
-                  "scope": 14526,
-                  "src": "1241:14:6",
+                  "scope": 12268,
+                  "src": "1242:14:10",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -1340,10 +1342,10 @@
                     "typeString": "uint256"
                   },
                   "typeName": {
-                    "id": 14520,
+                    "id": 12262,
                     "name": "uint256",
                     "nodeType": "ElementaryTypeName",
-                    "src": "1241:7:6",
+                    "src": "1242:7:10",
                     "typeDescriptions": {
                       "typeIdentifier": "t_uint256",
                       "typeString": "uint256"
@@ -1352,21 +1354,21 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "1227:29:6"
+              "src": "1228:29:10"
             },
             "returnParameters": {
-              "id": 14525,
+              "id": 12267,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 14524,
+                  "id": 12266,
                   "mutability": "mutable",
                   "name": "success",
-                  "nameLocation": "1286:7:6",
+                  "nameLocation": "1287:7:10",
                   "nodeType": "VariableDeclaration",
-                  "scope": 14526,
-                  "src": "1281:12:6",
+                  "scope": 12268,
+                  "src": "1282:12:10",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -1374,10 +1376,10 @@
                     "typeString": "bool"
                   },
                   "typeName": {
-                    "id": 14523,
+                    "id": 12265,
                     "name": "bool",
                     "nodeType": "ElementaryTypeName",
-                    "src": "1281:4:6",
+                    "src": "1282:4:10",
                     "typeDescriptions": {
                       "typeIdentifier": "t_bool",
                       "typeString": "bool"
@@ -1386,42 +1388,42 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "1280:14:6"
+              "src": "1281:14:10"
             },
-            "scope": 14575,
-            "src": "1210:85:6",
+            "scope": 12317,
+            "src": "1211:85:10",
             "stateMutability": "nonpayable",
             "virtual": true,
             "visibility": "public"
           },
           {
             "documentation": {
-              "id": 14527,
+              "id": 12269,
               "nodeType": "StructuredDocumentation",
-              "src": "1301:330:6",
+              "src": "1302:330:10",
               "text": " @notice send `_value` token to `_to` from `_from` on the condition it is approved by `_from`\n @param _from The address of the sender\n @param _to The address of the recipient\n @param _value The amount of token to be transferred\n @return  success Whether the transfer was successful or not"
             },
             "functionSelector": "23b872dd",
-            "id": 14538,
+            "id": 12280,
             "implemented": false,
             "kind": "function",
             "modifiers": [],
             "name": "transferFrom",
-            "nameLocation": "1645:12:6",
+            "nameLocation": "1646:12:10",
             "nodeType": "FunctionDefinition",
             "parameters": {
-              "id": 14534,
+              "id": 12276,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 14529,
+                  "id": 12271,
                   "mutability": "mutable",
                   "name": "_from",
-                  "nameLocation": "1675:5:6",
+                  "nameLocation": "1676:5:10",
                   "nodeType": "VariableDeclaration",
-                  "scope": 14538,
-                  "src": "1667:13:6",
+                  "scope": 12280,
+                  "src": "1668:13:10",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -1429,10 +1431,10 @@
                     "typeString": "address"
                   },
                   "typeName": {
-                    "id": 14528,
+                    "id": 12270,
                     "name": "address",
                     "nodeType": "ElementaryTypeName",
-                    "src": "1667:7:6",
+                    "src": "1668:7:10",
                     "stateMutability": "nonpayable",
                     "typeDescriptions": {
                       "typeIdentifier": "t_address",
@@ -1443,13 +1445,13 @@
                 },
                 {
                   "constant": false,
-                  "id": 14531,
+                  "id": 12273,
                   "mutability": "mutable",
                   "name": "_to",
-                  "nameLocation": "1698:3:6",
+                  "nameLocation": "1699:3:10",
                   "nodeType": "VariableDeclaration",
-                  "scope": 14538,
-                  "src": "1690:11:6",
+                  "scope": 12280,
+                  "src": "1691:11:10",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -1457,10 +1459,10 @@
                     "typeString": "address"
                   },
                   "typeName": {
-                    "id": 14530,
+                    "id": 12272,
                     "name": "address",
                     "nodeType": "ElementaryTypeName",
-                    "src": "1690:7:6",
+                    "src": "1691:7:10",
                     "stateMutability": "nonpayable",
                     "typeDescriptions": {
                       "typeIdentifier": "t_address",
@@ -1471,13 +1473,13 @@
                 },
                 {
                   "constant": false,
-                  "id": 14533,
+                  "id": 12275,
                   "mutability": "mutable",
                   "name": "_value",
-                  "nameLocation": "1719:6:6",
+                  "nameLocation": "1720:6:10",
                   "nodeType": "VariableDeclaration",
-                  "scope": 14538,
-                  "src": "1711:14:6",
+                  "scope": 12280,
+                  "src": "1712:14:10",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -1485,10 +1487,10 @@
                     "typeString": "uint256"
                   },
                   "typeName": {
-                    "id": 14532,
+                    "id": 12274,
                     "name": "uint256",
                     "nodeType": "ElementaryTypeName",
-                    "src": "1711:7:6",
+                    "src": "1712:7:10",
                     "typeDescriptions": {
                       "typeIdentifier": "t_uint256",
                       "typeString": "uint256"
@@ -1497,21 +1499,21 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "1657:74:6"
+              "src": "1658:74:10"
             },
             "returnParameters": {
-              "id": 14537,
+              "id": 12279,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 14536,
+                  "id": 12278,
                   "mutability": "mutable",
                   "name": "success",
-                  "nameLocation": "1761:7:6",
+                  "nameLocation": "1762:7:10",
                   "nodeType": "VariableDeclaration",
-                  "scope": 14538,
-                  "src": "1756:12:6",
+                  "scope": 12280,
+                  "src": "1757:12:10",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -1519,10 +1521,10 @@
                     "typeString": "bool"
                   },
                   "typeName": {
-                    "id": 14535,
+                    "id": 12277,
                     "name": "bool",
                     "nodeType": "ElementaryTypeName",
-                    "src": "1756:4:6",
+                    "src": "1757:4:10",
                     "typeDescriptions": {
                       "typeIdentifier": "t_bool",
                       "typeString": "bool"
@@ -1531,42 +1533,42 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "1755:14:6"
+              "src": "1756:14:10"
             },
-            "scope": 14575,
-            "src": "1636:134:6",
+            "scope": 12317,
+            "src": "1637:134:10",
             "stateMutability": "nonpayable",
             "virtual": true,
             "visibility": "public"
           },
           {
             "documentation": {
-              "id": 14539,
+              "id": 12281,
               "nodeType": "StructuredDocumentation",
-              "src": "1776:298:6",
+              "src": "1777:298:10",
               "text": " @notice `msg.sender` approves `_spender` to spend `_value` tokens\n @param _spender The address of the account able to transfer the tokens\n @param _value The amount of tokens to be approved for transfer\n @return success Whether the approval was successful or not"
             },
             "functionSelector": "095ea7b3",
-            "id": 14548,
+            "id": 12290,
             "implemented": false,
             "kind": "function",
             "modifiers": [],
             "name": "approve",
-            "nameLocation": "2088:7:6",
+            "nameLocation": "2089:7:10",
             "nodeType": "FunctionDefinition",
             "parameters": {
-              "id": 14544,
+              "id": 12286,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 14541,
+                  "id": 12283,
                   "mutability": "mutable",
                   "name": "_spender",
-                  "nameLocation": "2104:8:6",
+                  "nameLocation": "2105:8:10",
                   "nodeType": "VariableDeclaration",
-                  "scope": 14548,
-                  "src": "2096:16:6",
+                  "scope": 12290,
+                  "src": "2097:16:10",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -1574,10 +1576,10 @@
                     "typeString": "address"
                   },
                   "typeName": {
-                    "id": 14540,
+                    "id": 12282,
                     "name": "address",
                     "nodeType": "ElementaryTypeName",
-                    "src": "2096:7:6",
+                    "src": "2097:7:10",
                     "stateMutability": "nonpayable",
                     "typeDescriptions": {
                       "typeIdentifier": "t_address",
@@ -1588,13 +1590,13 @@
                 },
                 {
                   "constant": false,
-                  "id": 14543,
+                  "id": 12285,
                   "mutability": "mutable",
                   "name": "_value",
-                  "nameLocation": "2122:6:6",
+                  "nameLocation": "2123:6:10",
                   "nodeType": "VariableDeclaration",
-                  "scope": 14548,
-                  "src": "2114:14:6",
+                  "scope": 12290,
+                  "src": "2115:14:10",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -1602,10 +1604,10 @@
                     "typeString": "uint256"
                   },
                   "typeName": {
-                    "id": 14542,
+                    "id": 12284,
                     "name": "uint256",
                     "nodeType": "ElementaryTypeName",
-                    "src": "2114:7:6",
+                    "src": "2115:7:10",
                     "typeDescriptions": {
                       "typeIdentifier": "t_uint256",
                       "typeString": "uint256"
@@ -1614,21 +1616,21 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "2095:34:6"
+              "src": "2096:34:10"
             },
             "returnParameters": {
-              "id": 14547,
+              "id": 12289,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 14546,
+                  "id": 12288,
                   "mutability": "mutable",
                   "name": "success",
-                  "nameLocation": "2183:7:6",
+                  "nameLocation": "2184:7:10",
                   "nodeType": "VariableDeclaration",
-                  "scope": 14548,
-                  "src": "2178:12:6",
+                  "scope": 12290,
+                  "src": "2179:12:10",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -1636,10 +1638,10 @@
                     "typeString": "bool"
                   },
                   "typeName": {
-                    "id": 14545,
+                    "id": 12287,
                     "name": "bool",
                     "nodeType": "ElementaryTypeName",
-                    "src": "2178:4:6",
+                    "src": "2179:4:10",
                     "typeDescriptions": {
                       "typeIdentifier": "t_bool",
                       "typeString": "bool"
@@ -1648,42 +1650,42 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "2177:14:6"
+              "src": "2178:14:10"
             },
-            "scope": 14575,
-            "src": "2079:113:6",
+            "scope": 12317,
+            "src": "2080:113:10",
             "stateMutability": "nonpayable",
             "virtual": true,
             "visibility": "public"
           },
           {
             "documentation": {
-              "id": 14549,
+              "id": 12291,
               "nodeType": "StructuredDocumentation",
-              "src": "2198:221:6",
+              "src": "2199:221:10",
               "text": " @param _owner The address of the account owning tokens\n @param _spender The address of the account able to transfer the tokens\n @return  remaining Amount of remaining tokens allowed to spent"
             },
             "functionSelector": "dd62ed3e",
-            "id": 14558,
+            "id": 12300,
             "implemented": false,
             "kind": "function",
             "modifiers": [],
             "name": "allowance",
-            "nameLocation": "2433:9:6",
+            "nameLocation": "2434:9:10",
             "nodeType": "FunctionDefinition",
             "parameters": {
-              "id": 14554,
+              "id": 12296,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 14551,
+                  "id": 12293,
                   "mutability": "mutable",
                   "name": "_owner",
-                  "nameLocation": "2451:6:6",
+                  "nameLocation": "2452:6:10",
                   "nodeType": "VariableDeclaration",
-                  "scope": 14558,
-                  "src": "2443:14:6",
+                  "scope": 12300,
+                  "src": "2444:14:10",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -1691,10 +1693,10 @@
                     "typeString": "address"
                   },
                   "typeName": {
-                    "id": 14550,
+                    "id": 12292,
                     "name": "address",
                     "nodeType": "ElementaryTypeName",
-                    "src": "2443:7:6",
+                    "src": "2444:7:10",
                     "stateMutability": "nonpayable",
                     "typeDescriptions": {
                       "typeIdentifier": "t_address",
@@ -1705,13 +1707,13 @@
                 },
                 {
                   "constant": false,
-                  "id": 14553,
+                  "id": 12295,
                   "mutability": "mutable",
                   "name": "_spender",
-                  "nameLocation": "2467:8:6",
+                  "nameLocation": "2468:8:10",
                   "nodeType": "VariableDeclaration",
-                  "scope": 14558,
-                  "src": "2459:16:6",
+                  "scope": 12300,
+                  "src": "2460:16:10",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -1719,10 +1721,10 @@
                     "typeString": "address"
                   },
                   "typeName": {
-                    "id": 14552,
+                    "id": 12294,
                     "name": "address",
                     "nodeType": "ElementaryTypeName",
-                    "src": "2459:7:6",
+                    "src": "2460:7:10",
                     "stateMutability": "nonpayable",
                     "typeDescriptions": {
                       "typeIdentifier": "t_address",
@@ -1732,21 +1734,21 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "2442:34:6"
+              "src": "2443:34:10"
             },
             "returnParameters": {
-              "id": 14557,
+              "id": 12299,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 14556,
+                  "id": 12298,
                   "mutability": "mutable",
                   "name": "remaining",
-                  "nameLocation": "2533:9:6",
+                  "nameLocation": "2534:9:10",
                   "nodeType": "VariableDeclaration",
-                  "scope": 14558,
-                  "src": "2525:17:6",
+                  "scope": 12300,
+                  "src": "2526:17:10",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -1754,10 +1756,10 @@
                     "typeString": "uint256"
                   },
                   "typeName": {
-                    "id": 14555,
+                    "id": 12297,
                     "name": "uint256",
                     "nodeType": "ElementaryTypeName",
-                    "src": "2525:7:6",
+                    "src": "2526:7:10",
                     "typeDescriptions": {
                       "typeIdentifier": "t_uint256",
                       "typeString": "uint256"
@@ -1766,34 +1768,34 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "2524:19:6"
+              "src": "2525:19:10"
             },
-            "scope": 14575,
-            "src": "2424:120:6",
+            "scope": 12317,
+            "src": "2425:120:10",
             "stateMutability": "nonpayable",
             "virtual": true,
             "visibility": "public"
           },
           {
             "anonymous": false,
-            "id": 14566,
+            "id": 12308,
             "name": "Transfer",
-            "nameLocation": "2615:8:6",
+            "nameLocation": "2616:8:10",
             "nodeType": "EventDefinition",
             "parameters": {
-              "id": 14565,
+              "id": 12307,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 14560,
+                  "id": 12302,
                   "indexed": true,
                   "mutability": "mutable",
                   "name": "_from",
-                  "nameLocation": "2640:5:6",
+                  "nameLocation": "2641:5:10",
                   "nodeType": "VariableDeclaration",
-                  "scope": 14566,
-                  "src": "2624:21:6",
+                  "scope": 12308,
+                  "src": "2625:21:10",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -1801,10 +1803,10 @@
                     "typeString": "address"
                   },
                   "typeName": {
-                    "id": 14559,
+                    "id": 12301,
                     "name": "address",
                     "nodeType": "ElementaryTypeName",
-                    "src": "2624:7:6",
+                    "src": "2625:7:10",
                     "stateMutability": "nonpayable",
                     "typeDescriptions": {
                       "typeIdentifier": "t_address",
@@ -1815,14 +1817,14 @@
                 },
                 {
                   "constant": false,
-                  "id": 14562,
+                  "id": 12304,
                   "indexed": true,
                   "mutability": "mutable",
                   "name": "_to",
-                  "nameLocation": "2663:3:6",
+                  "nameLocation": "2664:3:10",
                   "nodeType": "VariableDeclaration",
-                  "scope": 14566,
-                  "src": "2647:19:6",
+                  "scope": 12308,
+                  "src": "2648:19:10",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -1830,10 +1832,10 @@
                     "typeString": "address"
                   },
                   "typeName": {
-                    "id": 14561,
+                    "id": 12303,
                     "name": "address",
                     "nodeType": "ElementaryTypeName",
-                    "src": "2647:7:6",
+                    "src": "2648:7:10",
                     "stateMutability": "nonpayable",
                     "typeDescriptions": {
                       "typeIdentifier": "t_address",
@@ -1844,14 +1846,14 @@
                 },
                 {
                   "constant": false,
-                  "id": 14564,
+                  "id": 12306,
                   "indexed": false,
                   "mutability": "mutable",
                   "name": "_value",
-                  "nameLocation": "2676:6:6",
+                  "nameLocation": "2677:6:10",
                   "nodeType": "VariableDeclaration",
-                  "scope": 14566,
-                  "src": "2668:14:6",
+                  "scope": 12308,
+                  "src": "2669:14:10",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -1859,10 +1861,10 @@
                     "typeString": "uint256"
                   },
                   "typeName": {
-                    "id": 14563,
+                    "id": 12305,
                     "name": "uint256",
                     "nodeType": "ElementaryTypeName",
-                    "src": "2668:7:6",
+                    "src": "2669:7:10",
                     "typeDescriptions": {
                       "typeIdentifier": "t_uint256",
                       "typeString": "uint256"
@@ -1871,30 +1873,30 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "2623:60:6"
+              "src": "2624:60:10"
             },
-            "src": "2609:75:6"
+            "src": "2610:75:10"
           },
           {
             "anonymous": false,
-            "id": 14574,
+            "id": 12316,
             "name": "Approval",
-            "nameLocation": "2695:8:6",
+            "nameLocation": "2696:8:10",
             "nodeType": "EventDefinition",
             "parameters": {
-              "id": 14573,
+              "id": 12315,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 14568,
+                  "id": 12310,
                   "indexed": true,
                   "mutability": "mutable",
                   "name": "_owner",
-                  "nameLocation": "2729:6:6",
+                  "nameLocation": "2730:6:10",
                   "nodeType": "VariableDeclaration",
-                  "scope": 14574,
-                  "src": "2713:22:6",
+                  "scope": 12316,
+                  "src": "2714:22:10",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -1902,10 +1904,10 @@
                     "typeString": "address"
                   },
                   "typeName": {
-                    "id": 14567,
+                    "id": 12309,
                     "name": "address",
                     "nodeType": "ElementaryTypeName",
-                    "src": "2713:7:6",
+                    "src": "2714:7:10",
                     "stateMutability": "nonpayable",
                     "typeDescriptions": {
                       "typeIdentifier": "t_address",
@@ -1916,14 +1918,14 @@
                 },
                 {
                   "constant": false,
-                  "id": 14570,
+                  "id": 12312,
                   "indexed": true,
                   "mutability": "mutable",
                   "name": "_spender",
-                  "nameLocation": "2761:8:6",
+                  "nameLocation": "2762:8:10",
                   "nodeType": "VariableDeclaration",
-                  "scope": 14574,
-                  "src": "2745:24:6",
+                  "scope": 12316,
+                  "src": "2746:24:10",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -1931,10 +1933,10 @@
                     "typeString": "address"
                   },
                   "typeName": {
-                    "id": 14569,
+                    "id": 12311,
                     "name": "address",
                     "nodeType": "ElementaryTypeName",
-                    "src": "2745:7:6",
+                    "src": "2746:7:10",
                     "stateMutability": "nonpayable",
                     "typeDescriptions": {
                       "typeIdentifier": "t_address",
@@ -1945,14 +1947,14 @@
                 },
                 {
                   "constant": false,
-                  "id": 14572,
+                  "id": 12314,
                   "indexed": false,
                   "mutability": "mutable",
                   "name": "_value",
-                  "nameLocation": "2787:6:6",
+                  "nameLocation": "2788:6:10",
                   "nodeType": "VariableDeclaration",
-                  "scope": 14574,
-                  "src": "2779:14:6",
+                  "scope": 12316,
+                  "src": "2780:14:10",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -1960,10 +1962,10 @@
                     "typeString": "uint256"
                   },
                   "typeName": {
-                    "id": 14571,
+                    "id": 12313,
                     "name": "uint256",
                     "nodeType": "ElementaryTypeName",
-                    "src": "2779:7:6",
+                    "src": "2780:7:10",
                     "typeDescriptions": {
                       "typeIdentifier": "t_uint256",
                       "typeString": "uint256"
@@ -1972,25 +1974,25 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "2703:96:6"
+              "src": "2704:96:10"
             },
-            "src": "2689:111:6"
+            "src": "2690:111:10"
           }
         ],
-        "scope": 14576,
-        "src": "158:2644:6",
+        "scope": 12318,
+        "src": "159:2644:10",
         "usedErrors": []
       }
     ],
-    "src": "134:2668:6"
+    "src": "134:2669:10"
   },
   "compiler": {
     "name": "solc",
-    "version": "0.8.7+commit.e28d00a7.Emscripten.clang"
+    "version": "0.8.11+commit.d7f03943.Emscripten.clang"
   },
   "networks": {},
   "schemaVersion": "3.4.3",
-  "updatedAt": "2021-09-28T15:47:40.508Z",
+  "updatedAt": "2022-01-31T23:52:37.567Z",
   "devdoc": {
     "kind": "dev",
     "methods": {

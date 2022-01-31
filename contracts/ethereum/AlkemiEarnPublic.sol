@@ -1,14 +1,14 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.11;
 
-import "./AlkemiProtocolInterface.sol";
+import "./AlkemiPublicInterface.sol";
 import "./AlkemiPublicStorage.sol";
 import "./InterestRateModel.sol";
 import "./SafeToken.sol";
 import "./AlkemiWETH.sol";
 import "./RewardControlInterface.sol";
 
-contract AlkemiEarnPublic is SafeToken, AlkemiPublicStorage, AlkemiProtocolInterface {
+contract AlkemiEarnPublic is SafeToken, AlkemiPublicStorage, AlkemiPublicInterface{
     
     bool private initializationDone; // To make sure initializer is called only once
     /**
@@ -215,17 +215,6 @@ contract AlkemiEarnPublic is SafeToken, AlkemiPublicStorage, AlkemiProtocolInter
     );
 
     /**
-     * @dev Simple function to calculate min between two numbers.
-     */
-    function min(uint256 a, uint256 b) internal pure returns (uint256) {
-        if (a < b) {
-            return a;
-        } else {
-            return b;
-        }
-    }
-
-    /**
      * @dev Adds a given asset to the list of collateral markets. This operation is impossible to reverse.
      *      Note: this will not add the asset if it already exists.
      */
@@ -244,7 +233,7 @@ contract AlkemiEarnPublic is SafeToken, AlkemiPublicStorage, AlkemiProtocolInter
      * @dev you can then externally call `collateralMarkets(uint)` to pull each market address
      * @return the length of `collateralMarkets`
      */
-    function getCollateralMarketsLength() public view returns (uint256) {
+    function getCollateralMarketsLength() external view returns (uint256) {
         return collateralMarkets.length;
     }
 
@@ -412,7 +401,7 @@ contract AlkemiEarnPublic is SafeToken, AlkemiPublicStorage, AlkemiProtocolInter
      * @param asset Asset whose price should be retrieved
      * @return 0 on an error or missing price, the price scaled by 1e18 otherwise
      */
-    function assetPrices(address asset) public view returns (uint256) {
+    function assetPrices(address asset) external view returns (uint256) {
         Exp memory result = fetchAssetPrice(asset);
 
         return result.mantissa;
@@ -460,7 +449,7 @@ contract AlkemiEarnPublic is SafeToken, AlkemiPublicStorage, AlkemiProtocolInter
         require(newOracle != address(0), Error.ADDRESS_CANNOT_BE_0X00);
         require(
             originationFeeMantissa < 10**18 && newCloseFactorMantissa < 10**18,
-            Error.INNVALID_ORG_FEE_CLOSE_FACTOR_MANTISSA
+            Error.INVALID_ORG_FEE_CLOSE_FACTOR_MANTISSA
         );
 
         // Store pendingAdmin = newPendingAdmin
@@ -494,7 +483,7 @@ contract AlkemiEarnPublic is SafeToken, AlkemiPublicStorage, AlkemiProtocolInter
      * @notice Accepts transfer of admin rights. msg.sender must be pendingAdmin
      * @dev Admin function for pending admin to accept role and update admin
      */
-    function _acceptAdmin() external {
+    function _acceptAdmin() public {
         // Check caller = pendingAdmin
         // msg.sender can't be zero
         require(msg.sender == pendingAdmin, Error.UNAUTHORIZED);
@@ -784,6 +773,8 @@ contract AlkemiEarnPublic is SafeToken, AlkemiPublicStorage, AlkemiProtocolInter
         bool success;
         uint256 equity;
         // Check that amount is less than cash (from ERC-20 of self) plus borrows minus supply.
+        uint256 cash = getCash(asset);
+        // Check that amount is less than cash (from ERC-20 of self) plus borrows minus supply.
         // Get supply and borrows with interest accrued till the latest block
         (
             uint256 supplyWithInterest,
@@ -812,7 +803,7 @@ contract AlkemiEarnPublic is SafeToken, AlkemiPublicStorage, AlkemiProtocolInter
         .interestRateModel
         .getSupplyRate(
             asset,
-            getCash(asset) - amount,
+            cash - amount,
             markets[asset].totalSupply
         );
 
@@ -820,7 +811,7 @@ contract AlkemiEarnPublic is SafeToken, AlkemiPublicStorage, AlkemiProtocolInter
         .interestRateModel
         .getBorrowRate(
             asset,
-            getCash(asset) - amount,
+            cash - amount,
             markets[asset].totalBorrows
         );
         //event EquityWithdrawn(address asset, uint equityAvailableBefore, uint amount, address owner)
@@ -923,7 +914,7 @@ contract AlkemiEarnPublic is SafeToken, AlkemiPublicStorage, AlkemiProtocolInter
         );
         if (!success) {
             revertEtherToUser(msg.sender, msg.value);
-            return (Error.NEW_TOTAL_BALANCE_CALCULATION_FAILED);
+            return (Error.ACCUMULATED_SUPPLY_BALANCE_CALCULATION_FAILED);
         }
 
         (success, localResults.userSupplyUpdated) = add(
@@ -1075,7 +1066,7 @@ contract AlkemiEarnPublic is SafeToken, AlkemiPublicStorage, AlkemiProtocolInter
             localResults.newSupplyIndex
         );
         if (!success) {
-            revertEtherToUser(msg.sender, msg.value);
+            return;
         }
 
         // If the user specifies -1 amount to withdraw ("max"),  withdrawAmount => the lesser of withdrawCapacity and supplyCurrent
@@ -1412,7 +1403,7 @@ contract AlkemiEarnPublic is SafeToken, AlkemiPublicStorage, AlkemiProtocolInter
         );
         if (!success) {
             revertEtherToUser(msg.sender, msg.value);
-            return (Error.NEW_TOTAL_BALANCE_CALCULATION_FAILED);
+            return (Error.ACCUMULATED_BORROW_BALANCE_CALCULATION_FAILED);
         }
 
         uint256 reimburseAmount;
@@ -1655,8 +1646,7 @@ contract AlkemiEarnPublic is SafeToken, AlkemiPublicStorage, AlkemiProtocolInter
             localResults.newBorrowIndex_UnderwaterAsset
         );
         if (!success) {
-            revertEtherToUser(msg.sender, msg.value);
-            return (Error.NEW_TOTAL_BALANCE_CALCULATION_FAILED);
+            return (Error.ACCUMULATED_BORROW_BALANCE_CALCULATION_FAILED);
         }
 
         // We calculate newSupplyIndex_CollateralAsset and then use it to help calculate currentSupplyBalance_TargetCollateralAsset
@@ -1679,7 +1669,7 @@ contract AlkemiEarnPublic is SafeToken, AlkemiPublicStorage, AlkemiProtocolInter
         );
         if (!success) {
             revertEtherToUser(msg.sender, msg.value);
-            return (Error.BALANCE_CALCULATION_FAILED_BCA);
+            return (Error.ACCUMULATED_BALANCE_CALCULATION_FAILED_BCA);
         }
 
         // Liquidator may or may not already have some collateral asset.
@@ -1695,7 +1685,7 @@ contract AlkemiEarnPublic is SafeToken, AlkemiPublicStorage, AlkemiProtocolInter
         );
         if (!success) {
             revertEtherToUser(msg.sender, msg.value);
-            return (Error.BALANCE_CALCULATION_FAILED_LCA);
+            return (Error.ACCUMULATED_BALANCE_CALCULATION_FAILED_LCA);
         }
 
         // We update the protocol's totalSupply for assetCollateral in 2 steps, first by adding target user's accumulated
@@ -1709,7 +1699,7 @@ contract AlkemiEarnPublic is SafeToken, AlkemiPublicStorage, AlkemiProtocolInter
             supplyBalance_TargetCollateralAsset.principal
         );
         if(!success) {
-            return Error.SUPPLY_BALANCE_CALCULATION_FAILED_BCA;
+            return Error.NEW_TOTAL_BALANCE_CALCULATION_FAILED_BCA;
             } 
 
         // Step 2 of 2: We add the liquidator's supplyCurrent of collateral asset and subtract their checkpointedBalance
@@ -1720,7 +1710,7 @@ contract AlkemiEarnPublic is SafeToken, AlkemiPublicStorage, AlkemiProtocolInter
             supplyBalance_LiquidatorCollateralAsset.principal
         );
         if(!success){
-            return Error.SUPPLY_BALANCE_CALCULATION_FAILED_LCA;
+            return Error.NEW_TOTAL_BALANCE_CALCULATION_FAILED_LCA;
         }  
 
         // We calculate maxCloseableBorrowAmount_TargetUnderwaterAsset, the amount of borrow that can be closed from the target user
@@ -2196,7 +2186,7 @@ contract AlkemiEarnPublic is SafeToken, AlkemiPublicStorage, AlkemiProtocolInter
         payable
         nonReentrant
         isPaused
-        isMarketSuppported(asset)
+        //isMarketSuppported(asset)
     {
         refreshAlkBorrowIndex(asset, msg.sender, false);
         ProtocolLocalVars memory localResults;
@@ -2219,9 +2209,7 @@ contract AlkemiEarnPublic is SafeToken, AlkemiPublicStorage, AlkemiProtocolInter
             borrowBalance.interestIndex,
             localResults.newBorrowIndex
         );
-        if (!success) {
-            revertEtherToUser(msg.sender, msg.value);
-        }
+        require(success, Error.ACCUMULATED_BORROW_BALANCE_CALCULATION_FAILED);
 
         // Calculate origination fee.
         localResults.borrowAmountWithFee = calculateBorrowAmountWithFee(
@@ -2374,13 +2362,13 @@ contract AlkemiEarnPublic is SafeToken, AlkemiPublicStorage, AlkemiProtocolInter
                 balance.interestIndex,
                 newSupplyIndex
             );
-            revertIfError(!success);
+            revertIfError(success);
 
             (success, localResults.userSupplyUpdated) = add(
                 localResults.userSupplyCurrent,
                 originationFeeRepaid
             );
-            revertIfError(!success);
+            revertIfError(success);
 
             // We calculate the protocol's totalSupply by subtracting the user's prior checkpointed balance, adding user's updated supply
             (success, localResults.newTotalSupply) = addThenSub(
@@ -2388,7 +2376,7 @@ contract AlkemiEarnPublic is SafeToken, AlkemiPublicStorage, AlkemiProtocolInter
                 localResults.userSupplyUpdated,
                 balance.principal
             );
-            revertIfError(!success);
+            revertIfError(success);
 
             // Save market updates
             markets[asset].totalSupply = localResults.newTotalSupply;
@@ -2497,7 +2485,7 @@ contract AlkemiEarnPublic is SafeToken, AlkemiPublicStorage, AlkemiProtocolInter
             market.supplyIndex,
             newSupplyIndex
         );
-        revertIfError(!success);
+        revertIfError(success);
 
         // Calculate the newBorrowIndex, needed to calculate market's borrowCurrent
         newBorrowIndex = calculateInterestIndex(
@@ -2513,7 +2501,7 @@ contract AlkemiEarnPublic is SafeToken, AlkemiPublicStorage, AlkemiProtocolInter
             market.borrowIndex,
             newBorrowIndex
         );
-        revertIfError(!success);
+        revertIfError(success);
         return (marketSupplyCurrent, marketBorrowCurrent);
     }
 

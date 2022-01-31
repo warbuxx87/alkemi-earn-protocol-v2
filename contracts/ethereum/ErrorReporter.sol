@@ -31,16 +31,21 @@ library Error{
     string constant EXCEEDED_MAX_MARKETS_ALLOWED = "27";
     string constant NEW_TOTAL_BALANCE_CALCULATION_FAILED = "28";
     string constant NEW_TOTAL_SUPPLY_CALCULATION_FAILED = "29";
-    string constant ACCUMULATED_BALANCE_CALCULATION_FAILED = "30";
+    string constant ACCUMULATED_BORROW_BALANCE_CALCULATION_FAILED = "30";
     string constant SUPPLY_BALANCE_CALCULATION_FAILED_BCA = "31";
     string constant SUPPLY_BALANCE_CALCULATION_FAILED_LCA = "32";
     string constant INVALID_COMBINED_RISK_PARAMETERS = "33";
     string constant NEW_TOTAL_CASH_CALCULATION_FAILED = "34";
     string constant NEW_TOTAL_BORROW_CALCULATION_FAILED = "35";
-    string constant BALANCE_CALCULATION_FAILED_BCA = "36";
-    string constant BALANCE_CALCULATION_FAILED_LCA = "37";
+    string constant ACCUMULATED_BALANCE_CALCULATION_FAILED_BCA = "36";
+    string constant ACCUMULATED_BALANCE_CALCULATION_FAILED_LCA = "37";
     string constant INVALID_CLOSE_AMOUNT_REQUESTED = "38";
     string constant LD_EXCEEDED_MAX_DISCOUNT = "39";
     string constant INTERNAL_EXCEPTION = "40";
-    string constant INNVALID_ORG_FEE_CLOSE_FACTOR_MANTISSA = "41";
+    string constant INVALID_ORG_FEE_CLOSE_FACTOR_MANTISSA = "41";
+    string constant NOT_A_KYC_CUSTOMER = "42";
+    string constant NOT_A_KYC_ADMIN = "43";
+    string constant NEW_TOTAL_BALANCE_CALCULATION_FAILED_BCA = "44";
+    string constant NEW_TOTAL_BALANCE_CALCULATION_FAILED_LCA = "45";
+    string constant ACCUMULATED_SUPPLY_BALANCE_CALCULATION_FAILED = "46";
 }

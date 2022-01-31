@@ -31,14 +31,6 @@ contract AlkemiPublicStorage is Exponential{
     address public admin;
 
     /**
-     * @dev Managers for this contract with limited permissions. Can
-     *      be changed by the admin.
-     * Though unused, the below variable cannot be deleted as it will hinder upgradeability
-     * Will be cleared during the next compiler version upgrade
-     */
-    mapping(address => bool) public managers;
-
-    /**
      * @dev Account allowed to set oracle prices for this contract. Initially set
      *      in constructor, but can be changed by the admin.
      */
@@ -136,7 +128,7 @@ contract AlkemiPublicStorage is Exponential{
      * @dev liquidationDiscount for collateral when liquidating borrows
      *
      */
-    Exp public liquidationDiscount;
+    Exp internal liquidationDiscount;
 
     /**
      * @dev flag for whether or not contract is paused
@@ -259,5 +251,5 @@ contract AlkemiPublicStorage is Exponential{
 
     /// @dev _guardCounter and nonReentrant modifier extracted from Open Zeppelin's reEntrancyGuard
     /// @dev counter to allow mutex lock with only one SSTORE operation
-    uint256 public _guardCounter;
+    uint256 internal _guardCounter;
 }

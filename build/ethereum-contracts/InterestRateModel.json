@@ -22,9 +22,9 @@
       "name": "getSupplyRate",
       "outputs": [
         {
-          "internalType": "uint256",
+          "internalType": "bool",
           "name": "",
-          "type": "uint256"
+          "type": "bool"
         },
         {
           "internalType": "uint256",
@@ -56,9 +56,9 @@
       "name": "getBorrowRate",
       "outputs": [
         {
-          "internalType": "uint256",
+          "internalType": "bool",
           "name": "",
-          "type": "uint256"
+          "type": "bool"
         },
         {
           "internalType": "uint256",
@@ -70,7 +70,7 @@
       "type": "function"
     }
   ],
-  "metadata": "{\"compiler\":{\"version\":\"0.8.7+commit.e28d00a7\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"inputs\":[{\"internalType\":\"address\",\"name\":\"asset\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"cash\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"borrows\",\"type\":\"uint256\"}],\"name\":\"getBorrowRate\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"asset\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"cash\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"borrows\",\"type\":\"uint256\"}],\"name\":\"getSupplyRate\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"}],\"devdoc\":{\"details\":\"These functions are specifically not marked `pure` as implementations of this      contract may read from storage variables.\",\"kind\":\"dev\",\"methods\":{\"getBorrowRate(address,uint256,uint256)\":{\"details\":\"The return value should be scaled by 1e18, thus a return value of      `(true, 1000000000000)` implies an interest rate of 0.000001 or 0.0001% *per block*.\",\"params\":{\"asset\":\"The asset to get the interest rate of\",\"borrows\":\"The total borrows of the asset in the market\",\"cash\":\"The total cash of the asset in the market\"},\"returns\":{\"_0\":\"Success or failure and the borrow interest rate per block scaled by 10e18\"}},\"getSupplyRate(address,uint256,uint256)\":{\"details\":\"The return value should be scaled by 1e18, thus a return value of      `(true, 1000000000000)` implies an interest rate of 0.000001 or 0.0001% *per block*.\",\"params\":{\"asset\":\"The asset to get the interest rate of\",\"borrows\":\"The total borrows of the asset in the market\",\"cash\":\"The total cash of the asset in the market\"},\"returns\":{\"_0\":\"Success or failure and the supply interest rate per block scaled by 10e18\"}}},\"title\":\"InterestRateModel Interface\",\"version\":1},\"userdoc\":{\"kind\":\"user\",\"methods\":{\"getBorrowRate(address,uint256,uint256)\":{\"notice\":\"Gets the current borrow interest rate based on the given asset, total cash and total borrows\"},\"getSupplyRate(address,uint256,uint256)\":{\"notice\":\"Gets the current supply interest rate based on the given asset, total cash and total borrows\"}},\"notice\":\"Any interest rate model should derive from this contract.\",\"version\":1}},\"settings\":{\"compilationTarget\":{\"project:/contracts/ethereum/InterestRateModel.sol\":\"InterestRateModel\"},\"evmVersion\":\"london\",\"libraries\":{},\"metadata\":{\"bytecodeHash\":\"ipfs\"},\"optimizer\":{\"enabled\":true,\"runs\":1},\"remappings\":[]},\"sources\":{\"project:/contracts/ethereum/InterestRateModel.sol\":{\"keccak256\":\"0x59cc5691a265dacfbaa8bbe9521454084386625932f8055c4c1164cc55f76c22\",\"license\":\"MIT\",\"urls\":[\"bzz-raw://355d56f07ea812962de832adf0fd7c164f6e2b4442e36603378fdf45c9e8d719\",\"dweb:/ipfs/Qmca4uyedmVn9dSKHCKz95DXpZTSq7R1H6fbt2D1b61uCx\"]}},\"version\":1}",
+  "metadata": "{\"compiler\":{\"version\":\"0.8.11+commit.d7f03943\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"inputs\":[{\"internalType\":\"address\",\"name\":\"asset\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"cash\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"borrows\",\"type\":\"uint256\"}],\"name\":\"getBorrowRate\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"},{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"asset\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"cash\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"borrows\",\"type\":\"uint256\"}],\"name\":\"getSupplyRate\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"},{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"}],\"devdoc\":{\"details\":\"These functions are specifically not marked `pure` as implementations of this      contract may read from storage variables.\",\"kind\":\"dev\",\"methods\":{\"getBorrowRate(address,uint256,uint256)\":{\"details\":\"The return value should be scaled by 1e18, thus a return value of      `(true, 1000000000000)` implies an interest rate of 0.000001 or 0.0001% *per block*.\",\"params\":{\"asset\":\"The asset to get the interest rate of\",\"borrows\":\"The total borrows of the asset in the market\",\"cash\":\"The total cash of the asset in the market\"},\"returns\":{\"_0\":\"Success or failure and the borrow interest rate per block scaled by 10e18\"}},\"getSupplyRate(address,uint256,uint256)\":{\"details\":\"The return value should be scaled by 1e18, thus a return value of      `(true, 1000000000000)` implies an interest rate of 0.000001 or 0.0001% *per block*.\",\"params\":{\"asset\":\"The asset to get the interest rate of\",\"borrows\":\"The total borrows of the asset in the market\",\"cash\":\"The total cash of the asset in the market\"},\"returns\":{\"_0\":\"Success or failure and the supply interest rate per block scaled by 10e18\"}}},\"title\":\"InterestRateModel Interface\",\"version\":1},\"userdoc\":{\"kind\":\"user\",\"methods\":{\"getBorrowRate(address,uint256,uint256)\":{\"notice\":\"Gets the current borrow interest rate based on the given asset, total cash and total borrows\"},\"getSupplyRate(address,uint256,uint256)\":{\"notice\":\"Gets the current supply interest rate based on the given asset, total cash and total borrows\"}},\"notice\":\"Any interest rate model should derive from this contract.\",\"version\":1}},\"settings\":{\"compilationTarget\":{\"project:/contracts/ethereum/InterestRateModel.sol\":\"InterestRateModel\"},\"evmVersion\":\"london\",\"libraries\":{},\"metadata\":{\"bytecodeHash\":\"ipfs\"},\"optimizer\":{\"enabled\":true,\"runs\":1},\"remappings\":[]},\"sources\":{\"project:/contracts/ethereum/InterestRateModel.sol\":{\"keccak256\":\"0xb80eda7df591787f6547b369bb025ed354ef3381b07954e78bc82c677172727b\",\"license\":\"MIT\",\"urls\":[\"bzz-raw://eb8875453565a5f0ff4202e4b1de30e8eec8cf0178d40b867089f1dcaa5060cb\",\"dweb:/ipfs/QmafzijzYdbvGXgiaDyYQVTFiofkBLAgAb3Vr2RXBpR3DW\"]}},\"version\":1}",
   "bytecode": "0x",
   "deployedBytecode": "0x",
   "immutableReferences": {},
@@ -78,77 +78,78 @@
   "deployedGeneratedSources": [],
   "sourceMap": "",
   "deployedSourceMap": "",
-  "source": "// SPDX-License-Identifier: MIT\npragma solidity 0.8.7;\n\n/**\n * @title InterestRateModel Interface\n * @notice Any interest rate model should derive from this contract.\n * @dev These functions are specifically not marked `pure` as implementations of this\n *      contract may read from storage variables.\n */\nabstract contract InterestRateModel {\n    /**\n     * @notice Gets the current supply interest rate based on the given asset, total cash and total borrows\n     * @dev The return value should be scaled by 1e18, thus a return value of\n     *      `(true, 1000000000000)` implies an interest rate of 0.000001 or 0.0001% *per block*.\n     * @param asset The asset to get the interest rate of\n     * @param cash The total cash of the asset in the market\n     * @param borrows The total borrows of the asset in the market\n     * @return Success or failure and the supply interest rate per block scaled by 10e18\n     */\n    function getSupplyRate(\n        address asset,\n        uint256 cash,\n        uint256 borrows\n    ) public virtual returns (uint256, uint256);\n\n    /**\n     * @notice Gets the current borrow interest rate based on the given asset, total cash and total borrows\n     * @dev The return value should be scaled by 1e18, thus a return value of\n     *      `(true, 1000000000000)` implies an interest rate of 0.000001 or 0.0001% *per block*.\n     * @param asset The asset to get the interest rate of\n     * @param cash The total cash of the asset in the market\n     * @param borrows The total borrows of the asset in the market\n     * @return Success or failure and the borrow interest rate per block scaled by 10e18\n     */\n    function getBorrowRate(\n        address asset,\n        uint256 cash,\n        uint256 borrows\n    ) public virtual returns (uint256, uint256);\n}",
-  "sourcePath": "/Users/preethisjv/Documents/mumbai-test/contracts/ethereum/InterestRateModel.sol",
+  "source": "// SPDX-License-Identifier: MIT\npragma solidity 0.8.11;\n\n/**\n * @title InterestRateModel Interface\n * @notice Any interest rate model should derive from this contract.\n * @dev These functions are specifically not marked `pure` as implementations of this\n *      contract may read from storage variables.\n */\nabstract contract InterestRateModel {\n    /**\n     * @notice Gets the current supply interest rate based on the given asset, total cash and total borrows\n     * @dev The return value should be scaled by 1e18, thus a return value of\n     *      `(true, 1000000000000)` implies an interest rate of 0.000001 or 0.0001% *per block*.\n     * @param asset The asset to get the interest rate of\n     * @param cash The total cash of the asset in the market\n     * @param borrows The total borrows of the asset in the market\n     * @return Success or failure and the supply interest rate per block scaled by 10e18\n     */\n    function getSupplyRate(\n        address asset,\n        uint256 cash,\n        uint256 borrows\n    ) public virtual returns (bool, uint256);\n\n    /**\n     * @notice Gets the current borrow interest rate based on the given asset, total cash and total borrows\n     * @dev The return value should be scaled by 1e18, thus a return value of\n     *      `(true, 1000000000000)` implies an interest rate of 0.000001 or 0.0001% *per block*.\n     * @param asset The asset to get the interest rate of\n     * @param cash The total cash of the asset in the market\n     * @param borrows The total borrows of the asset in the market\n     * @return Success or failure and the borrow interest rate per block scaled by 10e18\n     */\n    function getBorrowRate(\n        address asset,\n        uint256 cash,\n        uint256 borrows\n    ) public virtual returns (bool, uint256);\n}",
+  "sourcePath": "/Users/preethisjv/Documents/Alkemi/alkemi-earn-protocol-v2/contracts/ethereum/InterestRateModel.sol",
   "ast": {
     "absolutePath": "project:/contracts/ethereum/InterestRateModel.sol",
     "exportedSymbols": {
       "InterestRateModel": [
-        15387
+        12972
       ]
     },
-    "id": 15388,
+    "id": 12973,
     "license": "MIT",
     "nodeType": "SourceUnit",
     "nodes": [
       {
-        "id": 15357,
+        "id": 12942,
         "literals": [
           "solidity",
           "0.8",
-          ".7"
+          ".11"
         ],
         "nodeType": "PragmaDirective",
-        "src": "32:22:10"
+        "src": "32:23:14"
       },
       {
         "abstract": true,
         "baseContracts": [],
+        "canonicalName": "InterestRateModel",
         "contractDependencies": [],
         "contractKind": "contract",
         "documentation": {
-          "id": 15358,
+          "id": 12943,
           "nodeType": "StructuredDocumentation",
-          "src": "56:250:10",
+          "src": "57:250:14",
           "text": " @title InterestRateModel Interface\n @notice Any interest rate model should derive from this contract.\n @dev These functions are specifically not marked `pure` as implementations of this\n      contract may read from storage variables."
         },
         "fullyImplemented": false,
-        "id": 15387,
+        "id": 12972,
         "linearizedBaseContracts": [
-          15387
+          12972
         ],
         "name": "InterestRateModel",
-        "nameLocation": "325:17:10",
+        "nameLocation": "326:17:14",
         "nodeType": "ContractDefinition",
         "nodes": [
           {
             "documentation": {
-              "id": 15359,
+              "id": 12944,
               "nodeType": "StructuredDocumentation",
-              "src": "349:569:10",
+              "src": "350:569:14",
               "text": " @notice Gets the current supply interest rate based on the given asset, total cash and total borrows\n @dev The return value should be scaled by 1e18, thus a return value of\n      `(true, 1000000000000)` implies an interest rate of 0.000001 or 0.0001% *per block*.\n @param asset The asset to get the interest rate of\n @param cash The total cash of the asset in the market\n @param borrows The total borrows of the asset in the market\n @return Success or failure and the supply interest rate per block scaled by 10e18"
             },
             "functionSelector": "517cf73e",
-            "id": 15372,
+            "id": 12957,
             "implemented": false,
             "kind": "function",
             "modifiers": [],
             "name": "getSupplyRate",
-            "nameLocation": "932:13:10",
+            "nameLocation": "933:13:14",
             "nodeType": "FunctionDefinition",
             "parameters": {
-              "id": 15366,
+              "id": 12951,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 15361,
+                  "id": 12946,
                   "mutability": "mutable",
                   "name": "asset",
-                  "nameLocation": "963:5:10",
+                  "nameLocation": "964:5:14",
                   "nodeType": "VariableDeclaration",
-                  "scope": 15372,
-                  "src": "955:13:10",
+                  "scope": 12957,
+                  "src": "956:13:14",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -156,10 +157,10 @@
                     "typeString": "address"
                   },
                   "typeName": {
-                    "id": 15360,
+                    "id": 12945,
                     "name": "address",
                     "nodeType": "ElementaryTypeName",
-                    "src": "955:7:10",
+                    "src": "956:7:14",
                     "stateMutability": "nonpayable",
                     "typeDescriptions": {
                       "typeIdentifier": "t_address",
@@ -170,13 +171,13 @@
                 },
                 {
                   "constant": false,
-                  "id": 15363,
+                  "id": 12948,
                   "mutability": "mutable",
                   "name": "cash",
-                  "nameLocation": "986:4:10",
+                  "nameLocation": "987:4:14",
                   "nodeType": "VariableDeclaration",
-                  "scope": 15372,
-                  "src": "978:12:10",
+                  "scope": 12957,
+                  "src": "979:12:14",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -184,10 +185,10 @@
                     "typeString": "uint256"
                   },
                   "typeName": {
-                    "id": 15362,
+                    "id": 12947,
                     "name": "uint256",
                     "nodeType": "ElementaryTypeName",
-                    "src": "978:7:10",
+                    "src": "979:7:14",
                     "typeDescriptions": {
                       "typeIdentifier": "t_uint256",
                       "typeString": "uint256"
@@ -197,13 +198,13 @@
                 },
                 {
                   "constant": false,
-                  "id": 15365,
+                  "id": 12950,
                   "mutability": "mutable",
                   "name": "borrows",
-                  "nameLocation": "1008:7:10",
+                  "nameLocation": "1009:7:14",
                   "nodeType": "VariableDeclaration",
-                  "scope": 15372,
-                  "src": "1000:15:10",
+                  "scope": 12957,
+                  "src": "1001:15:14",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -211,10 +212,10 @@
                     "typeString": "uint256"
                   },
                   "typeName": {
-                    "id": 15364,
+                    "id": 12949,
                     "name": "uint256",
                     "nodeType": "ElementaryTypeName",
-                    "src": "1000:7:10",
+                    "src": "1001:7:14",
                     "typeDescriptions": {
                       "typeIdentifier": "t_uint256",
                       "typeString": "uint256"
@@ -223,48 +224,48 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "945:76:10"
+              "src": "946:76:14"
             },
             "returnParameters": {
-              "id": 15371,
+              "id": 12956,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 15368,
+                  "id": 12953,
                   "mutability": "mutable",
                   "name": "",
                   "nameLocation": "-1:-1:-1",
                   "nodeType": "VariableDeclaration",
-                  "scope": 15372,
-                  "src": "1046:7:10",
+                  "scope": 12957,
+                  "src": "1047:4:14",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
-                    "typeIdentifier": "t_uint256",
-                    "typeString": "uint256"
+                    "typeIdentifier": "t_bool",
+                    "typeString": "bool"
                   },
                   "typeName": {
-                    "id": 15367,
-                    "name": "uint256",
+                    "id": 12952,
+                    "name": "bool",
                     "nodeType": "ElementaryTypeName",
-                    "src": "1046:7:10",
+                    "src": "1047:4:14",
                     "typeDescriptions": {
-                      "typeIdentifier": "t_uint256",
-                      "typeString": "uint256"
+                      "typeIdentifier": "t_bool",
+                      "typeString": "bool"
                     }
                   },
                   "visibility": "internal"
                 },
                 {
                   "constant": false,
-                  "id": 15370,
+                  "id": 12955,
                   "mutability": "mutable",
                   "name": "",
                   "nameLocation": "-1:-1:-1",
                   "nodeType": "VariableDeclaration",
-                  "scope": 15372,
-                  "src": "1055:7:10",
+                  "scope": 12957,
+                  "src": "1053:7:14",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -272,10 +273,10 @@
                     "typeString": "uint256"
                   },
                   "typeName": {
-                    "id": 15369,
+                    "id": 12954,
                     "name": "uint256",
                     "nodeType": "ElementaryTypeName",
-                    "src": "1055:7:10",
+                    "src": "1053:7:14",
                     "typeDescriptions": {
                       "typeIdentifier": "t_uint256",
                       "typeString": "uint256"
@@ -284,42 +285,42 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "1045:18:10"
+              "src": "1046:15:14"
             },
-            "scope": 15387,
-            "src": "923:141:10",
+            "scope": 12972,
+            "src": "924:138:14",
             "stateMutability": "nonpayable",
             "virtual": true,
             "visibility": "public"
           },
           {
             "documentation": {
-              "id": 15373,
+              "id": 12958,
               "nodeType": "StructuredDocumentation",
-              "src": "1070:569:10",
+              "src": "1068:569:14",
               "text": " @notice Gets the current borrow interest rate based on the given asset, total cash and total borrows\n @dev The return value should be scaled by 1e18, thus a return value of\n      `(true, 1000000000000)` implies an interest rate of 0.000001 or 0.0001% *per block*.\n @param asset The asset to get the interest rate of\n @param cash The total cash of the asset in the market\n @param borrows The total borrows of the asset in the market\n @return Success or failure and the borrow interest rate per block scaled by 10e18"
             },
             "functionSelector": "ed2b5a3c",
-            "id": 15386,
+            "id": 12971,
             "implemented": false,
             "kind": "function",
             "modifiers": [],
             "name": "getBorrowRate",
-            "nameLocation": "1653:13:10",
+            "nameLocation": "1651:13:14",
             "nodeType": "FunctionDefinition",
             "parameters": {
-              "id": 15380,
+              "id": 12965,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 15375,
+                  "id": 12960,
                   "mutability": "mutable",
                   "name": "asset",
-                  "nameLocation": "1684:5:10",
+                  "nameLocation": "1682:5:14",
                   "nodeType": "VariableDeclaration",
-                  "scope": 15386,
-                  "src": "1676:13:10",
+                  "scope": 12971,
+                  "src": "1674:13:14",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -327,10 +328,10 @@
                     "typeString": "address"
                   },
                   "typeName": {
-                    "id": 15374,
+                    "id": 12959,
                     "name": "address",
                     "nodeType": "ElementaryTypeName",
-                    "src": "1676:7:10",
+                    "src": "1674:7:14",
                     "stateMutability": "nonpayable",
                     "typeDescriptions": {
                       "typeIdentifier": "t_address",
@@ -341,13 +342,13 @@
                 },
                 {
                   "constant": false,
-                  "id": 15377,
+                  "id": 12962,
                   "mutability": "mutable",
                   "name": "cash",
-                  "nameLocation": "1707:4:10",
+                  "nameLocation": "1705:4:14",
                   "nodeType": "VariableDeclaration",
-                  "scope": 15386,
-                  "src": "1699:12:10",
+                  "scope": 12971,
+                  "src": "1697:12:14",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -355,10 +356,10 @@
                     "typeString": "uint256"
                   },
                   "typeName": {
-                    "id": 15376,
+                    "id": 12961,
                     "name": "uint256",
                     "nodeType": "ElementaryTypeName",
-                    "src": "1699:7:10",
+                    "src": "1697:7:14",
                     "typeDescriptions": {
                       "typeIdentifier": "t_uint256",
                       "typeString": "uint256"
@@ -368,13 +369,13 @@
                 },
                 {
                   "constant": false,
-                  "id": 15379,
+                  "id": 12964,
                   "mutability": "mutable",
                   "name": "borrows",
-                  "nameLocation": "1729:7:10",
+                  "nameLocation": "1727:7:14",
                   "nodeType": "VariableDeclaration",
-                  "scope": 15386,
-                  "src": "1721:15:10",
+                  "scope": 12971,
+                  "src": "1719:15:14",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -382,10 +383,10 @@
                     "typeString": "uint256"
                   },
                   "typeName": {
-                    "id": 15378,
+                    "id": 12963,
                     "name": "uint256",
                     "nodeType": "ElementaryTypeName",
-                    "src": "1721:7:10",
+                    "src": "1719:7:14",
                     "typeDescriptions": {
                       "typeIdentifier": "t_uint256",
                       "typeString": "uint256"
@@ -394,48 +395,48 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "1666:76:10"
+              "src": "1664:76:14"
             },
             "returnParameters": {
-              "id": 15385,
+              "id": 12970,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 15382,
+                  "id": 12967,
                   "mutability": "mutable",
                   "name": "",
                   "nameLocation": "-1:-1:-1",
                   "nodeType": "VariableDeclaration",
-                  "scope": 15386,
-                  "src": "1767:7:10",
+                  "scope": 12971,
+                  "src": "1765:4:14",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
-                    "typeIdentifier": "t_uint256",
-                    "typeString": "uint256"
+                    "typeIdentifier": "t_bool",
+                    "typeString": "bool"
                   },
                   "typeName": {
-                    "id": 15381,
-                    "name": "uint256",
+                    "id": 12966,
+                    "name": "bool",
                     "nodeType": "ElementaryTypeName",
-                    "src": "1767:7:10",
+                    "src": "1765:4:14",
                     "typeDescriptions": {
-                      "typeIdentifier": "t_uint256",
-                      "typeString": "uint256"
+                      "typeIdentifier": "t_bool",
+                      "typeString": "bool"
                     }
                   },
                   "visibility": "internal"
                 },
                 {
                   "constant": false,
-                  "id": 15384,
+                  "id": 12969,
                   "mutability": "mutable",
                   "name": "",
                   "nameLocation": "-1:-1:-1",
                   "nodeType": "VariableDeclaration",
-                  "scope": 15386,
-                  "src": "1776:7:10",
+                  "scope": 12971,
+                  "src": "1771:7:14",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -443,10 +444,10 @@
                     "typeString": "uint256"
                   },
                   "typeName": {
-                    "id": 15383,
+                    "id": 12968,
                     "name": "uint256",
                     "nodeType": "ElementaryTypeName",
-                    "src": "1776:7:10",
+                    "src": "1771:7:14",
                     "typeDescriptions": {
                       "typeIdentifier": "t_uint256",
                       "typeString": "uint256"
@@ -455,91 +456,92 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "1766:18:10"
+              "src": "1764:15:14"
             },
-            "scope": 15387,
-            "src": "1644:141:10",
+            "scope": 12972,
+            "src": "1642:138:14",
             "stateMutability": "nonpayable",
             "virtual": true,
             "visibility": "public"
           }
         ],
-        "scope": 15388,
-        "src": "307:1480:10",
+        "scope": 12973,
+        "src": "308:1474:14",
         "usedErrors": []
       }
     ],
-    "src": "32:1755:10"
+    "src": "32:1750:14"
   },
   "legacyAST": {
     "absolutePath": "project:/contracts/ethereum/InterestRateModel.sol",
     "exportedSymbols": {
       "InterestRateModel": [
-        15387
+        12972
       ]
     },
-    "id": 15388,
+    "id": 12973,
     "license": "MIT",
     "nodeType": "SourceUnit",
     "nodes": [
       {
-        "id": 15357,
+        "id": 12942,
         "literals": [
           "solidity",
           "0.8",
-          ".7"
+          ".11"
         ],
         "nodeType": "PragmaDirective",
-        "src": "32:22:10"
+        "src": "32:23:14"
       },
       {
         "abstract": true,
         "baseContracts": [],
+        "canonicalName": "InterestRateModel",
         "contractDependencies": [],
         "contractKind": "contract",
         "documentation": {
-          "id": 15358,
+          "id": 12943,
           "nodeType": "StructuredDocumentation",
-          "src": "56:250:10",
+          "src": "57:250:14",
           "text": " @title InterestRateModel Interface\n @notice Any interest rate model should derive from this contract.\n @dev These functions are specifically not marked `pure` as implementations of this\n      contract may read from storage variables."
         },
         "fullyImplemented": false,
-        "id": 15387,
+        "id": 12972,
         "linearizedBaseContracts": [
-          15387
+          12972
         ],
         "name": "InterestRateModel",
-        "nameLocation": "325:17:10",
+        "nameLocation": "326:17:14",
         "nodeType": "ContractDefinition",
         "nodes": [
           {
             "documentation": {
-              "id": 15359,
+              "id": 12944,
               "nodeType": "StructuredDocumentation",
-              "src": "349:569:10",
+              "src": "350:569:14",
               "text": " @notice Gets the current supply interest rate based on the given asset, total cash and total borrows\n @dev The return value should be scaled by 1e18, thus a return value of\n      `(true, 1000000000000)` implies an interest rate of 0.000001 or 0.0001% *per block*.\n @param asset The asset to get the interest rate of\n @param cash The total cash of the asset in the market\n @param borrows The total borrows of the asset in the market\n @return Success or failure and the supply interest rate per block scaled by 10e18"
             },
             "functionSelector": "517cf73e",
-            "id": 15372,
+            "id": 12957,
             "implemented": false,
             "kind": "function",
             "modifiers": [],
             "name": "getSupplyRate",
-            "nameLocation": "932:13:10",
+            "nameLocation": "933:13:14",
             "nodeType": "FunctionDefinition",
             "parameters": {
-              "id": 15366,
+              "id": 12951,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 15361,
+                  "id": 12946,
                   "mutability": "mutable",
                   "name": "asset",
-                  "nameLocation": "963:5:10",
+                  "nameLocation": "964:5:14",
                   "nodeType": "VariableDeclaration",
-                  "scope": 15372,
-                  "src": "955:13:10",
+                  "scope": 12957,
+                  "src": "956:13:14",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -547,10 +549,10 @@
                     "typeString": "address"
                   },
                   "typeName": {
-                    "id": 15360,
+                    "id": 12945,
                     "name": "address",
                     "nodeType": "ElementaryTypeName",
-                    "src": "955:7:10",
+                    "src": "956:7:14",
                     "stateMutability": "nonpayable",
                     "typeDescriptions": {
                       "typeIdentifier": "t_address",
@@ -561,13 +563,13 @@
                 },
                 {
                   "constant": false,
-                  "id": 15363,
+                  "id": 12948,
                   "mutability": "mutable",
                   "name": "cash",
-                  "nameLocation": "986:4:10",
+                  "nameLocation": "987:4:14",
                   "nodeType": "VariableDeclaration",
-                  "scope": 15372,
-                  "src": "978:12:10",
+                  "scope": 12957,
+                  "src": "979:12:14",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -575,10 +577,10 @@
                     "typeString": "uint256"
                   },
                   "typeName": {
-                    "id": 15362,
+                    "id": 12947,
                     "name": "uint256",
                     "nodeType": "ElementaryTypeName",
-                    "src": "978:7:10",
+                    "src": "979:7:14",
                     "typeDescriptions": {
                       "typeIdentifier": "t_uint256",
                       "typeString": "uint256"
@@ -588,13 +590,13 @@
                 },
                 {
                   "constant": false,
-                  "id": 15365,
+                  "id": 12950,
                   "mutability": "mutable",
                   "name": "borrows",
-                  "nameLocation": "1008:7:10",
+                  "nameLocation": "1009:7:14",
                   "nodeType": "VariableDeclaration",
-                  "scope": 15372,
-                  "src": "1000:15:10",
+                  "scope": 12957,
+                  "src": "1001:15:14",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -602,10 +604,10 @@
                     "typeString": "uint256"
                   },
                   "typeName": {
-                    "id": 15364,
+                    "id": 12949,
                     "name": "uint256",
                     "nodeType": "ElementaryTypeName",
-                    "src": "1000:7:10",
+                    "src": "1001:7:14",
                     "typeDescriptions": {
                       "typeIdentifier": "t_uint256",
                       "typeString": "uint256"
@@ -614,48 +616,48 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "945:76:10"
+              "src": "946:76:14"
             },
             "returnParameters": {
-              "id": 15371,
+              "id": 12956,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 15368,
+                  "id": 12953,
                   "mutability": "mutable",
                   "name": "",
                   "nameLocation": "-1:-1:-1",
                   "nodeType": "VariableDeclaration",
-                  "scope": 15372,
-                  "src": "1046:7:10",
+                  "scope": 12957,
+                  "src": "1047:4:14",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
-                    "typeIdentifier": "t_uint256",
-                    "typeString": "uint256"
+                    "typeIdentifier": "t_bool",
+                    "typeString": "bool"
                   },
                   "typeName": {
-                    "id": 15367,
-                    "name": "uint256",
+                    "id": 12952,
+                    "name": "bool",
                     "nodeType": "ElementaryTypeName",
-                    "src": "1046:7:10",
+                    "src": "1047:4:14",
                     "typeDescriptions": {
-                      "typeIdentifier": "t_uint256",
-                      "typeString": "uint256"
+                      "typeIdentifier": "t_bool",
+                      "typeString": "bool"
                     }
                   },
                   "visibility": "internal"
                 },
                 {
                   "constant": false,
-                  "id": 15370,
+                  "id": 12955,
                   "mutability": "mutable",
                   "name": "",
                   "nameLocation": "-1:-1:-1",
                   "nodeType": "VariableDeclaration",
-                  "scope": 15372,
-                  "src": "1055:7:10",
+                  "scope": 12957,
+                  "src": "1053:7:14",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -663,10 +665,10 @@
                     "typeString": "uint256"
                   },
                   "typeName": {
-                    "id": 15369,
+                    "id": 12954,
                     "name": "uint256",
                     "nodeType": "ElementaryTypeName",
-                    "src": "1055:7:10",
+                    "src": "1053:7:14",
                     "typeDescriptions": {
                       "typeIdentifier": "t_uint256",
                       "typeString": "uint256"
@@ -675,42 +677,42 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "1045:18:10"
+              "src": "1046:15:14"
             },
-            "scope": 15387,
-            "src": "923:141:10",
+            "scope": 12972,
+            "src": "924:138:14",
             "stateMutability": "nonpayable",
             "virtual": true,
             "visibility": "public"
           },
           {
             "documentation": {
-              "id": 15373,
+              "id": 12958,
               "nodeType": "StructuredDocumentation",
-              "src": "1070:569:10",
+              "src": "1068:569:14",
               "text": " @notice Gets the current borrow interest rate based on the given asset, total cash and total borrows\n @dev The return value should be scaled by 1e18, thus a return value of\n      `(true, 1000000000000)` implies an interest rate of 0.000001 or 0.0001% *per block*.\n @param asset The asset to get the interest rate of\n @param cash The total cash of the asset in the market\n @param borrows The total borrows of the asset in the market\n @return Success or failure and the borrow interest rate per block scaled by 10e18"
             },
             "functionSelector": "ed2b5a3c",
-            "id": 15386,
+            "id": 12971,
             "implemented": false,
             "kind": "function",
             "modifiers": [],
             "name": "getBorrowRate",
-            "nameLocation": "1653:13:10",
+            "nameLocation": "1651:13:14",
             "nodeType": "FunctionDefinition",
             "parameters": {
-              "id": 15380,
+              "id": 12965,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 15375,
+                  "id": 12960,
                   "mutability": "mutable",
                   "name": "asset",
-                  "nameLocation": "1684:5:10",
+                  "nameLocation": "1682:5:14",
                   "nodeType": "VariableDeclaration",
-                  "scope": 15386,
-                  "src": "1676:13:10",
+                  "scope": 12971,
+                  "src": "1674:13:14",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -718,10 +720,10 @@
                     "typeString": "address"
                   },
                   "typeName": {
-                    "id": 15374,
+                    "id": 12959,
                     "name": "address",
                     "nodeType": "ElementaryTypeName",
-                    "src": "1676:7:10",
+                    "src": "1674:7:14",
                     "stateMutability": "nonpayable",
                     "typeDescriptions": {
                       "typeIdentifier": "t_address",
@@ -732,13 +734,13 @@
                 },
                 {
                   "constant": false,
-                  "id": 15377,
+                  "id": 12962,
                   "mutability": "mutable",
                   "name": "cash",
-                  "nameLocation": "1707:4:10",
+                  "nameLocation": "1705:4:14",
                   "nodeType": "VariableDeclaration",
-                  "scope": 15386,
-                  "src": "1699:12:10",
+                  "scope": 12971,
+                  "src": "1697:12:14",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -746,10 +748,10 @@
                     "typeString": "uint256"
                   },
                   "typeName": {
-                    "id": 15376,
+                    "id": 12961,
                     "name": "uint256",
                     "nodeType": "ElementaryTypeName",
-                    "src": "1699:7:10",
+                    "src": "1697:7:14",
                     "typeDescriptions": {
                       "typeIdentifier": "t_uint256",
                       "typeString": "uint256"
@@ -759,13 +761,13 @@
                 },
                 {
                   "constant": false,
-                  "id": 15379,
+                  "id": 12964,
                   "mutability": "mutable",
                   "name": "borrows",
-                  "nameLocation": "1729:7:10",
+                  "nameLocation": "1727:7:14",
                   "nodeType": "VariableDeclaration",
-                  "scope": 15386,
-                  "src": "1721:15:10",
+                  "scope": 12971,
+                  "src": "1719:15:14",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -773,10 +775,10 @@
                     "typeString": "uint256"
                   },
                   "typeName": {
-                    "id": 15378,
+                    "id": 12963,
                     "name": "uint256",
                     "nodeType": "ElementaryTypeName",
-                    "src": "1721:7:10",
+                    "src": "1719:7:14",
                     "typeDescriptions": {
                       "typeIdentifier": "t_uint256",
                       "typeString": "uint256"
@@ -785,48 +787,48 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "1666:76:10"
+              "src": "1664:76:14"
             },
             "returnParameters": {
-              "id": 15385,
+              "id": 12970,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 15382,
+                  "id": 12967,
                   "mutability": "mutable",
                   "name": "",
                   "nameLocation": "-1:-1:-1",
                   "nodeType": "VariableDeclaration",
-                  "scope": 15386,
-                  "src": "1767:7:10",
+                  "scope": 12971,
+                  "src": "1765:4:14",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
-                    "typeIdentifier": "t_uint256",
-                    "typeString": "uint256"
+                    "typeIdentifier": "t_bool",
+                    "typeString": "bool"
                   },
                   "typeName": {
-                    "id": 15381,
-                    "name": "uint256",
+                    "id": 12966,
+                    "name": "bool",
                     "nodeType": "ElementaryTypeName",
-                    "src": "1767:7:10",
+                    "src": "1765:4:14",
                     "typeDescriptions": {
-                      "typeIdentifier": "t_uint256",
-                      "typeString": "uint256"
+                      "typeIdentifier": "t_bool",
+                      "typeString": "bool"
                     }
                   },
                   "visibility": "internal"
                 },
                 {
                   "constant": false,
-                  "id": 15384,
+                  "id": 12969,
                   "mutability": "mutable",
                   "name": "",
                   "nameLocation": "-1:-1:-1",
                   "nodeType": "VariableDeclaration",
-                  "scope": 15386,
-                  "src": "1776:7:10",
+                  "scope": 12971,
+                  "src": "1771:7:14",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -834,10 +836,10 @@
                     "typeString": "uint256"
                   },
                   "typeName": {
-                    "id": 15383,
+                    "id": 12968,
                     "name": "uint256",
                     "nodeType": "ElementaryTypeName",
-                    "src": "1776:7:10",
+                    "src": "1771:7:14",
                     "typeDescriptions": {
                       "typeIdentifier": "t_uint256",
                       "typeString": "uint256"
@@ -846,29 +848,29 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "1766:18:10"
+              "src": "1764:15:14"
             },
-            "scope": 15387,
-            "src": "1644:141:10",
+            "scope": 12972,
+            "src": "1642:138:14",
             "stateMutability": "nonpayable",
             "virtual": true,
             "visibility": "public"
           }
         ],
-        "scope": 15388,
-        "src": "307:1480:10",
+        "scope": 12973,
+        "src": "308:1474:14",
         "usedErrors": []
       }
     ],
-    "src": "32:1755:10"
+    "src": "32:1750:14"
   },
   "compiler": {
     "name": "solc",
-    "version": "0.8.7+commit.e28d00a7.Emscripten.clang"
+    "version": "0.8.11+commit.d7f03943.Emscripten.clang"
   },
   "networks": {},
   "schemaVersion": "3.4.3",
-  "updatedAt": "2021-09-28T15:47:40.513Z",
+  "updatedAt": "2022-01-31T23:52:37.572Z",
   "devdoc": {
     "details": "These functions are specifically not marked `pure` as implementations of this      contract may read from storage variables.",
     "kind": "dev",
