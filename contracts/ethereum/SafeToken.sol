@@ -14,14 +14,12 @@ contract SafeToken {
         address asset,
         address from,
         uint256 amount
-    ) internal returns (bool) {
+    ) internal {
         EIP20Interface token = EIP20Interface(asset);
 
-        require((token.allowance(from, address(this)) > amount), Error.TOKEN_INSUFFICIENT_ALLOWANCE); 
+        require(token.allowance(from, address(this)) >= amount, Error.TOKEN_INSUFFICIENT_ALLOWANCE);
 
-        require(token.balanceOf(from) > amount, Error.TOKEN_INSUFFICIENT_BALANCE); 
-
-        return true;
+        require(token.balanceOf(from) >= amount, Error.TOKEN_INSUFFICIENT_BALANCE); 
     }
 
     /**

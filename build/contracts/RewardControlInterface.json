@@ -98,22 +98,22 @@
     "absolutePath": "project:/contracts/ethereum/RewardControlInterface.sol",
     "exportedSymbols": {
       "RewardControlInterface": [
-        13011
+        16054
       ]
     },
-    "id": 13012,
+    "id": 16055,
     "license": "MIT",
     "nodeType": "SourceUnit",
     "nodes": [
       {
-        "id": 12974,
+        "id": 16017,
         "literals": [
           "solidity",
           "0.8",
           ".11"
         ],
         "nodeType": "PragmaDirective",
-        "src": "32:23:15"
+        "src": "32:23:20"
       },
       {
         "abstract": false,
@@ -122,42 +122,42 @@
         "contractDependencies": [],
         "contractKind": "interface",
         "fullyImplemented": false,
-        "id": 13011,
+        "id": 16054,
         "linearizedBaseContracts": [
-          13011
+          16054
         ],
         "name": "RewardControlInterface",
-        "nameLocation": "67:22:15",
+        "nameLocation": "67:22:20",
         "nodeType": "ContractDefinition",
         "nodes": [
           {
             "documentation": {
-              "id": 12975,
+              "id": 16018,
               "nodeType": "StructuredDocumentation",
-              "src": "96:274:15",
+              "src": "96:274:20",
               "text": " @notice Refresh ALK supply index for the specified market and supplier\n @param market The market whose supply index to update\n @param supplier The address of the supplier to distribute ALK to\n @param isVerified Verified / Public protocol"
             },
             "functionSelector": "3fae5d2b",
-            "id": 12984,
+            "id": 16027,
             "implemented": false,
             "kind": "function",
             "modifiers": [],
             "name": "refreshAlkSupplyIndex",
-            "nameLocation": "384:21:15",
+            "nameLocation": "384:21:20",
             "nodeType": "FunctionDefinition",
             "parameters": {
-              "id": 12982,
+              "id": 16025,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 12977,
+                  "id": 16020,
                   "mutability": "mutable",
                   "name": "market",
-                  "nameLocation": "423:6:15",
+                  "nameLocation": "423:6:20",
                   "nodeType": "VariableDeclaration",
-                  "scope": 12984,
-                  "src": "415:14:15",
+                  "scope": 16027,
+                  "src": "415:14:20",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -165,10 +165,10 @@
                     "typeString": "address"
                   },
                   "typeName": {
-                    "id": 12976,
+                    "id": 16019,
                     "name": "address",
                     "nodeType": "ElementaryTypeName",
-                    "src": "415:7:15",
+                    "src": "415:7:20",
                     "stateMutability": "nonpayable",
                     "typeDescriptions": {
                       "typeIdentifier": "t_address",
@@ -179,13 +179,13 @@
                 },
                 {
                   "constant": false,
-                  "id": 12979,
+                  "id": 16022,
                   "mutability": "mutable",
                   "name": "supplier",
-                  "nameLocation": "447:8:15",
+                  "nameLocation": "447:8:20",
                   "nodeType": "VariableDeclaration",
-                  "scope": 12984,
-                  "src": "439:16:15",
+                  "scope": 16027,
+                  "src": "439:16:20",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -193,10 +193,10 @@
                     "typeString": "address"
                   },
                   "typeName": {
-                    "id": 12978,
+                    "id": 16021,
                     "name": "address",
                     "nodeType": "ElementaryTypeName",
-                    "src": "439:7:15",
+                    "src": "439:7:20",
                     "stateMutability": "nonpayable",
                     "typeDescriptions": {
                       "typeIdentifier": "t_address",
@@ -207,13 +207,13 @@
                 },
                 {
                   "constant": false,
-                  "id": 12981,
+                  "id": 16024,
                   "mutability": "mutable",
                   "name": "isVerified",
-                  "nameLocation": "470:10:15",
+                  "nameLocation": "470:10:20",
                   "nodeType": "VariableDeclaration",
-                  "scope": 12984,
-                  "src": "465:15:15",
+                  "scope": 16027,
+                  "src": "465:15:20",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -221,10 +221,10 @@
                     "typeString": "bool"
                   },
                   "typeName": {
-                    "id": 12980,
+                    "id": 16023,
                     "name": "bool",
                     "nodeType": "ElementaryTypeName",
-                    "src": "465:4:15",
+                    "src": "465:4:20",
                     "typeDescriptions": {
                       "typeIdentifier": "t_bool",
                       "typeString": "bool"
@@ -233,48 +233,48 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "405:81:15"
+              "src": "405:81:20"
             },
             "returnParameters": {
-              "id": 12983,
+              "id": 16026,
               "nodeType": "ParameterList",
               "parameters": [],
-              "src": "495:0:15"
+              "src": "495:0:20"
             },
-            "scope": 13011,
-            "src": "375:121:15",
+            "scope": 16054,
+            "src": "375:121:20",
             "stateMutability": "nonpayable",
             "virtual": false,
             "visibility": "external"
           },
           {
             "documentation": {
-              "id": 12985,
+              "id": 16028,
               "nodeType": "StructuredDocumentation",
-              "src": "502:274:15",
+              "src": "502:274:20",
               "text": " @notice Refresh ALK borrow index for the specified market and borrower\n @param market The market whose borrow index to update\n @param borrower The address of the borrower to distribute ALK to\n @param isVerified Verified / Public protocol"
             },
             "functionSelector": "457bb263",
-            "id": 12994,
+            "id": 16037,
             "implemented": false,
             "kind": "function",
             "modifiers": [],
             "name": "refreshAlkBorrowIndex",
-            "nameLocation": "790:21:15",
+            "nameLocation": "790:21:20",
             "nodeType": "FunctionDefinition",
             "parameters": {
-              "id": 12992,
+              "id": 16035,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 12987,
+                  "id": 16030,
                   "mutability": "mutable",
                   "name": "market",
-                  "nameLocation": "829:6:15",
+                  "nameLocation": "829:6:20",
                   "nodeType": "VariableDeclaration",
-                  "scope": 12994,
-                  "src": "821:14:15",
+                  "scope": 16037,
+                  "src": "821:14:20",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -282,10 +282,10 @@
                     "typeString": "address"
                   },
                   "typeName": {
-                    "id": 12986,
+                    "id": 16029,
                     "name": "address",
                     "nodeType": "ElementaryTypeName",
-                    "src": "821:7:15",
+                    "src": "821:7:20",
                     "stateMutability": "nonpayable",
                     "typeDescriptions": {
                       "typeIdentifier": "t_address",
@@ -296,13 +296,13 @@
                 },
                 {
                   "constant": false,
-                  "id": 12989,
+                  "id": 16032,
                   "mutability": "mutable",
                   "name": "borrower",
-                  "nameLocation": "853:8:15",
+                  "nameLocation": "853:8:20",
                   "nodeType": "VariableDeclaration",
-                  "scope": 12994,
-                  "src": "845:16:15",
+                  "scope": 16037,
+                  "src": "845:16:20",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -310,10 +310,10 @@
                     "typeString": "address"
                   },
                   "typeName": {
-                    "id": 12988,
+                    "id": 16031,
                     "name": "address",
                     "nodeType": "ElementaryTypeName",
-                    "src": "845:7:15",
+                    "src": "845:7:20",
                     "stateMutability": "nonpayable",
                     "typeDescriptions": {
                       "typeIdentifier": "t_address",
@@ -324,13 +324,13 @@
                 },
                 {
                   "constant": false,
-                  "id": 12991,
+                  "id": 16034,
                   "mutability": "mutable",
                   "name": "isVerified",
-                  "nameLocation": "876:10:15",
+                  "nameLocation": "876:10:20",
                   "nodeType": "VariableDeclaration",
-                  "scope": 12994,
-                  "src": "871:15:15",
+                  "scope": 16037,
+                  "src": "871:15:20",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -338,10 +338,10 @@
                     "typeString": "bool"
                   },
                   "typeName": {
-                    "id": 12990,
+                    "id": 16033,
                     "name": "bool",
                     "nodeType": "ElementaryTypeName",
-                    "src": "871:4:15",
+                    "src": "871:4:20",
                     "typeDescriptions": {
                       "typeIdentifier": "t_bool",
                       "typeString": "bool"
@@ -350,48 +350,48 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "811:81:15"
+              "src": "811:81:20"
             },
             "returnParameters": {
-              "id": 12993,
+              "id": 16036,
               "nodeType": "ParameterList",
               "parameters": [],
-              "src": "901:0:15"
+              "src": "901:0:20"
             },
-            "scope": 13011,
-            "src": "781:121:15",
+            "scope": 16054,
+            "src": "781:121:20",
             "stateMutability": "nonpayable",
             "virtual": false,
             "visibility": "external"
           },
           {
             "documentation": {
-              "id": 12995,
+              "id": 16038,
               "nodeType": "StructuredDocumentation",
-              "src": "908:127:15",
+              "src": "908:127:20",
               "text": " @notice Claim all the ALK accrued by holder in all markets\n @param holder The address to claim ALK for"
             },
             "functionSelector": "71d6e892",
-            "id": 13000,
+            "id": 16043,
             "implemented": false,
             "kind": "function",
             "modifiers": [],
             "name": "claimAlk",
-            "nameLocation": "1049:8:15",
+            "nameLocation": "1049:8:20",
             "nodeType": "FunctionDefinition",
             "parameters": {
-              "id": 12998,
+              "id": 16041,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 12997,
+                  "id": 16040,
                   "mutability": "mutable",
                   "name": "holder",
-                  "nameLocation": "1066:6:15",
+                  "nameLocation": "1066:6:20",
                   "nodeType": "VariableDeclaration",
-                  "scope": 13000,
-                  "src": "1058:14:15",
+                  "scope": 16043,
+                  "src": "1058:14:20",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -399,10 +399,10 @@
                     "typeString": "address"
                   },
                   "typeName": {
-                    "id": 12996,
+                    "id": 16039,
                     "name": "address",
                     "nodeType": "ElementaryTypeName",
-                    "src": "1058:7:15",
+                    "src": "1058:7:20",
                     "stateMutability": "nonpayable",
                     "typeDescriptions": {
                       "typeIdentifier": "t_address",
@@ -412,48 +412,48 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "1057:16:15"
+              "src": "1057:16:20"
             },
             "returnParameters": {
-              "id": 12999,
+              "id": 16042,
               "nodeType": "ParameterList",
               "parameters": [],
-              "src": "1082:0:15"
+              "src": "1082:0:20"
             },
-            "scope": 13011,
-            "src": "1040:43:15",
+            "scope": 16054,
+            "src": "1040:43:20",
             "stateMutability": "nonpayable",
             "virtual": false,
             "visibility": "external"
           },
           {
             "documentation": {
-              "id": 13001,
+              "id": 16044,
               "nodeType": "StructuredDocumentation",
-              "src": "1089:293:15",
+              "src": "1089:293:20",
               "text": " @notice Claim all the ALK accrued by holder by refreshing the indexes on the specified market only\n @param holder The address to claim ALK for\n @param market The address of the market to refresh the indexes for\n @param isVerified Verified / Public protocol"
             },
             "functionSelector": "d6ef0bef",
-            "id": 13010,
+            "id": 16053,
             "implemented": false,
             "kind": "function",
             "modifiers": [],
             "name": "claimAlk",
-            "nameLocation": "1396:8:15",
+            "nameLocation": "1396:8:20",
             "nodeType": "FunctionDefinition",
             "parameters": {
-              "id": 13008,
+              "id": 16051,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 13003,
+                  "id": 16046,
                   "mutability": "mutable",
                   "name": "holder",
-                  "nameLocation": "1422:6:15",
+                  "nameLocation": "1422:6:20",
                   "nodeType": "VariableDeclaration",
-                  "scope": 13010,
-                  "src": "1414:14:15",
+                  "scope": 16053,
+                  "src": "1414:14:20",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -461,10 +461,10 @@
                     "typeString": "address"
                   },
                   "typeName": {
-                    "id": 13002,
+                    "id": 16045,
                     "name": "address",
                     "nodeType": "ElementaryTypeName",
-                    "src": "1414:7:15",
+                    "src": "1414:7:20",
                     "stateMutability": "nonpayable",
                     "typeDescriptions": {
                       "typeIdentifier": "t_address",
@@ -475,13 +475,13 @@
                 },
                 {
                   "constant": false,
-                  "id": 13005,
+                  "id": 16048,
                   "mutability": "mutable",
                   "name": "market",
-                  "nameLocation": "1446:6:15",
+                  "nameLocation": "1446:6:20",
                   "nodeType": "VariableDeclaration",
-                  "scope": 13010,
-                  "src": "1438:14:15",
+                  "scope": 16053,
+                  "src": "1438:14:20",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -489,10 +489,10 @@
                     "typeString": "address"
                   },
                   "typeName": {
-                    "id": 13004,
+                    "id": 16047,
                     "name": "address",
                     "nodeType": "ElementaryTypeName",
-                    "src": "1438:7:15",
+                    "src": "1438:7:20",
                     "stateMutability": "nonpayable",
                     "typeDescriptions": {
                       "typeIdentifier": "t_address",
@@ -503,13 +503,13 @@
                 },
                 {
                   "constant": false,
-                  "id": 13007,
+                  "id": 16050,
                   "mutability": "mutable",
                   "name": "isVerified",
-                  "nameLocation": "1467:10:15",
+                  "nameLocation": "1467:10:20",
                   "nodeType": "VariableDeclaration",
-                  "scope": 13010,
-                  "src": "1462:15:15",
+                  "scope": 16053,
+                  "src": "1462:15:20",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -517,10 +517,10 @@
                     "typeString": "bool"
                   },
                   "typeName": {
-                    "id": 13006,
+                    "id": 16049,
                     "name": "bool",
                     "nodeType": "ElementaryTypeName",
-                    "src": "1462:4:15",
+                    "src": "1462:4:20",
                     "typeDescriptions": {
                       "typeIdentifier": "t_bool",
                       "typeString": "bool"
@@ -529,48 +529,48 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "1404:79:15"
+              "src": "1404:79:20"
             },
             "returnParameters": {
-              "id": 13009,
+              "id": 16052,
               "nodeType": "ParameterList",
               "parameters": [],
-              "src": "1492:0:15"
+              "src": "1492:0:20"
             },
-            "scope": 13011,
-            "src": "1387:106:15",
+            "scope": 16054,
+            "src": "1387:106:20",
             "stateMutability": "nonpayable",
             "virtual": false,
             "visibility": "external"
           }
         ],
-        "scope": 13012,
-        "src": "57:1438:15",
+        "scope": 16055,
+        "src": "57:1438:20",
         "usedErrors": []
       }
     ],
-    "src": "32:1463:15"
+    "src": "32:1463:20"
   },
   "legacyAST": {
     "absolutePath": "project:/contracts/ethereum/RewardControlInterface.sol",
     "exportedSymbols": {
       "RewardControlInterface": [
-        13011
+        16054
       ]
     },
-    "id": 13012,
+    "id": 16055,
     "license": "MIT",
     "nodeType": "SourceUnit",
     "nodes": [
       {
-        "id": 12974,
+        "id": 16017,
         "literals": [
           "solidity",
           "0.8",
           ".11"
         ],
         "nodeType": "PragmaDirective",
-        "src": "32:23:15"
+        "src": "32:23:20"
       },
       {
         "abstract": false,
@@ -579,42 +579,42 @@
         "contractDependencies": [],
         "contractKind": "interface",
         "fullyImplemented": false,
-        "id": 13011,
+        "id": 16054,
         "linearizedBaseContracts": [
-          13011
+          16054
         ],
         "name": "RewardControlInterface",
-        "nameLocation": "67:22:15",
+        "nameLocation": "67:22:20",
         "nodeType": "ContractDefinition",
         "nodes": [
           {
             "documentation": {
-              "id": 12975,
+              "id": 16018,
               "nodeType": "StructuredDocumentation",
-              "src": "96:274:15",
+              "src": "96:274:20",
               "text": " @notice Refresh ALK supply index for the specified market and supplier\n @param market The market whose supply index to update\n @param supplier The address of the supplier to distribute ALK to\n @param isVerified Verified / Public protocol"
             },
             "functionSelector": "3fae5d2b",
-            "id": 12984,
+            "id": 16027,
             "implemented": false,
             "kind": "function",
             "modifiers": [],
             "name": "refreshAlkSupplyIndex",
-            "nameLocation": "384:21:15",
+            "nameLocation": "384:21:20",
             "nodeType": "FunctionDefinition",
             "parameters": {
-              "id": 12982,
+              "id": 16025,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 12977,
+                  "id": 16020,
                   "mutability": "mutable",
                   "name": "market",
-                  "nameLocation": "423:6:15",
+                  "nameLocation": "423:6:20",
                   "nodeType": "VariableDeclaration",
-                  "scope": 12984,
-                  "src": "415:14:15",
+                  "scope": 16027,
+                  "src": "415:14:20",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -622,10 +622,10 @@
                     "typeString": "address"
                   },
                   "typeName": {
-                    "id": 12976,
+                    "id": 16019,
                     "name": "address",
                     "nodeType": "ElementaryTypeName",
-                    "src": "415:7:15",
+                    "src": "415:7:20",
                     "stateMutability": "nonpayable",
                     "typeDescriptions": {
                       "typeIdentifier": "t_address",
@@ -636,13 +636,13 @@
                 },
                 {
                   "constant": false,
-                  "id": 12979,
+                  "id": 16022,
                   "mutability": "mutable",
                   "name": "supplier",
-                  "nameLocation": "447:8:15",
+                  "nameLocation": "447:8:20",
                   "nodeType": "VariableDeclaration",
-                  "scope": 12984,
-                  "src": "439:16:15",
+                  "scope": 16027,
+                  "src": "439:16:20",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -650,10 +650,10 @@
                     "typeString": "address"
                   },
                   "typeName": {
-                    "id": 12978,
+                    "id": 16021,
                     "name": "address",
                     "nodeType": "ElementaryTypeName",
-                    "src": "439:7:15",
+                    "src": "439:7:20",
                     "stateMutability": "nonpayable",
                     "typeDescriptions": {
                       "typeIdentifier": "t_address",
@@ -664,13 +664,13 @@
                 },
                 {
                   "constant": false,
-                  "id": 12981,
+                  "id": 16024,
                   "mutability": "mutable",
                   "name": "isVerified",
-                  "nameLocation": "470:10:15",
+                  "nameLocation": "470:10:20",
                   "nodeType": "VariableDeclaration",
-                  "scope": 12984,
-                  "src": "465:15:15",
+                  "scope": 16027,
+                  "src": "465:15:20",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -678,10 +678,10 @@
                     "typeString": "bool"
                   },
                   "typeName": {
-                    "id": 12980,
+                    "id": 16023,
                     "name": "bool",
                     "nodeType": "ElementaryTypeName",
-                    "src": "465:4:15",
+                    "src": "465:4:20",
                     "typeDescriptions": {
                       "typeIdentifier": "t_bool",
                       "typeString": "bool"
@@ -690,48 +690,48 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "405:81:15"
+              "src": "405:81:20"
             },
             "returnParameters": {
-              "id": 12983,
+              "id": 16026,
               "nodeType": "ParameterList",
               "parameters": [],
-              "src": "495:0:15"
+              "src": "495:0:20"
             },
-            "scope": 13011,
-            "src": "375:121:15",
+            "scope": 16054,
+            "src": "375:121:20",
             "stateMutability": "nonpayable",
             "virtual": false,
             "visibility": "external"
           },
           {
             "documentation": {
-              "id": 12985,
+              "id": 16028,
               "nodeType": "StructuredDocumentation",
-              "src": "502:274:15",
+              "src": "502:274:20",
               "text": " @notice Refresh ALK borrow index for the specified market and borrower\n @param market The market whose borrow index to update\n @param borrower The address of the borrower to distribute ALK to\n @param isVerified Verified / Public protocol"
             },
             "functionSelector": "457bb263",
-            "id": 12994,
+            "id": 16037,
             "implemented": false,
             "kind": "function",
             "modifiers": [],
             "name": "refreshAlkBorrowIndex",
-            "nameLocation": "790:21:15",
+            "nameLocation": "790:21:20",
             "nodeType": "FunctionDefinition",
             "parameters": {
-              "id": 12992,
+              "id": 16035,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 12987,
+                  "id": 16030,
                   "mutability": "mutable",
                   "name": "market",
-                  "nameLocation": "829:6:15",
+                  "nameLocation": "829:6:20",
                   "nodeType": "VariableDeclaration",
-                  "scope": 12994,
-                  "src": "821:14:15",
+                  "scope": 16037,
+                  "src": "821:14:20",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -739,10 +739,10 @@
                     "typeString": "address"
                   },
                   "typeName": {
-                    "id": 12986,
+                    "id": 16029,
                     "name": "address",
                     "nodeType": "ElementaryTypeName",
-                    "src": "821:7:15",
+                    "src": "821:7:20",
                     "stateMutability": "nonpayable",
                     "typeDescriptions": {
                       "typeIdentifier": "t_address",
@@ -753,13 +753,13 @@
                 },
                 {
                   "constant": false,
-                  "id": 12989,
+                  "id": 16032,
                   "mutability": "mutable",
                   "name": "borrower",
-                  "nameLocation": "853:8:15",
+                  "nameLocation": "853:8:20",
                   "nodeType": "VariableDeclaration",
-                  "scope": 12994,
-                  "src": "845:16:15",
+                  "scope": 16037,
+                  "src": "845:16:20",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -767,10 +767,10 @@
                     "typeString": "address"
                   },
                   "typeName": {
-                    "id": 12988,
+                    "id": 16031,
                     "name": "address",
                     "nodeType": "ElementaryTypeName",
-                    "src": "845:7:15",
+                    "src": "845:7:20",
                     "stateMutability": "nonpayable",
                     "typeDescriptions": {
                       "typeIdentifier": "t_address",
@@ -781,13 +781,13 @@
                 },
                 {
                   "constant": false,
-                  "id": 12991,
+                  "id": 16034,
                   "mutability": "mutable",
                   "name": "isVerified",
-                  "nameLocation": "876:10:15",
+                  "nameLocation": "876:10:20",
                   "nodeType": "VariableDeclaration",
-                  "scope": 12994,
-                  "src": "871:15:15",
+                  "scope": 16037,
+                  "src": "871:15:20",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -795,10 +795,10 @@
                     "typeString": "bool"
                   },
                   "typeName": {
-                    "id": 12990,
+                    "id": 16033,
                     "name": "bool",
                     "nodeType": "ElementaryTypeName",
-                    "src": "871:4:15",
+                    "src": "871:4:20",
                     "typeDescriptions": {
                       "typeIdentifier": "t_bool",
                       "typeString": "bool"
@@ -807,48 +807,48 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "811:81:15"
+              "src": "811:81:20"
             },
             "returnParameters": {
-              "id": 12993,
+              "id": 16036,
               "nodeType": "ParameterList",
               "parameters": [],
-              "src": "901:0:15"
+              "src": "901:0:20"
             },
-            "scope": 13011,
-            "src": "781:121:15",
+            "scope": 16054,
+            "src": "781:121:20",
             "stateMutability": "nonpayable",
             "virtual": false,
             "visibility": "external"
           },
           {
             "documentation": {
-              "id": 12995,
+              "id": 16038,
               "nodeType": "StructuredDocumentation",
-              "src": "908:127:15",
+              "src": "908:127:20",
               "text": " @notice Claim all the ALK accrued by holder in all markets\n @param holder The address to claim ALK for"
             },
             "functionSelector": "71d6e892",
-            "id": 13000,
+            "id": 16043,
             "implemented": false,
             "kind": "function",
             "modifiers": [],
             "name": "claimAlk",
-            "nameLocation": "1049:8:15",
+            "nameLocation": "1049:8:20",
             "nodeType": "FunctionDefinition",
             "parameters": {
-              "id": 12998,
+              "id": 16041,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 12997,
+                  "id": 16040,
                   "mutability": "mutable",
                   "name": "holder",
-                  "nameLocation": "1066:6:15",
+                  "nameLocation": "1066:6:20",
                   "nodeType": "VariableDeclaration",
-                  "scope": 13000,
-                  "src": "1058:14:15",
+                  "scope": 16043,
+                  "src": "1058:14:20",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -856,10 +856,10 @@
                     "typeString": "address"
                   },
                   "typeName": {
-                    "id": 12996,
+                    "id": 16039,
                     "name": "address",
                     "nodeType": "ElementaryTypeName",
-                    "src": "1058:7:15",
+                    "src": "1058:7:20",
                     "stateMutability": "nonpayable",
                     "typeDescriptions": {
                       "typeIdentifier": "t_address",
@@ -869,48 +869,48 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "1057:16:15"
+              "src": "1057:16:20"
             },
             "returnParameters": {
-              "id": 12999,
+              "id": 16042,
               "nodeType": "ParameterList",
               "parameters": [],
-              "src": "1082:0:15"
+              "src": "1082:0:20"
             },
-            "scope": 13011,
-            "src": "1040:43:15",
+            "scope": 16054,
+            "src": "1040:43:20",
             "stateMutability": "nonpayable",
             "virtual": false,
             "visibility": "external"
           },
           {
             "documentation": {
-              "id": 13001,
+              "id": 16044,
               "nodeType": "StructuredDocumentation",
-              "src": "1089:293:15",
+              "src": "1089:293:20",
               "text": " @notice Claim all the ALK accrued by holder by refreshing the indexes on the specified market only\n @param holder The address to claim ALK for\n @param market The address of the market to refresh the indexes for\n @param isVerified Verified / Public protocol"
             },
             "functionSelector": "d6ef0bef",
-            "id": 13010,
+            "id": 16053,
             "implemented": false,
             "kind": "function",
             "modifiers": [],
             "name": "claimAlk",
-            "nameLocation": "1396:8:15",
+            "nameLocation": "1396:8:20",
             "nodeType": "FunctionDefinition",
             "parameters": {
-              "id": 13008,
+              "id": 16051,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 13003,
+                  "id": 16046,
                   "mutability": "mutable",
                   "name": "holder",
-                  "nameLocation": "1422:6:15",
+                  "nameLocation": "1422:6:20",
                   "nodeType": "VariableDeclaration",
-                  "scope": 13010,
-                  "src": "1414:14:15",
+                  "scope": 16053,
+                  "src": "1414:14:20",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -918,10 +918,10 @@
                     "typeString": "address"
                   },
                   "typeName": {
-                    "id": 13002,
+                    "id": 16045,
                     "name": "address",
                     "nodeType": "ElementaryTypeName",
-                    "src": "1414:7:15",
+                    "src": "1414:7:20",
                     "stateMutability": "nonpayable",
                     "typeDescriptions": {
                       "typeIdentifier": "t_address",
@@ -932,13 +932,13 @@
                 },
                 {
                   "constant": false,
-                  "id": 13005,
+                  "id": 16048,
                   "mutability": "mutable",
                   "name": "market",
-                  "nameLocation": "1446:6:15",
+                  "nameLocation": "1446:6:20",
                   "nodeType": "VariableDeclaration",
-                  "scope": 13010,
-                  "src": "1438:14:15",
+                  "scope": 16053,
+                  "src": "1438:14:20",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -946,10 +946,10 @@
                     "typeString": "address"
                   },
                   "typeName": {
-                    "id": 13004,
+                    "id": 16047,
                     "name": "address",
                     "nodeType": "ElementaryTypeName",
-                    "src": "1438:7:15",
+                    "src": "1438:7:20",
                     "stateMutability": "nonpayable",
                     "typeDescriptions": {
                       "typeIdentifier": "t_address",
@@ -960,13 +960,13 @@
                 },
                 {
                   "constant": false,
-                  "id": 13007,
+                  "id": 16050,
                   "mutability": "mutable",
                   "name": "isVerified",
-                  "nameLocation": "1467:10:15",
+                  "nameLocation": "1467:10:20",
                   "nodeType": "VariableDeclaration",
-                  "scope": 13010,
-                  "src": "1462:15:15",
+                  "scope": 16053,
+                  "src": "1462:15:20",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -974,10 +974,10 @@
                     "typeString": "bool"
                   },
                   "typeName": {
-                    "id": 13006,
+                    "id": 16049,
                     "name": "bool",
                     "nodeType": "ElementaryTypeName",
-                    "src": "1462:4:15",
+                    "src": "1462:4:20",
                     "typeDescriptions": {
                       "typeIdentifier": "t_bool",
                       "typeString": "bool"
@@ -986,27 +986,27 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "1404:79:15"
+              "src": "1404:79:20"
             },
             "returnParameters": {
-              "id": 13009,
+              "id": 16052,
               "nodeType": "ParameterList",
               "parameters": [],
-              "src": "1492:0:15"
+              "src": "1492:0:20"
             },
-            "scope": 13011,
-            "src": "1387:106:15",
+            "scope": 16054,
+            "src": "1387:106:20",
             "stateMutability": "nonpayable",
             "virtual": false,
             "visibility": "external"
           }
         ],
-        "scope": 13012,
-        "src": "57:1438:15",
+        "scope": 16055,
+        "src": "57:1438:20",
         "usedErrors": []
       }
     ],
-    "src": "32:1463:15"
+    "src": "32:1463:20"
   },
   "compiler": {
     "name": "solc",
@@ -1014,7 +1014,7 @@
   },
   "networks": {},
   "schemaVersion": "3.4.3",
-  "updatedAt": "2022-01-31T23:52:37.572Z",
+  "updatedAt": "2022-02-17T21:51:23.972Z",
   "devdoc": {
     "kind": "dev",
     "methods": {

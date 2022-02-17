@@ -2,13 +2,18 @@
 pragma solidity 0.8.11;
 
 import "./AlkemiVerifiedStorage.sol";
+import "./AlkemiVerifiedInterface.sol";
 import "./InterestRateModel.sol";
 import "./SafeToken.sol";
 import "./AlkemiWETH.sol";
+import "./ProtocolUtils.sol";
 import "./RewardControlInterface.sol";
-//import "./PriceUtils.sol";
 
-contract AlkemiEarnVerified is SafeToken, AlkemiVerifiedStorage {
+contract AlkemiEarnVerified is 
+SafeToken, 
+ProtocolUtils, 
+AlkemiVerifiedStorage,
+AlkemiVerifiedInterface {
     
     bool private initializationDone; // To make sure initializer is called only once
 
@@ -256,84 +261,30 @@ contract AlkemiEarnVerified is SafeToken, AlkemiVerifiedStorage {
     }
 
     /**
-     * @dev Calculates a new supply index based on the prevailing interest rates applied over time
-     *      This is defined as `we multiply the most recent supply index by (1 + blocks times rate)`
-     * @return Return value is expressed in 1e18 scale
+     * @notice return the total supply for a market
      */
-    function calculateInterestIndex(
-        uint256 startingInterestIndex,
-        uint256 interestRateMantissa,
-        uint256 blockStart,
-        uint256 blockEnd
-    ) internal pure returns (uint256) {
-        // Get the block delta
-        (bool success, uint256 blockDelta) = sub(blockEnd, blockStart);
-        require(success, Error.INTEGER_UNDERFLOW);
-
-        // Scale the interest rate times number of blocks
-        // Note: Doing Exp construction inline to avoid `CompilerError: Stack too deep, try removing local variables.`
-        Exp memory blocksTimesRate = 
-        mulScalar(
-            Exp({mantissa: interestRateMantissa}),
-            blockDelta
-        );
-
-        // Add one to that result (which is really Exp({mantissa: expScale}) which equals 1.0)
-        Exp memory onePlusBlocksTimesRate = addExp(
-            blocksTimesRate,
-            Exp({mantissa: expScale})
-        );
-
-        // Then scale that accumulated interest by the old interest index to get the new interest index
-        Exp memory newInterestIndexExp = mulScalar(
-            onePlusBlocksTimesRate,
-            startingInterestIndex
-        );
-
-        // Finally, truncate the interest index. This works only if interest index starts large enough
-        // that is can be accurately represented with a whole number.
-        return truncate(newInterestIndexExp);
+    function getMarketTotalSupplyVerified(address market) external view returns(uint256) { 
+        return markets[market].totalSupply;
     }
 
     /**
-     * @dev Calculates a new balance based on a previous balance and a pair of interest indices
-     *      This is defined as: `The user's last balance checkpoint is multiplied by the currentSupplyIndex
-     *      value and divided by the user's checkpoint index value`
-     * @return Return value is expressed in 1e18 scale
+     * @notice return the total borrow for a market
      */
-    function calculateBalance(
-        uint256 startingBalance,
-        uint256 interestIndexStart,
-        uint256 interestIndexEnd
-    ) internal pure returns (bool, uint256) {
-        if (startingBalance == 0) {
-            // We are accumulating interest on any previous balance; if there's no previous balance, then there is
-            // nothing to accumulate.
-            return (true, 0);
-        }
-        (bool success, uint256 balanceTimesIndex) = mul(
-            startingBalance,
-            interestIndexEnd
-        );
-        require(success, Error.INTEGER_OVERFLOW);
-
-        return div(balanceTimesIndex, interestIndexStart);
+    function getMarketTotalBorrowVerified(address market) external view returns(uint256) { 
+        return markets[market].totalBorrows;
     }
 
-   /**
-     * @dev Gets the price for the amount specified of the given asset.
-     * @return Return value is expressed in a magnified scale per token decimals
+    /**
+     * @notice Reads scaled price of specified asset from the price oracle
+     * @dev Reads scaled price of specified asset from the price oracle.
+     *      The plural name is to match a previous storage mapping that this function replaced.
+     * @param asset Asset whose price should be retrieved
+     * @return 0 on an error or missing price, the price scaled by 1e18 otherwise
      */
-    function getPriceForAssetAmount(address asset, uint256 assetAmount)
-        internal
-        view
-        returns (Exp memory)
-    {
-        Exp memory assetPrice = fetchAssetPrice(asset);
+    function assetPrices(address asset) external view returns (uint256) {
+        Exp memory result = fetchAssetPrice(asset);
 
-        require(!isZeroExp(assetPrice), Error.MISSING_ASSET_PRICE); 
-
-        return mulScalar(assetPrice, assetAmount); // assetAmountWei * oraclePrice = assetValueInEth
+        return result.mantissa;
     }
 
     /**
@@ -389,65 +340,6 @@ contract AlkemiEarnVerified is SafeToken, AlkemiVerifiedStorage {
     }
 
     /**
-     * @dev fetches the price of asset from the PriceOracle and converts it to Exp
-     * @param asset asset whose price should be fetched
-     * @return Return value is expressed in a magnified scale per token decimals
-     */
-    function fetchAssetPrice(address asset)
-        internal
-        view
-        returns (Exp memory)
-    {
-        require(address(priceOracle) != address(0), Error.ZERO_ORACLE_ADDRESS);
-
-        require(!priceOracle.paused(), Error.MISSING_ASSET_PRICE); 
-
-        (uint256 priceMantissa, uint8 assetDecimals) = priceOracle
-        .getAssetPrice(asset);
-        (bool success, uint256 magnification) = sub(18, uint256(assetDecimals));
-        require(success, Error.INTEGER_UNDERFLOW);
-
-        (success, priceMantissa) = mul(priceMantissa, 10**magnification);
-        require(success, Error.INTEGER_OVERFLOW);
-
-        return (Exp({mantissa: priceMantissa}));
-    }
-
-    /**
-     * @notice Reads scaled price of specified asset from the price oracle
-     * @dev Reads scaled price of specified asset from the price oracle.
-     *      The plural name is to match a previous storage mapping that this function replaced.
-     * @param asset Asset whose price should be retrieved
-     * @return 0 on an error or missing price, the price scaled by 1e18 otherwise
-     */
-    function assetPrices(address asset) external view returns (uint256) {
-        Exp memory result = fetchAssetPrice(asset);
-
-        return result.mantissa;
-    }
-
-    /**
-     * @dev Gets the amount of the specified asset given the specified Eth value
-     *      ethValue / oraclePrice = assetAmountWei
-     *      If there's no oraclePrice, this returns (Error.DIVISION_BY_ZERO, 0)
-     * @return Return value is expressed in a magnified scale per token decimals
-     */
-    function getAssetAmountForValue(address asset, Exp memory ethValue)
-        internal
-        view
-        returns (uint256)
-    {
-        Exp memory assetPrice;
-        Exp memory assetAmount;
-
-        assetPrice = fetchAssetPrice(asset);
-
-        assetAmount = divExp(ethValue, assetPrice);
-
-        return (truncate(assetAmount));
-    }
-
-    /**
      * @notice Admin Functions. The newPendingAdmin must call `_acceptAdmin` to finalize the transfer.
      * @dev Admin function to begin change of admin. The newPendingAdmin must call `_acceptAdmin` to finalize the transfer.
      * @param newPendingAdmin New pending admin
@@ -482,7 +374,7 @@ contract AlkemiEarnVerified is SafeToken, AlkemiVerifiedStorage {
         // ChainLink priceOracleTemp = ChainLink(newOracle);
         // priceOracleTemp.getAssetPrice(address(0));
         // Initialize the Chainlink contract in priceOracle
-        priceOracle = ChainLink(newOracle);
+        priceOracle = ChainLinkInterface(newOracle);
 
         paused = requestedState;
 
@@ -582,7 +474,7 @@ contract AlkemiEarnVerified is SafeToken, AlkemiVerifiedStorage {
      * @return uint borrow balance on success, throws on failed assertion otherwise
      */
     function getBorrowBalance(address account, address asset)
-        public
+        external
         view
         returns (uint256)
     {
@@ -1034,7 +926,7 @@ contract AlkemiEarnVerified is SafeToken, AlkemiVerifiedStorage {
             supplyBalance.interestIndex,
             localResults.newSupplyIndex
         );
-        if(!success){return;}
+        require(success, Error.ACCUMULATED_SUPPLY_BALANCE_CALCULATION_FAILED);
 
         // If the user specifies -1 amount to withdraw ("max"),  withdrawAmount => the lesser of withdrawCapacity and supplyCurrent
         if (requestedAmount == type(uint128).max) {
@@ -1502,14 +1394,10 @@ contract AlkemiEarnVerified is SafeToken, AlkemiVerifiedStorage {
             doTransferIn(asset, msg.sender, localResults.repayAmount);
         } else {
             if (msg.value == amount) {
-                bool supplyError = supplyEther(localResults.repayAmount);
+                supplyEther(localResults.repayAmount);
                 //Repay excess funds
                 if (reimburseAmount > 0) {
                     revertEtherToUser(msg.sender, reimburseAmount);
-                }
-                if (!supplyError) {
-                    revertEtherToUser(msg.sender, msg.value);
-                    return Error.WETH_ADDRESS_NOT_SET_ERROR;
                 }
             } else {
                 revertEtherToUser(msg.sender, msg.value);
@@ -1950,7 +1838,7 @@ contract AlkemiEarnVerified is SafeToken, AlkemiVerifiedStorage {
             );
         } else {
             if (msg.value == requestedAmountClose) {
-                bool supplyError = supplyEther(
+                supplyEther(
                     localResults.closeBorrowAmount_TargetUnderwaterAsset
                 );
                 //Repay excess funds
@@ -1959,10 +1847,6 @@ contract AlkemiEarnVerified is SafeToken, AlkemiVerifiedStorage {
                         localResults.liquidator,
                         localResults.reimburseAmount
                     );
-                }
-                if (!supplyError) {
-                    revertEtherToUser(msg.sender, msg.value);
-                    return Error.WETH_ADDRESS_NOT_SET_ERROR;
                 }
             } else {
                 revertEtherToUser(msg.sender, msg.value);
@@ -2030,7 +1914,7 @@ contract AlkemiEarnVerified is SafeToken, AlkemiVerifiedStorage {
         );
 
         /* The liquidator may not repay more than what is allowed by the closeFactor */
-        uint256 borrowBalance = getBorrowBalance(targetAccount, assetBorrow);
+        uint256 borrowBalance = this.getBorrowBalance(targetAccount, assetBorrow);
         Exp memory maxClose;
         maxClose = mulScalar(
             Exp({mantissa: closeFactorMantissa}),

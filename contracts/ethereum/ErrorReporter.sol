@@ -48,4 +48,11 @@ library Error{
     string constant NEW_TOTAL_BALANCE_CALCULATION_FAILED_BCA = "44";
     string constant NEW_TOTAL_BALANCE_CALCULATION_FAILED_LCA = "45";
     string constant ACCUMULATED_SUPPLY_BALANCE_CALCULATION_FAILED = "46";
+    string constant MIN_RATE_GREATER_THAN_MAX_RATE = "47";
+    string constant HEALTHLY_MINUR_GREATER_THAN_HEALTHLY_MAXUR ="48";
+    string constant SPREAD_MID_IS_NEGATIVE = "49";
+    string constant SPREAD_MAX_IS_NEGATIVE = "50";
+    string constant SAME_ADDRESS = "51";
+    string constant NEW_INDEX_EXCEEDS_224_BITS = "52";
+    string constant BLOCK_NUMBER_EXCEEDS_32_BITS = "53";
 }

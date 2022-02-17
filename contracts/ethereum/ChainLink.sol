@@ -3,8 +3,10 @@ pragma solidity 0.8.11;
 
 import "./AggregatorV3Interface.sol";
 import "./EIP20Interface.sol";
+import "./ChainLinkInterface.sol";
+import {Error} from "./ErrorReporter.sol";
 
-contract ChainLink {
+contract ChainLink is ChainLinkInterface{
     mapping(address => AggregatorV3Interface) internal priceContractMapping;
     address public admin;
     bool public paused = false;
@@ -28,7 +30,7 @@ contract ChainLink {
     modifier onlyAdmin() {
         require(
             msg.sender == admin,
-            "Unauthorized"
+            Error.UNAUTHORIZED
         );
         _;
     }
@@ -55,7 +57,7 @@ contract ChainLink {
     {
         require(
             assetAddress != address(0) && priceFeedContract != address(0),
-            "Price Feed address cannot be 0x00"
+            Error.ADDRESS_CANNOT_BE_0X00
         );
         priceContractMapping[assetAddress] = AggregatorV3Interface(
             priceFeedContract
@@ -69,7 +71,7 @@ contract ChainLink {
     function removeAsset(address assetAddress) public onlyAdmin {
         require(
             assetAddress != address(0),
-            "Price Feed address cannot be 0x00"
+            Error.ADDRESS_CANNOT_BE_0X00
         );
         priceContractMapping[assetAddress] = AggregatorV3Interface(address(0));
         emit assetRemoved(assetAddress);
@@ -81,7 +83,7 @@ contract ChainLink {
     function changeAdmin(address newAdmin) public onlyAdmin {
         require(
             newAdmin != address(0),
-            "Price Feed address cannot be 0x00"
+            Error.ADDRESS_CANNOT_BE_0X00
         );
         emit adminChanged(admin, newAdmin);
         admin = newAdmin;
@@ -91,7 +93,7 @@ contract ChainLink {
      * Allows admin to set the weth address for verified protocol
      */
     function setWethAddressVerified(address _wethAddressVerified) public onlyAdmin {
-        require(_wethAddressVerified != address(0), "WETH address cannot be 0x00");
+        require(_wethAddressVerified != address(0), Error.ADDRESS_CANNOT_BE_0X00);
         wethAddressVerified = _wethAddressVerified;
         emit verifiedWethAddressSet(_wethAddressVerified);
     }
@@ -100,7 +102,7 @@ contract ChainLink {
      * Allows admin to set the weth address for public protocol
      */
     function setWethAddressPublic(address _wethAddressPublic) public onlyAdmin {
-        require(_wethAddressPublic != address(0), "WETH address cannot be 0x00");
+        require(_wethAddressPublic != address(0), Error.ADDRESS_CANNOT_BE_0X00);
         wethAddressPublic = _wethAddressPublic;
         emit publicWethAddressSet(_wethAddressPublic);
     }
@@ -154,11 +156,19 @@ contract ChainLink {
             return (0, assetDecimals);
         }
     }
+
+    /**
+     * Returns false if the contract is paused
+     */
+    function isChainlinkContractPaused() external view returns(bool){
+        return paused;
+    }
+
     
     receive() external payable {
         require(
             payable(msg.sender).send(msg.value),
-            "Fallback function refund failed"
+            Error.INTERNAL_EXCEPTION
         );
     }
 }

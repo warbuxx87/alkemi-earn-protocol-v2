@@ -9,11 +9,10 @@ contract Exponential is CarefulMath{
     // Per https://solidity.readthedocs.io/en/latest/contracts.html#constant-state-variables
     // the optimizer MAY replace the expression 10**18 with its calculated value.
     uint256 constant expScale = 10**18;
-
+    
     struct Exp {
         uint256 mantissa;
     }
-
     /**
      * @dev Creates an exponential from numerator and denominator values.
      *      Note: Returns an error if (`num` * 10e18) > MAX_INT,

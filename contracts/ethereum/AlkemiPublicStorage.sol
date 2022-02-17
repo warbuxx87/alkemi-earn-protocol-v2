@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.11;
 
-import "./ChainLink.sol";
 import "./InterestRateModel.sol";
 import "./AlkemiWETH.sol";
 import "./Exponential.sol";
@@ -31,15 +30,9 @@ contract AlkemiPublicStorage is Exponential{
     address public admin;
 
     /**
-     * @dev Account allowed to set oracle prices for this contract. Initially set
-     *      in constructor, but can be changed by the admin.
-     */
-    address private oracle;
-
-    /**
      * @dev Account allowed to fetch chainlink oracle prices for this contract. Can be changed by the admin.
      */
-    ChainLink public priceOracle;
+    //ChainLink public priceOracle;
 
     /**
      * @dev Container for customer balance information written to storage.

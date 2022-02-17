@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.11;
 import "./Exponential.sol";
+import {Error} from "./ErrorReporter.sol";
 
 /**
  * @title  Earn Interest Rate Model
@@ -20,7 +21,7 @@ contract AlkemiRateModel is Exponential {
     uint8 private hundred = 100;
 
     modifier onlyOwner() {
-        require(msg.sender == owner, "non-owner");
+        require(msg.sender == owner, Error.UNAUTHORIZED);
         _;
     }
 
@@ -58,14 +59,14 @@ contract AlkemiRateModel is Exponential {
     ) {
         // Remember to enter percentage times 100. ex., if it is 2.50%, enter 250
         // Checks for reasonable interest rate parameters
-        require(MinRate < MaxRate, "Min Rate should be lesser than Max Rate");
+        require(MinRate < MaxRate, Error.MIN_RATE_GREATER_THAN_MAX_RATE);
         require(
             HealthyMinUR < HealthyMaxUR,
-            "HealthyMinUR should be lesser than HealthyMaxUR"
+            Error.HEALTHLY_MINUR_GREATER_THAN_HEALTHLY_MAXUR
         );
         require(
             HealthyMinRate < HealthyMaxRate,
-            "HealthyMinRate should be lesser than HealthyMaxRate"
+            Error.HEALTHLY_MINUR_GREATER_THAN_HEALTHLY_MAXUR
         );
         owner = msg.sender;
         changeRates(
@@ -90,14 +91,14 @@ contract AlkemiRateModel is Exponential {
     ) public onlyOwner {
         // Remember to enter percentage times 100. ex., if it is 2.50%, enter 250 as solidity does not recognize floating point numbers
         // Checks for reasonable interest rate parameters
-        require(MinRate < MaxRate, "Min Rate should be lesser than Max Rate");
+        require(MinRate < MaxRate, Error.MIN_RATE_GREATER_THAN_MAX_RATE);
         require(
             HealthyMinUR < HealthyMaxUR,
-            "HealthyMinUR should be lesser than HealthyMaxUR"
+            Error.HEALTHLY_MINUR_GREATER_THAN_HEALTHLY_MAXUR
         );
         require(
             HealthyMinRate < HealthyMaxRate,
-            "HealthyMinRate should be lesser than HealthyMaxRate"
+            Error.HEALTHLY_MINUR_GREATER_THAN_HEALTHLY_MAXUR
         );
         contractName = _contractName;
         Exp memory temp1;
@@ -135,7 +136,7 @@ contract AlkemiRateModel is Exponential {
         SpreadMid = subExp(HealthyMinRateActual, temp1);
         require(
             SpreadMid.mantissa >= 0,
-            "Spread Mid cannot be a negative number"
+            Error.SPREAD_MID_IS_NEGATIVE
         );
         // ReserveHigh = (MaxRate - HealthyMaxRate) / (100 - HealthyMaxUR);
         temp1 = subExp(MaxRateActual, HealthyMaxRateActual);
@@ -147,7 +148,7 @@ contract AlkemiRateModel is Exponential {
         SpreadHigh = subExp(temp2, HealthyMaxRateActual);
         require(
             SpreadHigh.mantissa >= 0,
-            "Spread High cannot be a negative number"
+            Error.SPREAD_MAX_IS_NEGATIVE
         );
     }
 
@@ -158,14 +159,14 @@ contract AlkemiRateModel is Exponential {
     }
 
     function transferOwnership(address newOwner_) external onlyOwner {
-        require(newOwner_ != owner, "TransferOwnership: the same owner.");
+        require(newOwner_ != owner, Error.UNAUTHORIZED);
         newOwner = newOwner_;
     }
 
     function acceptOwnership() external {
         require(
             msg.sender == newOwner,
-            "AcceptOwnership: only new owner do this."
+            Error.UNAUTHORIZED
         );
         emit OwnerUpdate(owner, newOwner);
         owner = newOwner;
