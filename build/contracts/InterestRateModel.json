@@ -79,7 +79,7 @@
   "sourceMap": "",
   "deployedSourceMap": "",
   "source": "// SPDX-License-Identifier: MIT\npragma solidity 0.8.11;\n\n/**\n * @title InterestRateModel Interface\n * @notice Any interest rate model should derive from this contract.\n * @dev These functions are specifically not marked `pure` as implementations of this\n *      contract may read from storage variables.\n */\nabstract contract InterestRateModel {\n    /**\n     * @notice Gets the current supply interest rate based on the given asset, total cash and total borrows\n     * @dev The return value should be scaled by 1e18, thus a return value of\n     *      `(true, 1000000000000)` implies an interest rate of 0.000001 or 0.0001% *per block*.\n     * @param asset The asset to get the interest rate of\n     * @param cash The total cash of the asset in the market\n     * @param borrows The total borrows of the asset in the market\n     * @return Success or failure and the supply interest rate per block scaled by 10e18\n     */\n    function getSupplyRate(\n        address asset,\n        uint256 cash,\n        uint256 borrows\n    ) public virtual returns (bool, uint256);\n\n    /**\n     * @notice Gets the current borrow interest rate based on the given asset, total cash and total borrows\n     * @dev The return value should be scaled by 1e18, thus a return value of\n     *      `(true, 1000000000000)` implies an interest rate of 0.000001 or 0.0001% *per block*.\n     * @param asset The asset to get the interest rate of\n     * @param cash The total cash of the asset in the market\n     * @param borrows The total borrows of the asset in the market\n     * @return Success or failure and the borrow interest rate per block scaled by 10e18\n     */\n    function getBorrowRate(\n        address asset,\n        uint256 cash,\n        uint256 borrows\n    ) public virtual returns (bool, uint256);\n}",
-  "sourcePath": "/Users/preethisjv/Documents/Alkemi/toUploadonBB/BB/alkemi-earn-protocol-v2/contracts/InterestRateModel.sol",
+  "sourcePath": "/Users/raghu/Alkemi/alkemi-earn-protocol-v2/contracts/InterestRateModel.sol",
   "ast": {
     "absolutePath": "project:/contracts/InterestRateModel.sol",
     "exportedSymbols": {
@@ -869,8 +869,8 @@
     "version": "0.8.11+commit.d7f03943.Emscripten.clang"
   },
   "networks": {},
-  "schemaVersion": "3.4.5",
-  "updatedAt": "2022-03-21T23:12:05.213Z",
+  "schemaVersion": "3.4.3",
+  "updatedAt": "2022-03-25T00:58:01.473Z",
   "devdoc": {
     "details": "These functions are specifically not marked `pure` as implementations of this      contract may read from storage variables.",
     "kind": "dev",

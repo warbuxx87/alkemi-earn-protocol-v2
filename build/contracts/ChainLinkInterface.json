@@ -48,7 +48,7 @@
   "sourceMap": "",
   "deployedSourceMap": "",
   "source": "// SPDX-License-Identifier: MIT\npragma solidity 0.8.11;\n\ninterface ChainLinkInterface{\n\n    /**\n     * Returns false if the contract is paused\n     */\n    function isChainlinkContractPaused() external view returns(bool);\n\n     /**\n     * Returns the latest price scaled to 1e18 scale\n     */\n    function getAssetPrice(address asset) external view returns (uint256, uint8);\n}",
-  "sourcePath": "/Users/preethisjv/Documents/Alkemi/toUploadonBB/BB/alkemi-earn-protocol-v2/contracts/ChainLinkInterface.sol",
+  "sourcePath": "/Users/raghu/Alkemi/alkemi-earn-protocol-v2/contracts/ChainLinkInterface.sol",
   "ast": {
     "absolutePath": "project:/contracts/ChainLinkInterface.sol",
     "exportedSymbols": {
@@ -498,8 +498,8 @@
     "version": "0.8.11+commit.d7f03943.Emscripten.clang"
   },
   "networks": {},
-  "schemaVersion": "3.4.5",
-  "updatedAt": "2022-03-21T23:12:05.202Z",
+  "schemaVersion": "3.4.3",
+  "updatedAt": "2022-03-25T00:58:01.457Z",
   "devdoc": {
     "kind": "dev",
     "methods": {},

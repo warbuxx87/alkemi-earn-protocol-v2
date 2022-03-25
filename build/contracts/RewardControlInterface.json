@@ -93,7 +93,7 @@
   "sourceMap": "",
   "deployedSourceMap": "",
   "source": "// SPDX-License-Identifier: MIT\npragma solidity 0.8.11;\n\ninterface RewardControlInterface {\n    /**\n     * @notice Refresh ALK supply index for the specified market and supplier\n     * @param market The market whose supply index to update\n     * @param supplier The address of the supplier to distribute ALK to\n     * @param isVerified Verified / Public protocol\n     */\n    function refreshAlkSupplyIndex(\n        address market,\n        address supplier,\n        bool isVerified\n    ) external;\n\n    /**\n     * @notice Refresh ALK borrow index for the specified market and borrower\n     * @param market The market whose borrow index to update\n     * @param borrower The address of the borrower to distribute ALK to\n     * @param isVerified Verified / Public protocol\n     */\n    function refreshAlkBorrowIndex(\n        address market,\n        address borrower,\n        bool isVerified\n    ) external;\n\n    /**\n     * @notice Claim all the ALK accrued by holder in all markets\n     * @param holder The address to claim ALK for\n     */\n    function claimAlk(address holder) external;\n\n    /**\n     * @notice Claim all the ALK accrued by holder by refreshing the indexes on the specified market only\n     * @param holder The address to claim ALK for\n     * @param market The address of the market to refresh the indexes for\n     * @param isVerified Verified / Public protocol\n     */\n    function claimAlk(\n        address holder,\n        address market,\n        bool isVerified\n    ) external;\n}",
-  "sourcePath": "/Users/preethisjv/Documents/Alkemi/toUploadonBB/BB/alkemi-earn-protocol-v2/contracts/RewardControlInterface.sol",
+  "sourcePath": "/Users/raghu/Alkemi/alkemi-earn-protocol-v2/contracts/RewardControlInterface.sol",
   "ast": {
     "absolutePath": "project:/contracts/RewardControlInterface.sol",
     "exportedSymbols": {
@@ -1013,8 +1013,8 @@
     "version": "0.8.11+commit.d7f03943.Emscripten.clang"
   },
   "networks": {},
-  "schemaVersion": "3.4.5",
-  "updatedAt": "2022-03-21T23:12:05.242Z",
+  "schemaVersion": "3.4.3",
+  "updatedAt": "2022-03-25T00:58:01.504Z",
   "devdoc": {
     "kind": "dev",
     "methods": {

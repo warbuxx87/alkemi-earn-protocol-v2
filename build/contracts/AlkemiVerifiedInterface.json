@@ -135,7 +135,7 @@
   "sourceMap": "",
   "deployedSourceMap": "",
   "source": "// SPDX-License-Identifier: MIT\npragma solidity 0.8.11;\n\ninterface AlkemiVerifiedInterface{\n\n    function getAccountLiquidity(address account) external view returns (int256);\n    function getSupplyBalance(address account, address asset) external view returns (uint256);\n    function getBorrowBalance(address account, address asset) external view returns (uint256);\n    function assetPrices(address asset) external view returns (uint256);\n    function getMarketTotalSupplyVerified(address market) external view returns(uint256);\n    function getMarketTotalBorrowVerified(address market) external view returns(uint256);\n}",
-  "sourcePath": "/Users/preethisjv/Documents/Alkemi/toUploadonBB/BB/alkemi-earn-protocol-v2/contracts/AlkemiVerifiedInterface.sol",
+  "sourcePath": "/Users/raghu/Alkemi/alkemi-earn-protocol-v2/contracts/AlkemiVerifiedInterface.sol",
   "ast": {
     "absolutePath": "project:/contracts/AlkemiVerifiedInterface.sol",
     "exportedSymbols": {
@@ -1349,8 +1349,8 @@
     "version": "0.8.11+commit.d7f03943.Emscripten.clang"
   },
   "networks": {},
-  "schemaVersion": "3.4.5",
-  "updatedAt": "2022-03-21T23:12:05.191Z",
+  "schemaVersion": "3.4.3",
+  "updatedAt": "2022-03-25T00:58:01.436Z",
   "devdoc": {
     "kind": "dev",
     "methods": {},

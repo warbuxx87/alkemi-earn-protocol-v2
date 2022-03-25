@@ -10,7 +10,7 @@
   "sourceMap": "443:2138:9:-:0;;;;;;;;;;;;;;;;;;;",
   "deployedSourceMap": "443:2138:9:-:0;;;;;",
   "source": "// SPDX-License-Identifier: MIT\n// Cloned from https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/utils/math/SafeMath.sol -> Commit id: 24a0bc2\n// and added custom functions related to Alkemi\n\npragma solidity 0.8.11;\n\n/**\n * @title Careful Math\n * @notice Derived from OpenZeppelin's SafeMath library\n *         https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/utils/math/SafeMath.sol\n */\ncontract CarefulMath {\n    \n     /**\n     * @dev Returns the multiplication of two unsigned integers, with an overflow flag.\n     */\n    function mul(uint256 a, uint256 b) internal pure returns (bool, uint256) {\n        unchecked {\n            // Gas optimization: this is cheaper than requiring 'a' not being zero, but the\n            // benefit is lost if 'b' is also tested.\n            // See: https://github.com/OpenZeppelin/openzeppelin-contracts/pull/522\n            if (a == 0) return (true, 0);\n            uint256 c = a * b;\n            if (c / a != b) return (false, 0);\n            return (true, c);\n        }\n    }\n\n   /**\n     * @dev Returns the division of two unsigned integers, with a division by zero flag.\n     */\n    function div(uint256 a, uint256 b) internal pure returns (bool, uint256) {\n        unchecked {\n            if (b == 0) return (false, 0);\n            return (true, a / b);\n        }\n    }\n\n   /**\n     * @dev Returns the substraction of two unsigned integers, with an overflow flag.\n     */\n    function sub(uint256 a, uint256 b) internal pure returns (bool, uint256) {\n        unchecked {\n            if (b > a) return (false, 0);\n            return (true, a - b);\n        }\n    }\n\n    /**\n     * @dev Returns the addition of two unsigned integers, with an overflow flag.\n     */\n    function add(uint256 a, uint256 b) internal pure returns (bool, uint256) {\n        unchecked {\n            uint256 c = a + b;\n            if (c < a) return (false, 0);\n            return (true, c);\n        }\n    }\n\n    /**\n     * @dev add a and b and then subtract c\n     */\n    function addThenSub(\n        uint256 a,\n        uint256 b,\n        uint256 c\n    ) internal pure returns (bool, uint256) {\n        (bool success, uint256 sum) = add(a, b);\n\n        if (!success) {\n            return (success, 0);\n        }\n\n        return sub(sum, c);\n    }\n\n            /**\n     * @dev Simple function to calculate min between two numbers.\n     */\n    function min(uint256 a, uint256 b) internal pure returns (uint256) {\n        if (a < b) {\n            return a;\n        } else {\n            return b;\n        }\n    }\n}",
-  "sourcePath": "/Users/preethisjv/Documents/Alkemi/toUploadonBB/BB/alkemi-earn-protocol-v2/contracts/CarefulMath.sol",
+  "sourcePath": "/Users/raghu/Alkemi/alkemi-earn-protocol-v2/contracts/CarefulMath.sol",
   "ast": {
     "absolutePath": "project:/contracts/CarefulMath.sol",
     "exportedSymbols": {
@@ -4652,8 +4652,8 @@
     "version": "0.8.11+commit.d7f03943.Emscripten.clang"
   },
   "networks": {},
-  "schemaVersion": "3.4.5",
-  "updatedAt": "2022-03-21T23:12:05.197Z",
+  "schemaVersion": "3.4.3",
+  "updatedAt": "2022-03-25T00:58:01.445Z",
   "devdoc": {
     "kind": "dev",
     "methods": {},

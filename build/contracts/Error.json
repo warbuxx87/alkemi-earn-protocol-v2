@@ -10,7 +10,7 @@
   "sourceMap": "57:2948:14:-:0;;;;;;;;;;;;;;;-1:-1:-1;;;57:2948:14;;;;;;;;;;;;;;;;;",
   "deployedSourceMap": "57:2948:14:-:0;;;;;;;;",
   "source": "// SPDX-License-Identifier: MIT\npragma solidity 0.8.11;\n\nlibrary Error{\n    string constant NO_ERROR = '1';\n    string constant UNAUTHORIZED = '2';\n    string constant INTEGER_OVERFLOW = '3';\n    string constant INTEGER_UNDERFLOW = '4';\n    string constant DIVISION_BY_ZERO = '5';\n    string constant TOKEN_INSUFFICIENT_ALLOWANCE = '6';\n    string constant TOKEN_INSUFFICIENT_BALANCE = '7';\n    string constant TOKEN_INSUFFICIENT_CASH = '8';\n    string constant TOKEN_TRANSFER_FAILED = '9';\n    string constant MARKET_NOT_SUPPORTED = \"10\";\n    string constant SUPPLY_RATE_CALCULATION_FAILED = \"11\";\n    string constant BORROW_RATE_CALCULATION_FAILED = \"12\";\n    string constant TRANSFER_OUT_FAILED = \"13\";\n    string constant INSUFFICIENT_LIQUIDITY = \"14\";\n    string constant INSUFFICIENT_BALANCE = \"15\";\n    string constant INVALID_COLLATERAL_RATIO = \"16\";\n    string constant MISSING_ASSET_PRICE = \"17\";\n    string constant EQUITY_INSUFFICIENT_BALANCE = \"18\";\n    string constant ASSET_NOT_PRICED = \"19\";\n    string constant INVALID_LIQUIDATION_DISCOUNT = \"20\";\n    string constant ZERO_ORACLE_ADDRESS = \"21\";\n    string constant CONTRACT_PAUSED = \"22\";\n    string constant LIQUIDATOR_CHECK_FAILED = \"23\";\n    string constant WETH_ADDRESS_NOT_SET_ERROR = \"24\";\n    string constant ETHER_AMOUNT_MISMATCH_ERROR = \"25\";\n    string constant ADDRESS_CANNOT_BE_0X00 = \"26\";\n    string constant EXCEEDED_MAX_MARKETS_ALLOWED = \"27\";\n    string constant NEW_TOTAL_BALANCE_CALCULATION_FAILED = \"28\";\n    string constant NEW_TOTAL_SUPPLY_CALCULATION_FAILED = \"29\";\n    string constant ACCUMULATED_BORROW_BALANCE_CALCULATION_FAILED = \"30\";\n    string constant SUPPLY_BALANCE_CALCULATION_FAILED_BCA = \"31\";\n    string constant SUPPLY_BALANCE_CALCULATION_FAILED_LCA = \"32\";\n    string constant INVALID_COMBINED_RISK_PARAMETERS = \"33\";\n    string constant NEW_TOTAL_CASH_CALCULATION_FAILED = \"34\";\n    string constant NEW_TOTAL_BORROW_CALCULATION_FAILED = \"35\";\n    string constant ACCUMULATED_BALANCE_CALCULATION_FAILED_BCA = \"36\";\n    string constant ACCUMULATED_BALANCE_CALCULATION_FAILED_LCA = \"37\";\n    string constant INVALID_CLOSE_AMOUNT_REQUESTED = \"38\";\n    string constant LD_EXCEEDED_MAX_DISCOUNT = \"39\";\n    string constant INTERNAL_EXCEPTION = \"40\";\n    string constant INVALID_ORG_FEE_CLOSE_FACTOR_MANTISSA = \"41\";\n    string constant NOT_A_KYC_CUSTOMER = \"42\";\n    string constant NOT_A_KYC_ADMIN = \"43\";\n    string constant NEW_TOTAL_BALANCE_CALCULATION_FAILED_BCA = \"44\";\n    string constant NEW_TOTAL_BALANCE_CALCULATION_FAILED_LCA = \"45\";\n    string constant ACCUMULATED_SUPPLY_BALANCE_CALCULATION_FAILED = \"46\";\n    string constant MIN_RATE_GREATER_THAN_MAX_RATE = \"47\";\n    string constant HEALTHLY_MINUR_GREATER_THAN_HEALTHLY_MAXUR =\"48\";\n    string constant SPREAD_MID_IS_NEGATIVE = \"49\";\n    string constant SPREAD_MAX_IS_NEGATIVE = \"50\";\n    string constant SAME_ADDRESS = \"51\";\n    string constant NEW_INDEX_EXCEEDS_224_BITS = \"52\";\n    string constant BLOCK_NUMBER_EXCEEDS_32_BITS = \"53\";\n}",
-  "sourcePath": "/Users/preethisjv/Documents/Alkemi/toUploadonBB/BB/alkemi-earn-protocol-v2/contracts/ErrorReporter.sol",
+  "sourcePath": "/Users/raghu/Alkemi/alkemi-earn-protocol-v2/contracts/ErrorReporter.sol",
   "ast": {
     "absolutePath": "project:/contracts/ErrorReporter.sol",
     "exportedSymbols": {
@@ -4662,8 +4662,8 @@
     "version": "0.8.11+commit.d7f03943.Emscripten.clang"
   },
   "networks": {},
-  "schemaVersion": "3.4.5",
-  "updatedAt": "2022-03-21T23:12:05.204Z",
+  "schemaVersion": "3.4.3",
+  "updatedAt": "2022-03-25T00:58:01.460Z",
   "devdoc": {
     "kind": "dev",
     "methods": {},
