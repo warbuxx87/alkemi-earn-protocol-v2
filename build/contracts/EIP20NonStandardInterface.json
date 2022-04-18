@@ -1811,7 +1811,7 @@
   },
   "networks": {},
   "schemaVersion": "3.4.3",
-  "updatedAt": "2022-03-25T00:58:01.459Z",
+  "updatedAt": "2022-04-18T09:35:58.860Z",
   "devdoc": {
     "details": "Version of ERC20 with no return values for `transfer` and `transferFrom` See https://medium.com/coinmonks/missing-return-value-bug-at-least-130-tokens-affected-d67bf08521ca",
     "kind": "dev",
